@@ -1,0 +1,85 @@
+---
+title: DataGrid
+description: A table component for displaying tabular data with sorting, striped rows, and row click support.
+---
+
+import {
+  GeneralDemo,
+  StripedDemo,
+  BorderedDemo,
+  LoadingDemo,
+  EmptyDemo,
+} from '../../../components/DataGridShowcase';
+import PropsTable from '../../../components/PropsTable.astro';
+
+A table component for displaying tabular data. Powered by [@tanstack/react-table](https://tanstack.com/table) under the hood.
+
+<GeneralDemo client:load />
+
+```tsx
+import { DataGrid } from '@ontoui/react';
+import type { ColumnDef } from '@tanstack/react-table';
+
+interface Person {
+  name: string;
+  role: string;
+}
+
+const columns: ColumnDef<Person, unknown>[] = [
+  { accessorKey: 'name', header: 'Name' },
+  { accessorKey: 'role', header: 'Role' },
+];
+
+const data: Person[] = [
+  { name: 'Alice', role: 'Engineer' },
+  { name: 'Bob', role: 'Designer' },
+];
+
+<DataGrid data={data} columns={columns} />;
+```
+
+## Examples
+
+### Striped
+
+Alternates background color on odd rows for easier scanning.
+
+<StripedDemo client:load />
+
+```tsx
+<DataGrid data={data} columns={columns} striped />
+```
+
+### Bordered
+
+Adds vertical borders between columns.
+
+<BorderedDemo client:load />
+
+```tsx
+<DataGrid data={data} columns={columns} bordered />
+```
+
+### Loading
+
+Shows a loading indicator while data is being fetched.
+
+<LoadingDemo client:load />
+
+```tsx
+<DataGrid data={[]} columns={columns} loading />
+```
+
+### Empty state
+
+Displays a message when there is no data to show.
+
+<EmptyDemo client:load />
+
+```tsx
+<DataGrid data={[]} columns={columns} emptyText="No results found" />
+```
+
+## API Reference
+
+<PropsTable component="DataGrid" />

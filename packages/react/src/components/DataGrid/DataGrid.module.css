@@ -1,0 +1,86 @@
+.DataGrid {
+  font-family: inherit;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: #111827;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  overflow: auto;
+}
+
+.DataGrid-Table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.DataGrid-Head {
+  background-color: #f9fafb;
+}
+
+.DataGrid-Head_sticky {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.DataGrid-HeaderRow {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.DataGrid-HeaderCell {
+  padding: 0.625rem 1rem;
+  font-weight: 600;
+  color: #374151;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.DataGrid-Body {
+}
+
+.DataGrid-Row {
+  border-bottom: 1px solid #e5e7eb;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background-color: #f9fafb;
+  }
+}
+
+.DataGrid-Row_clickable {
+  cursor: pointer;
+}
+
+.DataGrid-Cell {
+  padding: 0.625rem 1rem;
+  color: #374151;
+}
+
+.DataGrid-StateText {
+  display: block;
+  text-align: center;
+  padding: 1.5rem 0;
+  color: #9ca3af;
+}
+
+/* Striped modifier */
+.DataGrid_striped .DataGrid-Body .DataGrid-Row:nth-child(odd) {
+  background-color: #f9fafb;
+}
+
+.DataGrid_striped .DataGrid-Body .DataGrid-Row:nth-child(odd):hover {
+  background-color: #f3f4f6;
+}
+
+/* Bordered modifier */
+.DataGrid_bordered .DataGrid-HeaderCell,
+.DataGrid_bordered .DataGrid-Cell {
+  border-right: 1px solid #e5e7eb;
+
+  &:last-child {
+    border-right: none;
+  }
+}

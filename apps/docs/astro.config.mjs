@@ -25,6 +25,7 @@ export default defineConfig({
             { label: 'Accordion', slug: 'components/accordion' },
             { label: 'Button', slug: 'components/button' },
             { label: 'Checkbox', slug: 'components/checkbox' },
+            { label: 'DataGrid', slug: 'components/datagrid' },
             { label: 'Modal', slug: 'components/modal' },
             { label: 'OTP Field', slug: 'components/otpfield' },
             { label: 'Popover', slug: 'components/popover' },

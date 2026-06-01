@@ -106,3 +106,6 @@ export type {
   ToastCloseProps,
   ToastActionProps,
 } from './components/Toast';
+
+export { DataGrid } from './components/DataGrid';
+export type { DataGridProps } from './components/DataGrid';
