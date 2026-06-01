@@ -20,6 +20,11 @@ export default defineConfig({
           items: [
             { label: 'Getting Started', slug: 'overview/getting-started' },
             { label: 'AI Skills', slug: 'overview/ai-skills' },
+            {
+              label: 'LLMs.txt',
+              link: '/llms.txt',
+              attrs: { target: '_blank' },
+            },
           ],
         },
         {

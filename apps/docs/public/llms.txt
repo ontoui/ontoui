@@ -1,0 +1,40 @@
+# OntoUI
+
+> Agent-first React component library — easy to integrate, easy to reason about.
+
+OntoUI is a React component library built on top of [Base UI](https://base-ui.com) (unstyled accessible primitives). Components are styled with CSS Modules, have no runtime dependencies beyond React, and are designed with LLM agents in mind: tightly-scoped, composable, with predictable props and minimal surface area.
+
+## Installation
+
+```bash
+npm install @ontoui/react
+# or
+pnpm add @ontoui/react
+```
+
+Import styles once in your app entry point:
+
+```ts
+import '@ontoui/react/styles';
+```
+
+**Requirements:** React 18+, Node.js 18+
+
+## Documentation
+
+- [Getting Started](https://ontoui.com/overview/getting-started/): Install the package, import styles, and use your first component.
+- [Button](https://ontoui.com/components/button/): Interactive element that performs an action when clicked.
+- [Accordion](https://ontoui.com/components/accordion/): Set of collapsible panels with headings.
+- [Checkbox](https://ontoui.com/components/checkbox/): Toggleable input that represents a boolean value.
+- [DataGrid](https://ontoui.com/components/datagrid/): Table component for displaying structured data.
+- [Modal](https://ontoui.com/components/modal/): Dialog overlay for focused interactions.
+- [OTP Field](https://ontoui.com/components/otpfield/): Input for one-time password codes.
+- [Popover](https://ontoui.com/components/popover/): Floating panel anchored to a trigger element.
+- [Radio Group](https://ontoui.com/components/radiogroup/): Group of mutually exclusive radio inputs.
+- [Select](https://ontoui.com/components/select/): Dropdown input for selecting from a list of options.
+- [Slider](https://ontoui.com/components/slider/): Range input for selecting a numeric value.
+- [Switch](https://ontoui.com/components/switch/): Toggle input for on/off states.
+- [Tabs](https://ontoui.com/components/tabs/): Tabbed interface for switching between views.
+- [Text Field](https://ontoui.com/components/textfield/): Single-line or multi-line text input.
+- [Toast](https://ontoui.com/components/toast/): Brief notification messages.
+- [Tooltip](https://ontoui.com/components/tooltip/): Contextual information shown on hover or focus.
