@@ -236,6 +236,43 @@ body {
   width: 100%;
 }
 
+@keyframes item-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-demo__scene {
+  width: 100%;
+  height: 100%;
+}
+
+.hero-demo__scene > * > *:nth-child(1) {
+  animation: item-rise 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 20ms;
+}
+.hero-demo__scene > * > *:nth-child(2) {
+  animation: item-rise 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 100ms;
+}
+.hero-demo__scene > * > *:nth-child(3) {
+  animation: item-rise 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 180ms;
+}
+.hero-demo__scene > * > *:nth-child(4) {
+  animation: item-rise 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 260ms;
+}
+.hero-demo__scene > * > *:nth-child(n + 5) {
+  animation: item-rise 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 340ms;
+}
+
 /* Prompt slider */
 .hero-demo__slider {
   flex-shrink: 0;

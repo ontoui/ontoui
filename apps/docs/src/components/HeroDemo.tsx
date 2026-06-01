@@ -780,7 +780,9 @@ export const HeroDemo: FC = () => {
           padding: SCENARIOS[active].fullBleed ? 0 : undefined,
         }}
       >
-        <ActiveScene />
+        <div key={active} className="hero-demo__scene">
+          <ActiveScene />
+        </div>
       </div>
 
       {/* Prompt slider */}
