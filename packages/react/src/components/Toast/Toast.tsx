@@ -152,6 +152,7 @@ Close.displayName = 'Toast.Close';
 export interface ToastActionProps {
   children?: React.ReactNode;
   className?: string;
+  onClick?: React.MouseEventHandler<HTMLButtonElement>;
 }
 
 const Action = React.forwardRef<HTMLButtonElement, ToastActionProps>(function Action(

@@ -5,6 +5,7 @@ import styles from './Slider.module.css';
 export interface SliderRootProps {
   children?: React.ReactNode;
   className?: string;
+  style?: React.CSSProperties;
   defaultValue?: number | number[];
   value?: number | number[];
   onValueChange?: (

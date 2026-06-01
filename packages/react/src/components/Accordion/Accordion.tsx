@@ -5,6 +5,7 @@ import styles from './Accordion.module.css';
 export interface AccordionRootProps {
   children?: React.ReactNode;
   className?: string;
+  style?: React.CSSProperties;
   defaultValue?: string[];
   value?: string[];
   onValueChange?: (value: string[]) => void;
