@@ -108,7 +108,10 @@ body {
 }
 
 .hero__accent {
-  color: var(--accent);
+  background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .hero__subtitle {
