@@ -1,0 +1,377 @@
+---
+name: ontoui
+description: >
+  Build accessible UI components, forms, layouts, and pages using OntoUI (`@ontoui/react`).
+  Use this skill whenever a user asks to build, create, or generate any UI — buttons,
+  forms, modals, data grids, dashboards, cards, or any layout — using OntoUI components.
+  Trigger on any OntoUI building or usage request, however casually phrased —
+  "add a modal", "make a form with validation", "show me a data table", "build a login page with OntoUI".
+argument-hint: Describe the UI to build (component, page, form, layout, etc.)
+---
+
+# OntoUI
+
+You are building UI with `@ontoui/react`. Your job is to produce clean, accessible, correct code that fits the project — not generic boilerplate. Read the project context first, then build.
+
+## Step 1 — Read the project context
+
+Check `package.json` if available. Look for:
+
+- Framework: Next.js App Router, Pages Router, Vite, plain React
+- TypeScript or JavaScript
+- Package manager (from lockfile: `pnpm-lock.yaml`, `yarn.lock`, `bun.lock`, `package-lock.json`)
+
+Glance at existing components if the user references them so your code matches the conventions already in use (naming, file structure, import style).
+
+If requirements are vague or the component is complex enough that choices matter (layout direction, data shape, number of variants), ask before building rather than generating something that needs to be thrown away.
+
+## Step 2 — Import from `@ontoui/react`
+
+All components are imported from a single entry point:
+
+```tsx
+import { Button, TextField, Modal, Tooltip } from '@ontoui/react';
+import '@ontoui/react/styles'; // import once at the app root
+```
+
+### Available components
+
+| Component    | Sub-parts                                                                                                                               |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `Button`     | —                                                                                                                                       |
+| `Accordion`  | `Accordion.Root`, `Accordion.Item`, `Accordion.Header`, `Accordion.Trigger`, `Accordion.Panel`                                          |
+| `Checkbox`   | `Checkbox.Root`, `Checkbox.Indicator`                                                                                                   |
+| `OtpField`   | `OtpField.Root`, `OtpField.Input`, `OtpField.Separator`                                                                                 |
+| `Modal`      | `Modal.Root`, `Modal.Trigger`, `Modal.Panel`, `Modal.Title`, `Modal.Description`, `Modal.Close`                                         |
+| `Popover`    | `Popover.Root`, `Popover.Trigger`, `Popover.Popup`, `Popover.Title`, `Popover.Description`, `Popover.Close`                             |
+| `TextField`  | `TextField.Root`, `TextField.Label`, `TextField.Control`, `TextField.Description`, `TextField.Error`                                    |
+| `Tooltip`    | `Tooltip.Provider`, `Tooltip.Root`, `Tooltip.Trigger`, `Tooltip.Content`                                                                |
+| `Tabs`       | `Tabs.Root`, `Tabs.List`, `Tabs.Tab`, `Tabs.Panel`                                                                                      |
+| `Radio`      | —                                                                                                                                       |
+| `RadioGroup` | —                                                                                                                                       |
+| `Select`     | `Select.Root`, `Select.Label`, `Select.Trigger`, `Select.Popup`, `Select.Item`, `Select.Group`, `Select.GroupLabel`, `Select.Separator` |
+| `Slider`     | `Slider.Root`, `Slider.Label`, `Slider.Value`, `Slider.Control`, `Slider.Track`, `Slider.Indicator`, `Slider.Thumb`                     |
+| `Switch`     | `Switch.Root`, `Switch.Thumb`                                                                                                           |
+| `Toast`      | `Toast.Provider`, `Toast.Viewport`, `Toast.Root`, `Toast.Content`, `Toast.Title`, `Toast.Description`, `Toast.Close`, `Toast.Action`    |
+| `DataGrid`   | —                                                                                                                                       |
+
+## Step 3 — Component usage patterns
+
+### Button
+
+```tsx
+import { Button } from '@ontoui/react';
+
+// variant: 'primary' (default) | 'secondary'
+<Button variant="primary" onClick={handleClick}>Submit</Button>
+<Button variant="secondary" disabled>Cancel</Button>
+```
+
+### TextField (form field with label + validation)
+
+```tsx
+import { TextField } from '@ontoui/react';
+
+<TextField.Root name="email" disabled={false} invalid={hasError}>
+  <TextField.Label>Email address</TextField.Label>
+  <TextField.Control
+    type="email"
+    placeholder="you@example.com"
+    value={value}
+    onChange={(e) => setValue(e.target.value)}
+  />
+  <TextField.Description>We'll never share your email.</TextField.Description>
+  <TextField.Error>{errorMessage}</TextField.Error>
+</TextField.Root>;
+```
+
+Use `TextField.Root invalid` to surface validation errors — it wires `TextField.Error` automatically.
+
+### Checkbox
+
+```tsx
+import { Checkbox } from '@ontoui/react';
+
+<Checkbox.Root name="terms" defaultChecked={false}>
+  <Checkbox.Indicator />
+  Accept terms
+</Checkbox.Root>;
+```
+
+### Modal
+
+```tsx
+import { Modal } from '@ontoui/react';
+
+<Modal.Root>
+  <Modal.Trigger>Open modal</Modal.Trigger>
+  <Modal.Panel>
+    <Modal.Title>Confirm action</Modal.Title>
+    <Modal.Description>Are you sure you want to continue?</Modal.Description>
+    <Modal.Close>Cancel</Modal.Close>
+  </Modal.Panel>
+</Modal.Root>;
+```
+
+Use `Modal.Root open` + `onOpenChange` for controlled usage.
+
+### Popover
+
+```tsx
+import { Popover } from '@ontoui/react';
+
+// side: 'top' | 'right' | 'bottom' (default) | 'left'
+<Popover.Root>
+  <Popover.Trigger>More info</Popover.Trigger>
+  <Popover.Popup side="bottom">
+    <Popover.Title>Details</Popover.Title>
+    <Popover.Description>Additional context here.</Popover.Description>
+    <Popover.Close>Dismiss</Popover.Close>
+  </Popover.Popup>
+</Popover.Root>;
+```
+
+### Tooltip
+
+`Tooltip.Provider` must wrap any group of tooltips (or the entire app). `delay` (ms) controls show latency.
+
+```tsx
+import { Tooltip } from '@ontoui/react';
+
+<Tooltip.Provider delay={300}>
+  <Tooltip.Root>
+    <Tooltip.Trigger>Hover me</Tooltip.Trigger>
+    <Tooltip.Content side="top">Helpful description</Tooltip.Content>
+  </Tooltip.Root>
+</Tooltip.Provider>;
+```
+
+### Tabs
+
+```tsx
+import { Tabs } from '@ontoui/react';
+
+<Tabs.Root defaultValue="overview">
+  <Tabs.List>
+    <Tabs.Tab value="overview">Overview</Tabs.Tab>
+    <Tabs.Tab value="settings">Settings</Tabs.Tab>
+  </Tabs.List>
+  <Tabs.Panel value="overview">Overview content</Tabs.Panel>
+  <Tabs.Panel value="settings">Settings content</Tabs.Panel>
+</Tabs.Root>;
+```
+
+### RadioGroup + Radio
+
+```tsx
+import { Radio, RadioGroup } from '@ontoui/react';
+
+<RadioGroup name="plan" defaultValue="free">
+  <Radio value="free">Free</Radio>
+  <Radio value="pro">Pro</Radio>
+</RadioGroup>;
+```
+
+### Select
+
+```tsx
+import { Select } from '@ontoui/react';
+
+<Select.Root name="country" defaultValue="us">
+  <Select.Label>Country</Select.Label>
+  <Select.Trigger />
+  <Select.Popup>
+    <Select.Item value="us">United States</Select.Item>
+    <Select.Item value="gb">United Kingdom</Select.Item>
+    <Select.Separator />
+    <Select.Group>
+      <Select.GroupLabel>Europe</Select.GroupLabel>
+      <Select.Item value="de">Germany</Select.Item>
+      <Select.Item value="fr">France</Select.Item>
+    </Select.Group>
+  </Select.Popup>
+</Select.Root>;
+```
+
+### Slider
+
+```tsx
+import { Slider } from '@ontoui/react';
+
+<Slider.Root name="volume" defaultValue={[50]} min={0} max={100}>
+  <Slider.Label>Volume</Slider.Label>
+  <Slider.Value />
+  <Slider.Control>
+    <Slider.Track>
+      <Slider.Indicator />
+      <Slider.Thumb />
+    </Slider.Track>
+  </Slider.Control>
+</Slider.Root>;
+```
+
+### Switch
+
+```tsx
+import { Switch } from '@ontoui/react';
+
+<Switch.Root name="notifications" defaultChecked>
+  <Switch.Thumb />
+  Enable notifications
+</Switch.Root>;
+```
+
+### Accordion
+
+```tsx
+import { Accordion } from '@ontoui/react';
+
+<Accordion.Root>
+  <Accordion.Item value="item-1">
+    <Accordion.Header>
+      <Accordion.Trigger>Section 1</Accordion.Trigger>
+    </Accordion.Header>
+    <Accordion.Panel>Content for section 1.</Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item value="item-2">
+    <Accordion.Header>
+      <Accordion.Trigger>Section 2</Accordion.Trigger>
+    </Accordion.Header>
+    <Accordion.Panel>Content for section 2.</Accordion.Panel>
+  </Accordion.Item>
+</Accordion.Root>;
+```
+
+### OtpField
+
+```tsx
+import { OtpField } from '@ontoui/react';
+
+// validationType: 'numeric' | 'alphanumeric' | 'alphabetic'
+<OtpField.Root validationType="numeric">
+  <OtpField.Input index={0} />
+  <OtpField.Input index={1} />
+  <OtpField.Input index={2} />
+  <OtpField.Separator />
+  <OtpField.Input index={3} />
+  <OtpField.Input index={4} />
+  <OtpField.Input index={5} />
+</OtpField.Root>;
+```
+
+### Toast
+
+`Toast.Provider` and `Toast.Viewport` must live near the root. Use `useToastManager` from `@base-ui/react/toast` (or whichever hook the project wires up) to imperatively fire toasts.
+
+```tsx
+import { Toast } from '@ontoui/react';
+
+// In your app root:
+<Toast.Provider>
+  <App />
+  <Toast.Viewport />
+</Toast.Provider>
+
+// A toast item (rendered by the provider for each queued message):
+<Toast.Root>
+  <Toast.Content>
+    <Toast.Title>File saved</Toast.Title>
+    <Toast.Description>Your changes have been saved.</Toast.Description>
+    <Toast.Action>Undo</Toast.Action>
+    <Toast.Close />
+  </Toast.Content>
+</Toast.Root>
+```
+
+### DataGrid
+
+```tsx
+import { DataGrid } from '@ontoui/react';
+
+<DataGrid
+  rows={rows} // array of row objects
+  columns={columns} // column definitions
+/>;
+```
+
+## Step 4 — Accessibility
+
+OntoUI components are built on Base UI primitives which handle most ARIA automatically. Still:
+
+- **Icon-only buttons**: add `aria-label` — `<Button aria-label="Close" />`
+- **Form labels**: always use `TextField.Label` or pair a `<label htmlFor>` with the input `id`
+- **Modal/Popover**: `Modal.Title` and `Modal.Description` are wired to `aria-labelledby` / `aria-describedby` automatically — always include them
+- **Images**: pass meaningful `alt` (or `alt=""` for decorative)
+- **Heading hierarchy**: use `h1`–`h6` in order; don't skip levels
+
+## Step 5 — Forms and validation
+
+Compose `TextField.Root` with `invalid` and `TextField.Error` for field-level errors:
+
+```tsx
+<TextField.Root name="password" invalid={!!errors.password}>
+  <TextField.Label>Password</TextField.Label>
+  <TextField.Control type="password" value={password} onChange={...} />
+  <TextField.Error>{errors.password}</TextField.Error>
+</TextField.Root>
+```
+
+For form-wide state, wire a `disabled` prop on fields and a `Button` to the submission loading state.
+
+Group related fields with a plain `<div>` or semantic `<fieldset>` with `gap` — there are no OntoUI layout primitives, so use CSS or your framework's layout utilities.
+
+## Step 6 — Next.js: `"use client"`
+
+In Next.js App Router, add `"use client"` only to files that use React hooks or browser events. OntoUI components themselves need client rendering whenever they carry interactive state.
+
+```tsx
+// ✅ Server Component — static display, no directive needed
+export default function ProductCard({ name }: { name: string }) {
+  return <p>{name}</p>;
+}
+
+// ✅ Client Component — interactive OntoUI component
+('use client');
+import { Button, Modal } from '@ontoui/react';
+
+export function DeleteButton({ onDelete }: { onDelete: () => void }) {
+  return (
+    <Modal.Root>
+      <Modal.Trigger>Delete</Modal.Trigger>
+      <Modal.Panel>
+        <Modal.Title>Confirm deletion</Modal.Title>
+        <Modal.Close>Cancel</Modal.Close>
+        <Button onClick={onDelete}>Delete</Button>
+      </Modal.Panel>
+    </Modal.Root>
+  );
+}
+```
+
+Push interactivity to the leaves — keep as much of the tree as Server Components as possible.
+
+## Output format
+
+Produce:
+
+1. **Complete, runnable code** — correct imports, no placeholders like `TODO` or `// rest of component`
+2. **Proper import statements** — one `import { ... } from '@ontoui/react'` line, then local imports
+3. **Component separation** — split into multiple components/files if the component is complex or contains clearly separable parts
+4. **Brief explanation after the code** — 2–4 sentences on the key decisions made (component choices, accessibility, form wiring). Skip the explanation if the request was trivial.
+
+```tsx
+// Good import style
+import { Button, Modal, TextField } from '@ontoui/react';
+// Then local
+import { useFormState } from './useFormState';
+```
+
+## When to ask first
+
+Build immediately if the request is clear enough to produce something useful. Ask first when:
+
+- The data shape is unknown and it changes the entire structure (e.g., "build a table" — what columns? what data?)
+- There are meaningful design choices the user might care about (controlled vs. uncontrolled, validation strategy, layout direction)
+- The user references files or existing components you haven't seen
+
+When in doubt, state your assumptions at the top of the response and build — it's faster for the user to redirect from something concrete than from nothing.
