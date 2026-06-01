@@ -17,7 +17,10 @@ export default defineConfig({
       sidebar: [
         {
           label: 'Overview',
-          items: [{ label: 'Getting Started', slug: 'overview/getting-started' }],
+          items: [
+            { label: 'Getting Started', slug: 'overview/getting-started' },
+            { label: 'AI Skills', slug: 'overview/ai-skills' },
+          ],
         },
         {
           label: 'Components',
