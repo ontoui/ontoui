@@ -5,6 +5,21 @@
   --sl-color-accent: #6b9fff;
   --sl-color-accent-high: #3b72e8;
   --sl-color-text-accent: #3b72e8;
+
+  /* Match nav to landing page header */
+  --sl-nav-height: 3.75rem;
+  --sl-nav-pad-y: 0;
+  --sl-nav-pad-x: 2rem;
+  --sl-color-bg-nav: rgba(245, 248, 255, 0.92);
+  --sl-color-hairline-shade: rgba(107, 159, 255, 0.15);
+
+  /* Shared color tokens for SiteHeader */
+  --text: #1a1d2e;
+  --text-muted: #5a6490;
+}
+
+header.header {
+  backdrop-filter: blur(12px);
 }
 
 .sl-markdown-content :is(h1, h2, h3, h4, h5, h6) > a {

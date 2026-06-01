@@ -41,6 +41,7 @@ export default defineConfig({
         },
       ],
       components: {
+        Header: './src/components/SiteHeader.astro',
         ThemeProvider: './src/components/ForceLightTheme.astro',
         ThemeSelect: './src/components/EmptyComponent.astro',
       },
