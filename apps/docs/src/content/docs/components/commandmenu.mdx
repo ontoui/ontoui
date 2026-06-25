@@ -1,0 +1,108 @@
+---
+title: CommandMenu
+description: A fast, filterable command palette for keyboard-driven navigation and actions.
+---
+
+import { GeneralDemo, GroupedDemo } from '../../../components/CommandMenuShowcase';
+import PropsTable from '../../../components/PropsTable.astro';
+
+A fast, filterable command palette for keyboard-driven navigation and actions. The list stays visible inline and filters as you type.
+
+<GeneralDemo client:load />
+
+```tsx
+import { CommandMenu } from '@ontoui/react';
+
+const commands = ['New File', 'New Window', 'Open Folder', 'Save', 'Close Editor'];
+
+<CommandMenu.Root items={commands}>
+  <CommandMenu.Input placeholder="Type a command or search..." />
+  <CommandMenu.List>
+    {(item) => (
+      <CommandMenu.Item key={item} value={item}>
+        {item}
+      </CommandMenu.Item>
+    )}
+  </CommandMenu.List>
+  <CommandMenu.Empty>No results found.</CommandMenu.Empty>
+</CommandMenu.Root>;
+```
+
+## Anatomy
+
+| Part                     | Description                                                   |
+| ------------------------ | ------------------------------------------------------------- |
+| `CommandMenu.Root`       | Wraps all parts and filters `items` against the search query. |
+| `CommandMenu.Input`      | The search field that drives filtering.                       |
+| `CommandMenu.List`       | The always-visible, scrollable list of results.               |
+| `CommandMenu.Item`       | A selectable command. Fires `onClick` when chosen.            |
+| `CommandMenu.Empty`      | Rendered when no items match the current query.               |
+| `CommandMenu.Group`      | Groups related items together.                                |
+| `CommandMenu.GroupLabel` | A heading for a group.                                        |
+| `CommandMenu.Separator`  | A visual divider between items or groups.                     |
+
+## Examples
+
+### Grouped commands
+
+Pass an array of groups to `items` and render each one with `CommandMenu.Group`. Filtering applies across all groups.
+
+<GroupedDemo client:load />
+
+```tsx
+const groups = [
+  { value: 'file', items: ['New File', 'Open Folder', 'Save'] },
+  { value: 'edit', items: ['Undo', 'Redo', 'Find'] },
+];
+
+<CommandMenu.Root items={groups}>
+  <CommandMenu.Input placeholder="Type a command or search..." />
+  <CommandMenu.List>
+    {(group) => (
+      <CommandMenu.Group key={group.value}>
+        <CommandMenu.GroupLabel>{group.value}</CommandMenu.GroupLabel>
+        {group.items.map((item) => (
+          <CommandMenu.Item key={item} value={item}>
+            {item}
+          </CommandMenu.Item>
+        ))}
+      </CommandMenu.Group>
+    )}
+  </CommandMenu.List>
+  <CommandMenu.Empty>No results found.</CommandMenu.Empty>
+</CommandMenu.Root>;
+```
+
+## API Reference
+
+### `CommandMenu.Root`
+
+<PropsTable component="CommandMenu" name="CommandMenu.Root" />
+
+### `CommandMenu.Input`
+
+<PropsTable component="CommandMenu" name="CommandMenu.Input" />
+
+### `CommandMenu.List`
+
+<PropsTable component="CommandMenu" name="CommandMenu.List" />
+
+### `CommandMenu.Item`
+
+<PropsTable component="CommandMenu" name="CommandMenu.Item" />
+
+### `CommandMenu.Empty`
+
+<PropsTable component="CommandMenu" name="CommandMenu.Empty" />
+
+### `CommandMenu.Group`
+
+<PropsTable component="CommandMenu" name="CommandMenu.Group" />
+
+### `CommandMenu.GroupLabel`
+
+<PropsTable component="CommandMenu" name="CommandMenu.GroupLabel" />
+
+### `CommandMenu.Separator`
+
+<PropsTable component="CommandMenu" name="CommandMenu.Separator" />
