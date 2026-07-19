@@ -1,0 +1,89 @@
+.toolbar {
+  position: fixed;
+  /* Above the link popup's backdrop (50), so the toolbar stays clickable while
+     the popup is open rather than the backdrop swallowing clicks on it. */
+  z-index: 52;
+  /* Anchor is the top-center of the selection; lift the bubble above it. */
+  transform: translate(-50%, calc(-100% - 8px));
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  font: inherit;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #3c4043;
+  cursor: pointer;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.button:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.button.active,
+.button.active:hover {
+  background: #4a90d9;
+  color: #fff;
+}
+
+.divider {
+  width: 1px;
+  height: 18px;
+  margin: 0 2px;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.colorWrap {
+  position: relative;
+  display: flex;
+}
+
+.colorButton {
+  width: auto;
+  gap: 2px;
+  padding: 0 6px;
+}
+
+.colorPreview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+.labelBold {
+  font-weight: 700;
+}
+
+.labelItalic {
+  font-style: italic;
+  font-family: Georgia, serif;
+}
+
+.labelUnderline {
+  text-decoration: underline;
+}
+
+.labelStrike {
+  text-decoration: line-through;
+}

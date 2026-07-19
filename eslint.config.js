@@ -34,6 +34,16 @@ export default tseslint.config(
     rules: testingLibraryPlugin.configs.react.rules,
   },
   {
+    // The text editor is a ProseMirror library; its tests drive the editor's
+    // DOM imperatively (dispatch transactions, query view.dom via container),
+    // which is fundamentally at odds with these React-component-oriented
+    // Testing Library rules. Disable the ruleset for this package's tests only.
+    files: ['packages/react-text-editor/test/**/*.{ts,tsx}'],
+    rules: Object.fromEntries(
+      Object.keys(testingLibraryPlugin.configs.react.rules).map((rule) => [rule, 'off']),
+    ),
+  },
+  {
     files: ['**/*.d.ts'],
     rules: { '@typescript-eslint/triple-slash-reference': 'off' },
   },

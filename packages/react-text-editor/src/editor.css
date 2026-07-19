@@ -1,0 +1,249 @@
+/* Styles for the editor component. Scoped to `.ProseMirror` — the class
+   ProseMirror always sets on its editable element — so they travel with the
+   component regardless of the host's `className`, and out-specify the plugin
+   stylesheets (prosemirror-image-plugin, prosemirror-tables) they override. */
+
+.ProseMirror {
+  min-height: 12rem;
+  /* Extra left padding is the block-handle gutter: the drag grip floats in it,
+     left of each block. The grip itself is drawn with inline styles (no CSS to
+     import), like the table controls. */
+  padding: 1rem 1.25rem 1rem 2.25rem;
+  border: 1px solid #d0d0d0;
+  border-radius: 8px;
+  background: #fff;
+  outline: none;
+}
+
+.ProseMirror:focus-within {
+  border-color: #4a90d9;
+  box-shadow: 0 0 0 3px rgba(74, 144, 217, 0.2);
+}
+
+/* List markers. Nesting is capped at two levels (Tab / Shift-Tab): bullets go
+   filled disc -> hollow circle, numbers go decimal -> lower-alpha (a, b, c). */
+.ProseMirror ul {
+  list-style-type: disc;
+}
+
+.ProseMirror ul ul {
+  list-style-type: circle;
+}
+
+.ProseMirror ol {
+  list-style-type: decimal;
+}
+
+.ProseMirror ol ol {
+  list-style-type: lower-alpha;
+}
+
+.ProseMirror ul > li > p {
+  margin-block: 8px;
+}
+
+.ProseMirror hr {
+  border: none;
+  border-top: 1px solid #d0d0d0;
+  margin: 1rem 0;
+}
+
+.ProseMirror a {
+  color: #8c8c8c;
+  text-decoration-thickness: 0.75px;
+  text-decoration-color: #8c8c8c;
+  text-underline-offset: 10%;
+  cursor: pointer;
+}
+
+/* Selection halo. A selected block (NodeSelection) is shown by the rounded,
+   tinted box below, drawn as a ::after on the `pm-selection-halo` node
+   decoration the selection-halo plugin adds. Because it lives inside the block
+   (not a viewport-pinned overlay), it scrolls with the content — no lag. This
+   replaces ProseMirror's default blue outline, so drop that (and the special
+   list-item ::after ring) in its favor. */
+.ProseMirror .ProseMirror-selectednode {
+  outline: none;
+}
+
+.ProseMirror li.ProseMirror-selectednode::after {
+  content: none;
+}
+
+.ProseMirror .pm-selection-halo {
+  position: relative;
+}
+
+.ProseMirror .pm-selection-halo::after {
+  content: '';
+  position: absolute;
+  /* Hug the block: a small symmetric inset, not bleeding into the left gutter
+     where the drag handle sits. */
+  inset: -4px;
+  border-radius: 6px;
+  background: rgba(95, 173, 255, 0.2);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Image blocks always span the full editor width: override the plugin's
+   float-based left/right alignment so text never wraps around an image. */
+.ProseMirror .imagePluginRoot {
+  float: none;
+  clear: both;
+  width: 100%;
+  margin: 0.5rem 0;
+}
+
+/* With floating gone, alignment instead positions the image (and its resize
+   handles) horizontally within the full-width block. Visible once the image is
+   resized narrower than the block. */
+.ProseMirror .imagePluginRoot[imageplugin-align='left'] img {
+  align-self: flex-start;
+}
+.ProseMirror .imagePluginRoot[imageplugin-align='center'] img {
+  align-self: center;
+}
+.ProseMirror .imagePluginRoot[imageplugin-align='right'] img {
+  align-self: flex-end;
+}
+.ProseMirror .imagePluginRoot[imageplugin-align='left'] .imageResizeBoxWrapper {
+  justify-content: flex-start;
+}
+.ProseMirror .imagePluginRoot[imageplugin-align='right'] .imageResizeBoxWrapper {
+  justify-content: flex-end;
+}
+
+/* Image controls. The prosemirror-image-plugin defaults are
+   developer placeholders (centred text buttons with a red active state, dark
+   green/blue resize bars); the rules below restyle them into a cleaner look: a
+   small floating align toolbar pinned to the top-right on hover and slim,
+   rounded resize handles. Soft rounded corners on the image itself complete it. */
+.ProseMirror .imagePluginRoot img {
+  border-radius: 3px;
+}
+
+/* Align toolbar: a compact white card in the top-right corner, fading in on
+   hover (the opacity transition comes from the plugin's common.css). */
+.ProseMirror .imagePluginOverlay {
+  width: auto;
+  top: 8px;
+  right: 8px;
+  left: auto;
+  justify-content: flex-end;
+  gap: 2px;
+  padding: 3px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(4px);
+}
+
+/* Icon buttons (lucide SVGs set as innerHTML by the node view's createOverlay).
+   The SVGs stroke with currentColor, so `color` tints them. */
+.ProseMirror .imagePluginOverlay button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: #5f5f5f;
+  cursor: pointer;
+}
+
+.ProseMirror .imagePluginOverlay button svg {
+  display: block;
+}
+
+.ProseMirror .imagePluginOverlay button:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: #1a1a1a;
+}
+
+/* Active alignment: a subtle blue tint matching the app accent, replacing the
+   plugin's debug-red highlight (these selectors out-specify it). The icon picks
+   up the blue via currentColor. */
+.ProseMirror .imagePluginRoot[imageplugin-align='left'] [imagealign='left'],
+.ProseMirror .imagePluginRoot[imageplugin-align='right'] [imagealign='right'],
+.ProseMirror .imagePluginRoot[imageplugin-align='center'] [imagealign='center'] {
+  background-color: rgba(74, 144, 217, 0.14);
+  color: #4a90d9;
+}
+
+/* Resize handles: slim translucent-dark pills on the left/right edges, instead
+   of the plugin's dark-green squares. */
+.ProseMirror .imageResizeBoxControl::after {
+  width: 6px;
+  height: 48px;
+  top: -19px;
+  border-radius: 9999px;
+  background-color: rgba(15, 15, 15, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Drop the plugin's dark-blue hover outline; show a soft accent ring only while
+   actively dragging a handle. */
+.ProseMirror .imageResizeBox {
+  box-shadow: none;
+}
+
+.ProseMirror .imageResizeBox.active {
+  box-shadow: 0 0 0 2px rgba(74, 144, 217, 0.5);
+}
+
+/* Tables. prosemirror-tables/style/tables.css handles the fixed layout, the
+   column-resize handle, and the blue selectedCell overlay; the cell borders,
+   padding, and header shading below are app styling. The grip/“+” controls are
+   drawn by the node view with inline styles, so they need no CSS here. */
+.ProseMirror .tableWrapper {
+  margin: 0.75rem 0;
+}
+
+.ProseMirror td,
+.ProseMirror th {
+  border: 1px solid #d7d7db;
+  padding: 6px 8px;
+  min-width: 3rem;
+}
+
+.ProseMirror th {
+  background: #f4f4f5;
+  font-weight: 600;
+  text-align: left;
+}
+
+/* The cells already carry the margin via their paragraphs; trim the extra so
+   rows stay compact. */
+.ProseMirror td > p,
+.ProseMirror th > p {
+  margin: 0;
+}
+
+/* Column layouts. The schema/node view emit plain `<div class="pm-columns">`
+   wrappers around `<div class="pm-column">` children; the flex layout that
+   places them side by side is app styling, like the table styles above. Columns
+   share the row width evenly and collapse gracefully when narrow. */
+.ProseMirror .pm-columns {
+  display: flex;
+  gap: 1rem;
+  margin: 0.75rem 0;
+}
+
+.ProseMirror .pm-column {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Trim the leading/trailing block margins so column tops align with each
+   other and with surrounding text. */
+.ProseMirror .pm-column > :first-child {
+  margin-top: 0;
+}
+
+.ProseMirror .pm-column > :last-child {
+  margin-bottom: 0;
+}

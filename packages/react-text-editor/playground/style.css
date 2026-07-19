@@ -1,0 +1,64 @@
+/* Playground chrome only. The editor's own styling (the `.ProseMirror` box,
+   lists, tables, images, columns, links, selection halo …) ships with the
+   `<Editor />` component via src/editor.css, so it's not repeated here. */
+
+:root {
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  color: #1a1a1a;
+  background: #fafafa;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 720px;
+  padding: 2rem 1.5rem 4rem;
+}
+
+header h1 {
+  margin-bottom: 0.25rem;
+}
+
+header p {
+  margin-top: 0;
+  color: #666;
+}
+
+.toolbar {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.toolbar button {
+  font: inherit;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.toolbar button:hover {
+  background: #f0f0f0;
+}
+
+details {
+  margin-top: 1.5rem;
+}
+
+summary {
+  cursor: pointer;
+  color: #666;
+}
+
+pre {
+  overflow-x: auto;
+  padding: 1rem;
+  border-radius: 8px;
+  background: #1e1e1e;
+  color: #e6e6e6;
+  font-size: 0.85rem;
+}

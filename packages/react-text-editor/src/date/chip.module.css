@@ -1,0 +1,28 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: rgba(74, 144, 217, 0.12);
+  color: #2f6db5;
+  font: inherit;
+  font-size: 0.9em;
+  line-height: 1.6;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.chip:hover {
+  background: rgba(74, 144, 217, 0.2);
+}
+
+.chip.selected {
+  box-shadow: 0 0 0 2px rgba(74, 144, 217, 0.5);
+}
+
+.icon {
+  flex-shrink: 0;
+  opacity: 0.6;
+}
