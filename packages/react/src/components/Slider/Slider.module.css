@@ -26,6 +26,11 @@
   background: none;
 }
 
+.Slider[data-orientation='vertical'] {
+  width: auto;
+  align-items: flex-start;
+}
+
 .Slider-Control {
   display: flex;
   align-items: center;
@@ -37,6 +42,14 @@
     cursor: not-allowed;
     pointer-events: none;
   }
+
+  &[data-orientation='vertical'] {
+    flex: 1;
+    justify-content: center;
+    width: 2.5rem;
+    height: auto;
+    min-height: 0;
+  }
 }
 
 .Slider-Track {
@@ -47,6 +60,12 @@
   height: 4px;
   border-radius: 9999px;
   background-color: #e5e7eb;
+
+  &[data-orientation='vertical'] {
+    justify-content: center;
+    width: 4px;
+    height: 100%;
+  }
 }
 
 .Slider-Indicator {
@@ -82,5 +101,11 @@
     cursor: not-allowed;
     border-color: #9ca3af;
     background-color: #f3f4f6;
+  }
+
+  /* Vertical thumbs are positioned with `bottom` + `left`, so the horizontal
+     `top` offset would over-constrain them. */
+  &[data-orientation='vertical'] {
+    top: auto;
   }
 }

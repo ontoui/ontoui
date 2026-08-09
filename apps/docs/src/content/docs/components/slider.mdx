@@ -3,7 +3,12 @@ title: Slider
 description: A draggable input for selecting a numeric value within a range.
 ---
 
-import { GeneralDemo, RangeDemo, DisabledDemo } from '../../../components/SliderShowcase';
+import {
+  GeneralDemo,
+  RangeDemo,
+  VerticalDemo,
+  DisabledDemo,
+} from '../../../components/SliderShowcase';
 import PropsTable from '../../../components/PropsTable.astro';
 
 A draggable input for selecting a numeric value within a range.
@@ -53,6 +58,25 @@ Pass an array of values to `Slider.Root` and place one `Slider.Thumb` per value 
       <Slider.Indicator />
       <Slider.Thumb index={0} aria-label="Minimum price" />
       <Slider.Thumb index={1} aria-label="Maximum price" />
+    </Slider.Track>
+  </Slider.Control>
+</Slider.Root>
+```
+
+### Vertical
+
+Set `orientation="vertical"` on `Slider.Root` and give it a height to lay the slider out vertically.
+
+<VerticalDemo client:load />
+
+```tsx
+<Slider.Root defaultValue={60} orientation="vertical" style={{ height: '200px' }}>
+  <Slider.Label>Volume</Slider.Label>
+  <Slider.Value />
+  <Slider.Control>
+    <Slider.Track>
+      <Slider.Indicator />
+      <Slider.Thumb aria-label="Volume" />
     </Slider.Track>
   </Slider.Control>
 </Slider.Root>

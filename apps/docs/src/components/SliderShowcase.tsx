@@ -39,6 +39,21 @@ export const RangeDemo: FC = () => (
   </div>
 );
 
+export const VerticalDemo: FC = () => (
+  <div className="not-content" style={row}>
+    <Slider.Root defaultValue={60} orientation="vertical" style={{ height: '200px' }}>
+      <Slider.Label>Volume</Slider.Label>
+      <Slider.Value />
+      <Slider.Control>
+        <Slider.Track>
+          <Slider.Indicator />
+          <Slider.Thumb aria-label="Volume" />
+        </Slider.Track>
+      </Slider.Control>
+    </Slider.Root>
+  </div>
+);
+
 export const DisabledDemo: FC = () => (
   <div className="not-content" style={row}>
     <Slider.Root defaultValue={40} disabled style={{ width: '280px' }}>
