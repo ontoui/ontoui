@@ -87,6 +87,7 @@ export type {
   TextFieldRootProps,
   TextFieldLabelProps,
   TextFieldControlProps,
+  TextFieldAnimatedPlaceholderProps,
   TextFieldDescriptionProps,
   TextFieldErrorProps,
 } from './components/TextField';

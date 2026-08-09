@@ -3,7 +3,12 @@ title: TextField
 description: A labeled text input with support for descriptions and validation errors.
 ---
 
-import { GeneralDemo, InvalidDemo, DisabledDemo } from '../../../components/TextFieldShowcase';
+import {
+  GeneralDemo,
+  InvalidDemo,
+  AnimatedPlaceholderDemo,
+  DisabledDemo,
+} from '../../../components/TextFieldShowcase';
 import PropsTable from '../../../components/PropsTable.astro';
 
 A labeled text input with support for descriptions and validation errors.
@@ -22,13 +27,14 @@ import { TextField } from '@ontoui/react';
 
 ## Anatomy
 
-| Part                    | Description                                             |
-| ----------------------- | ------------------------------------------------------- |
-| `TextField.Root`        | Container that groups all parts and manages field state |
-| `TextField.Label`       | Accessible label associated with the control            |
-| `TextField.Control`     | The underlying `<input>` element                        |
-| `TextField.Description` | Optional helper text displayed below the control        |
-| `TextField.Error`       | Error message shown when the field is invalid           |
+| Part                            | Description                                             |
+| ------------------------------- | ------------------------------------------------------- |
+| `TextField.Root`                | Container that groups all parts and manages field state |
+| `TextField.Label`               | Accessible label associated with the control            |
+| `TextField.Control`             | The underlying `<input>` element                        |
+| `TextField.AnimatedPlaceholder` | Types example queries through the control's placeholder |
+| `TextField.Description`         | Optional helper text displayed below the control        |
+| `TextField.Error`               | Error message shown when the field is invalid           |
 
 ## Examples
 
@@ -45,6 +51,42 @@ Set the `invalid` prop on `TextField.Root` to mark the field as invalid and reve
   <TextField.Error>Username is required.</TextField.Error>
 </TextField.Root>
 ```
+
+### Animated placeholder
+
+A search box says nothing about what it will accept. `TextField.AnimatedPlaceholder` cycles
+example queries through the placeholder with a typing effect, so the field shows what it can
+be asked for instead of waiting to be guessed at.
+
+<AnimatedPlaceholderDemo client:load />
+
+```tsx
+<TextField.Root>
+  <TextField.Label>Search reports</TextField.Label>
+  <TextField.AnimatedPlaceholder
+    prefix="Try: "
+    examples={['March expenses', 'unpaid invoices', 'headcount by team']}
+  />
+  <TextField.Control placeholder="Search reports" />
+</TextField.Root>
+```
+
+The part renders nothing of its own — it drives the placeholder of `TextField.Control`, so
+the text is a real placeholder and disappears behind a value like any other. Order inside
+`TextField.Root` does not matter.
+
+`prefix` stays in place while the examples are retyped behind it. `typeSpeed`,
+`deleteSpeed` and `holdDuration` set the pace, and `caret` is the character standing in for
+a cursor — pass `caret={false}` to drop it.
+
+Keep `placeholder` on `TextField.Control` as well. It is what shows on the server, before
+hydration, and with scripting off; the animation upgrades it once it starts.
+
+The animation stops on a whole example — never mid-word — while the field is focused or
+holds a value, and under `prefers-reduced-motion: reduce` it never starts, leaving the first
+example as a still placeholder. Because the text is a placeholder it can end up as the
+field's accessible name, so always render a `TextField.Label` (or pass `aria-label` to the
+control) to give the field a name that does not move.
 
 ### Disabled
 
@@ -72,6 +114,10 @@ Set `disabled` on `TextField.Root` to disable the entire field group.
 ### `TextField.Control`
 
 <PropsTable component="TextField" name="TextField.Control" />
+
+### `TextField.AnimatedPlaceholder`
+
+<PropsTable component="TextField" name="TextField.AnimatedPlaceholder" />
 
 ### `TextField.Description`
 

@@ -3,6 +3,7 @@ export type {
   TextFieldRootProps,
   TextFieldLabelProps,
   TextFieldControlProps,
+  TextFieldAnimatedPlaceholderProps,
   TextFieldDescriptionProps,
   TextFieldErrorProps,
 } from './TextField';

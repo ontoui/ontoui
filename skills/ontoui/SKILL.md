@@ -48,7 +48,7 @@ import '@ontoui/react/styles'; // import once at the app root
 | `OtpField`    | `OtpField.Root`, `OtpField.Input`, `OtpField.Separator`                                                                                                                                                      |
 | `Modal`       | `Modal.Root`, `Modal.Trigger`, `Modal.Panel`, `Modal.Title`, `Modal.Description`, `Modal.Close`                                                                                                              |
 | `Popover`     | `Popover.Root`, `Popover.Trigger`, `Popover.Popup`, `Popover.Title`, `Popover.Description`, `Popover.Close`                                                                                                  |
-| `TextField`   | `TextField.Root`, `TextField.Label`, `TextField.Control`, `TextField.Description`, `TextField.Error`                                                                                                         |
+| `TextField`   | `TextField.Root`, `TextField.Label`, `TextField.Control`, `TextField.AnimatedPlaceholder`, `TextField.Description`, `TextField.Error`                                                                        |
 | `Tooltip`     | `Tooltip.Provider`, `Tooltip.Root`, `Tooltip.Trigger`, `Tooltip.Content`                                                                                                                                     |
 | `Truncate`    | `Truncate.Root`, `Truncate.Text`, `Truncate.Tooltip`, `Truncate.Toggle`                                                                                                                                      |
 | `Tabs`        | `Tabs.Root`, `Tabs.List`, `Tabs.Tab`, `Tabs.Panel`                                                                                                                                                           |
@@ -112,6 +112,31 @@ import { TextField } from '@ontoui/react';
 ```
 
 Use `TextField.Root invalid` to surface validation errors — it wires `TextField.Error` automatically.
+
+`TextField.AnimatedPlaceholder` types example queries through the control's placeholder, so a
+search field shows what it can be asked for instead of waiting to be guessed at. Reach for it on
+search and command inputs, not on ordinary form fields, where a plain placeholder is clearer.
+
+```tsx
+<TextField.Root>
+  <TextField.Label>Search reports</TextField.Label>
+  <TextField.AnimatedPlaceholder
+    prefix="Try: "
+    examples={['March expenses', 'unpaid invoices', 'headcount by team']}
+  />
+  <TextField.Control placeholder="Search reports" />
+</TextField.Root>
+```
+
+It renders nothing of its own and can sit anywhere inside `TextField.Root`. `prefix` stays put
+while the examples are retyped behind it; `typeSpeed`, `deleteSpeed` and `holdDuration` set the
+pace, and `caret={false}` drops the cursor character.
+
+Still pass `placeholder` to `TextField.Control` — it is what shows on the server, before
+hydration, and with scripting off. The animation stops on a whole example while the field is
+focused or holds a value, and never starts under `prefers-reduced-motion: reduce`. A moving
+placeholder can end up as the field's accessible name, so it always needs a `TextField.Label`
+or an `aria-label` on the control.
 
 ### NumberField (numeric input with steppers)
 

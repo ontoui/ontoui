@@ -29,6 +29,19 @@ export const InvalidDemo: FC = () => (
   </div>
 );
 
+export const AnimatedPlaceholderDemo: FC = () => (
+  <div className="not-content" style={row}>
+    <TextField.Root style={{ width: 320 }}>
+      <TextField.Label>Search reports</TextField.Label>
+      <TextField.AnimatedPlaceholder
+        prefix="Try: "
+        examples={['March expenses', 'unpaid invoices', 'headcount by team']}
+      />
+      <TextField.Control placeholder="Search reports" />
+    </TextField.Root>
+  </div>
+);
+
 export const DisabledDemo: FC = () => (
   <div className="not-content" style={row}>
     <TextField.Root disabled style={{ width: 280 }}>
