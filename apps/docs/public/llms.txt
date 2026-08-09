@@ -31,6 +31,7 @@ import '@ontoui/react/styles';
 - [DataGrid](https://ontoui.com/components/datagrid/): Table component for displaying structured data.
 - [Kbd](https://ontoui.com/components/kbd/): Visual representation of a keyboard key or shortcut.
 - [Modal](https://ontoui.com/components/modal/): Dialog overlay for focused interactions.
+- [NumberField](https://ontoui.com/components/numberfield/): Numeric input with stepper buttons and formatting.
 - [OTP Field](https://ontoui.com/components/otpfield/): Input for one-time password codes.
 - [Popover](https://ontoui.com/components/popover/): Floating panel anchored to a trigger element.
 - [Radio Group](https://ontoui.com/components/radiogroup/): Group of mutually exclusive radio inputs.

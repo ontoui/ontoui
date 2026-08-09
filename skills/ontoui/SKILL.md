@@ -36,27 +36,28 @@ import '@ontoui/react/styles'; // import once at the app root
 
 ### Available components
 
-| Component    | Sub-parts                                                                                                                               |
-| ------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `Button`     | `Button.Root`, `Button.Icon`, `Button.Text`                                                                                             |
-| `Accordion`  | `Accordion.Root`, `Accordion.Item`, `Accordion.Header`, `Accordion.Trigger`, `Accordion.Panel`                                          |
-| `Callout`    | `Callout.Root`, `Callout.Icon`, `Callout.Text`                                                                                          |
-| `Checkbox`   | `Checkbox.Root`, `Checkbox.Indicator`                                                                                                   |
-| `Chip`       | `Chip.Root`, `Chip.Icon`, `Chip.Text`                                                                                                   |
-| `Kbd`        | `Kbd.Root`, `Kbd.Key`, `Kbd.Separator`                                                                                                  |
-| `OtpField`   | `OtpField.Root`, `OtpField.Input`, `OtpField.Separator`                                                                                 |
-| `Modal`      | `Modal.Root`, `Modal.Trigger`, `Modal.Panel`, `Modal.Title`, `Modal.Description`, `Modal.Close`                                         |
-| `Popover`    | `Popover.Root`, `Popover.Trigger`, `Popover.Popup`, `Popover.Title`, `Popover.Description`, `Popover.Close`                             |
-| `TextField`  | `TextField.Root`, `TextField.Label`, `TextField.Control`, `TextField.Description`, `TextField.Error`                                    |
-| `Tooltip`    | `Tooltip.Provider`, `Tooltip.Root`, `Tooltip.Trigger`, `Tooltip.Content`                                                                |
-| `Tabs`       | `Tabs.Root`, `Tabs.List`, `Tabs.Tab`, `Tabs.Panel`                                                                                      |
-| `Radio`      | —                                                                                                                                       |
-| `RadioGroup` | —                                                                                                                                       |
-| `Select`     | `Select.Root`, `Select.Label`, `Select.Trigger`, `Select.Popup`, `Select.Item`, `Select.Group`, `Select.GroupLabel`, `Select.Separator` |
-| `Slider`     | `Slider.Root`, `Slider.Label`, `Slider.Value`, `Slider.Control`, `Slider.Track`, `Slider.Indicator`, `Slider.Thumb`                     |
-| `Switch`     | `Switch.Root`, `Switch.Thumb`                                                                                                           |
-| `Toast`      | `Toast.Provider`, `Toast.Viewport`, `Toast.Root`, `Toast.Content`, `Toast.Title`, `Toast.Description`, `Toast.Close`, `Toast.Action`    |
-| `DataGrid`   | —                                                                                                                                       |
+| Component     | Sub-parts                                                                                                                                                                                                    |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Button`      | `Button.Root`, `Button.Icon`, `Button.Text`                                                                                                                                                                  |
+| `Accordion`   | `Accordion.Root`, `Accordion.Item`, `Accordion.Header`, `Accordion.Trigger`, `Accordion.Panel`                                                                                                               |
+| `Callout`     | `Callout.Root`, `Callout.Icon`, `Callout.Text`                                                                                                                                                               |
+| `Checkbox`    | `Checkbox.Root`, `Checkbox.Indicator`                                                                                                                                                                        |
+| `Chip`        | `Chip.Root`, `Chip.Icon`, `Chip.Text`                                                                                                                                                                        |
+| `Kbd`         | `Kbd.Root`, `Kbd.Key`, `Kbd.Separator`                                                                                                                                                                       |
+| `NumberField` | `NumberField.Root`, `NumberField.Label`, `NumberField.Group`, `NumberField.Decrement`, `NumberField.Input`, `NumberField.Increment`, `NumberField.ScrubArea`, `NumberField.Description`, `NumberField.Error` |
+| `OtpField`    | `OtpField.Root`, `OtpField.Input`, `OtpField.Separator`                                                                                                                                                      |
+| `Modal`       | `Modal.Root`, `Modal.Trigger`, `Modal.Panel`, `Modal.Title`, `Modal.Description`, `Modal.Close`                                                                                                              |
+| `Popover`     | `Popover.Root`, `Popover.Trigger`, `Popover.Popup`, `Popover.Title`, `Popover.Description`, `Popover.Close`                                                                                                  |
+| `TextField`   | `TextField.Root`, `TextField.Label`, `TextField.Control`, `TextField.Description`, `TextField.Error`                                                                                                         |
+| `Tooltip`     | `Tooltip.Provider`, `Tooltip.Root`, `Tooltip.Trigger`, `Tooltip.Content`                                                                                                                                     |
+| `Tabs`        | `Tabs.Root`, `Tabs.List`, `Tabs.Tab`, `Tabs.Panel`                                                                                                                                                           |
+| `Radio`       | —                                                                                                                                                                                                            |
+| `RadioGroup`  | —                                                                                                                                                                                                            |
+| `Select`      | `Select.Root`, `Select.Label`, `Select.Trigger`, `Select.Popup`, `Select.Item`, `Select.Group`, `Select.GroupLabel`, `Select.Separator`                                                                      |
+| `Slider`      | `Slider.Root`, `Slider.Label`, `Slider.Value`, `Slider.Control`, `Slider.Track`, `Slider.Indicator`, `Slider.Thumb`                                                                                          |
+| `Switch`      | `Switch.Root`, `Switch.Thumb`                                                                                                                                                                                |
+| `Toast`       | `Toast.Provider`, `Toast.Viewport`, `Toast.Root`, `Toast.Content`, `Toast.Title`, `Toast.Description`, `Toast.Close`, `Toast.Action`                                                                         |
+| `DataGrid`    | —                                                                                                                                                                                                            |
 
 ## Step 3 — Component usage patterns
 
@@ -109,6 +110,46 @@ import { TextField } from '@ontoui/react';
 ```
 
 Use `TextField.Root invalid` to surface validation errors — it wires `TextField.Error` automatically.
+
+### NumberField (numeric input with steppers)
+
+Reach for this over `TextField type="number"` whenever the value is a quantity. The value is a
+number, not a string: `value`, `defaultValue`, and `onValueChange` deal in `number | null`, where
+`null` means the input is empty.
+
+```tsx
+import { NumberField } from '@ontoui/react';
+
+<NumberField.Root name="quantity" defaultValue={1} min={0} max={99}>
+  <NumberField.Label>Quantity</NumberField.Label>
+  <NumberField.Group>
+    <NumberField.Decrement />
+    <NumberField.Input />
+    <NumberField.Increment />
+  </NumberField.Group>
+  <NumberField.Description>Up to 99 per order.</NumberField.Description>
+</NumberField.Root>;
+```
+
+`NumberField.Group` must wrap the input and its buttons — it draws the shared border. `min` and
+`max` clamp the value and disable the buttons at each bound; `step` sets the increment, with
+`largeStep` (shift) and `smallStep` (meta) as modifiers.
+
+`format` takes `Intl.NumberFormat` options, so the field can display a currency or percentage while
+still reporting a plain number. A percent field stores the fraction — `0.15` displays as `15%`.
+
+```tsx
+<NumberField.Root defaultValue={1200} step={100} format={{ style: 'currency', currency: 'USD' }}>
+```
+
+Validation matches `TextField`: set `invalid` on `NumberField.Root` to reveal `NumberField.Error`,
+or drop `invalid` and give each error a `match` (`"rangeUnderflow"`, `"valueMissing"`, …) to react
+to native validation instead.
+
+`NumberField.ScrubArea` wraps the label to make dragging it change the value. It is pointer-only, so
+it must never be the only way to reach a value — the arrow keys and the stepper buttons stay
+available. The buttons are already labelled "Increase"/"Decrease" and sit outside the tab order;
+pass `aria-label` only to translate them, and children only to replace the default icons.
 
 ### Checkbox
 

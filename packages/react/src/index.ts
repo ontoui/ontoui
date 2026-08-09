@@ -39,6 +39,20 @@ export type {
   KbdPlatform,
 } from './components/Kbd';
 
+export { NumberField } from './components/NumberField';
+export type {
+  NumberFieldRootProps,
+  NumberFieldLabelProps,
+  NumberFieldGroupProps,
+  NumberFieldDecrementProps,
+  NumberFieldInputProps,
+  NumberFieldIncrementProps,
+  NumberFieldScrubAreaProps,
+  NumberFieldDescriptionProps,
+  NumberFieldErrorProps,
+  NumberFieldScrubDirection,
+} from './components/NumberField';
+
 export { OtpField } from './components/OtpField';
 export type {
   OtpFieldRootProps,

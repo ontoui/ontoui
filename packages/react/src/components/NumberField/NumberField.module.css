@@ -1,0 +1,180 @@
+/* `Field.Root` — the outer element, which carries the consumer's className and width. */
+.NumberField-Root {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Base UI's `NumberField.Root` — stacks the label, group and messages. */
+.NumberField-Layout {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.NumberField-Label {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #111827;
+}
+
+.NumberField-Root[data-disabled] .NumberField-Label {
+  opacity: 0.5;
+}
+
+.NumberField-Group {
+  box-sizing: border-box;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  height: 36px;
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  transition:
+    border-color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.NumberField-Group:hover:not([data-disabled]):not([data-invalid]) {
+  border-color: #9ca3af;
+}
+
+.NumberField-Group[data-focused] {
+  outline: 2px solid #2b94ff;
+  outline-offset: 2px;
+}
+
+.NumberField-Group[data-invalid] {
+  border-color: #ef4444;
+}
+
+.NumberField-Group[data-invalid][data-focused] {
+  outline-color: #ef4444;
+}
+
+.NumberField-Group[data-disabled] {
+  opacity: 0.5;
+  background-color: #f9fafb;
+}
+
+.NumberField-Input {
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  padding: 0 8px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+  color: #111827;
+  background-color: transparent;
+  border: none;
+  outline: none;
+  appearance: none;
+}
+
+.NumberField-Input::placeholder {
+  color: #9ca3af;
+}
+
+.NumberField-Input[data-disabled] {
+  cursor: not-allowed;
+}
+
+/* The buttons sit inside the group's 1px border, so their corner radius is 1px tighter. */
+.NumberField-Decrement,
+.NumberField-Increment {
+  box-sizing: border-box;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  padding: 0;
+  color: #6b7280;
+  background-color: transparent;
+  border: none;
+  cursor: default;
+  user-select: none;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.NumberField-Decrement {
+  border-right: 1px solid #e5e7eb;
+  border-radius: 7px 0 0 7px;
+}
+
+.NumberField-Increment {
+  border-left: 1px solid #e5e7eb;
+  border-radius: 0 7px 7px 0;
+}
+
+.NumberField-Decrement svg,
+.NumberField-Increment svg {
+  display: block;
+}
+
+.NumberField-Decrement:hover:not([data-disabled]),
+.NumberField-Increment:hover:not([data-disabled]) {
+  color: #111827;
+  background-color: #f3f4f6;
+}
+
+.NumberField-Decrement:active:not([data-disabled]),
+.NumberField-Increment:active:not([data-disabled]) {
+  background-color: #e5e7eb;
+}
+
+.NumberField-Decrement[data-disabled],
+.NumberField-Increment[data-disabled] {
+  cursor: not-allowed;
+}
+
+/* Sized to its content so the drag target matches the label rather than the field width. */
+.NumberField-ScrubArea {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  user-select: none;
+  touch-action: none;
+}
+
+.NumberField-ScrubArea_direction_horizontal {
+  cursor: ew-resize;
+}
+
+.NumberField-ScrubArea_direction_vertical {
+  cursor: ns-resize;
+}
+
+.NumberField-Root[data-disabled] .NumberField-ScrubArea {
+  cursor: not-allowed;
+}
+
+.NumberField-ScrubAreaCursor {
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.3));
+}
+
+.NumberField-Description {
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #6b7280;
+  margin: 0;
+}
+
+.NumberField-Root[data-disabled] .NumberField-Description {
+  opacity: 0.5;
+}
+
+.NumberField-Error {
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #ef4444;
+  margin: 0;
+}

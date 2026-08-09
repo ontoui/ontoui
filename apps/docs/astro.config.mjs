@@ -39,6 +39,7 @@ export default defineConfig({
             { label: 'DataGrid', slug: 'components/datagrid' },
             { label: 'Kbd', slug: 'components/kbd' },
             { label: 'Modal', slug: 'components/modal' },
+            { label: 'NumberField', slug: 'components/numberfield' },
             { label: 'OTP Field', slug: 'components/otpfield' },
             { label: 'Popover', slug: 'components/popover' },
             { label: 'Radio Group', slug: 'components/radiogroup' },
