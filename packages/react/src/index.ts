@@ -162,6 +162,15 @@ export type {
   XYPadYDirection,
 } from './components/XYPad';
 
+export { Truncate } from './components/Truncate';
+export type {
+  TruncateRootProps,
+  TruncateTextProps,
+  TruncateTooltipProps,
+  TruncateToggleProps,
+  TruncateMode,
+} from './components/Truncate';
+
 export { CommandMenu } from './components/CommandMenu';
 export type {
   CommandMenuRootProps,

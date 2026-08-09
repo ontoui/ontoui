@@ -50,6 +50,7 @@ import '@ontoui/react/styles'; // import once at the app root
 | `Popover`     | `Popover.Root`, `Popover.Trigger`, `Popover.Popup`, `Popover.Title`, `Popover.Description`, `Popover.Close`                                                                                                  |
 | `TextField`   | `TextField.Root`, `TextField.Label`, `TextField.Control`, `TextField.Description`, `TextField.Error`                                                                                                         |
 | `Tooltip`     | `Tooltip.Provider`, `Tooltip.Root`, `Tooltip.Trigger`, `Tooltip.Content`                                                                                                                                     |
+| `Truncate`    | `Truncate.Root`, `Truncate.Text`, `Truncate.Tooltip`, `Truncate.Toggle`                                                                                                                                      |
 | `Tabs`        | `Tabs.Root`, `Tabs.List`, `Tabs.Tab`, `Tabs.Panel`                                                                                                                                                           |
 | `Radio`       | —                                                                                                                                                                                                            |
 | `RadioGroup`  | —                                                                                                                                                                                                            |
@@ -305,6 +306,56 @@ import { Tooltip } from '@ontoui/react';
   </Tooltip.Root>
 </Tooltip.Provider>;
 ```
+
+### Truncate
+
+Text shortened to fit its container. Use it for any value that can outgrow its column — a
+path, a title, a paragraph — instead of `text-overflow: ellipsis` by hand.
+
+`Truncate.Text` takes a string. Nothing is cut out of the DOM: all three modes leave the whole
+value in the markup and let CSS hide the overflow, so screen readers read it and a copy takes
+it whole.
+
+```tsx
+import { Truncate } from '@ontoui/react';
+
+// mode: 'end' (default) | 'middle' | 'clamp'
+<Truncate.Root>
+  <Truncate.Text>{filePath}</Truncate.Text>
+  <Truncate.Tooltip />
+</Truncate.Root>;
+```
+
+`Truncate.Tooltip` shows the full text, and only while text is actually hidden — a value that
+fits gets no tooltip and no tab stop. Omit the part to turn both off. It joins the delay group
+of an enclosing `Tooltip.Provider`, so a table of truncated cells opens without re-waiting the
+delay on every cell.
+
+`mode="middle"` keeps both ends and drops the middle — paths, hashes, addresses. `endChars` is
+how many characters are pinned to the tail; the head takes the leftover width. Set it to the
+length of the part that must survive.
+
+```tsx
+<Truncate.Root mode="middle" endChars={6}>
+  <Truncate.Text>0x71C7656EC7ab88b098defB751B7401B5f6d8976F</Truncate.Text>
+  <Truncate.Tooltip />
+</Truncate.Root>
+```
+
+`mode="clamp"` shows `lines` lines of prose, with `Truncate.Toggle` revealing the rest. The
+toggle renders only when the text actually overflows, carries `aria-expanded`, and takes a
+render prop for its label. Use a toggle or a tooltip, not both.
+
+```tsx
+<Truncate.Root mode="clamp" lines={3}>
+  <Truncate.Text>{review}</Truncate.Text>
+  <Truncate.Toggle>{(expanded) => (expanded ? 'Collapse' : 'Read more')}</Truncate.Toggle>
+</Truncate.Root>
+```
+
+There is nothing to truncate against until something bounds the width — a fixed width, a table
+cell, or a flex or grid track. An ancestor between that track and the text needs
+`min-width: 0`, or it is sized by its content and never clips.
 
 ### Tabs
 

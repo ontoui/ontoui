@@ -50,6 +50,7 @@ export default defineConfig({
             { label: 'TextField', slug: 'components/textfield' },
             { label: 'Toast', slug: 'components/toast' },
             { label: 'Tooltip', slug: 'components/tooltip' },
+            { label: 'Truncate', slug: 'components/truncate' },
             { label: 'XY Pad', slug: 'components/xypad' },
           ],
         },

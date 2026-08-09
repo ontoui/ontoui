@@ -42,4 +42,5 @@ import '@ontoui/react/styles';
 - [Text Field](https://ontoui.com/components/textfield/): Single-line or multi-line text input.
 - [Toast](https://ontoui.com/components/toast/): Brief notification messages.
 - [Tooltip](https://ontoui.com/components/tooltip/): Contextual information shown on hover or focus.
+- [Truncate](https://ontoui.com/components/truncate/): Text shortened to fit, with a tooltip only when something is actually hidden.
 - [XY Pad](https://ontoui.com/components/xypad/): Two-dimensional slider for setting a pair of values with one gesture.

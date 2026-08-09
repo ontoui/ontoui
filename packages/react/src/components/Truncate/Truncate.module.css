@@ -1,0 +1,100 @@
+.Truncate {
+  display: block;
+  /* A box that truncates has to be allowed to be narrower than its text. As a flex or
+     grid item it would otherwise be sized by its content and never clip at all. */
+  min-width: 0;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #111827;
+}
+
+.Truncate-Text {
+  display: block;
+  min-width: 0;
+}
+
+/* The text only takes focus while it is clipped and has a tooltip to reveal, so this
+   outline marks a tab stop that genuinely leads somewhere. */
+.Truncate-Text:focus-visible {
+  outline: 2px solid #6694ff;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* One line, trailing ellipsis. The browser measures and places it. */
+.Truncate-Text_mode_end {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Two segments side by side: the leading one takes whatever width is left over and
+   ellipses itself, the trailing one is pinned at its natural width. The cut lands
+   wherever the container allows, so the split follows a resize with nothing measured in
+   JavaScript — and both segments keep their real text, so a copy takes the whole value. */
+.Truncate-Text_mode_middle {
+  display: flex;
+  /* The tail refuses to shrink, so a container narrower than the tail alone has to clip it
+     here rather than let it spill over whatever sits next to the text. */
+  overflow: hidden;
+}
+
+.Truncate-Start {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* Each segment is its own line box, and a plain `nowrap` would drop a space sitting on
+     the split — joining two words that are separate in the source. */
+  white-space: pre;
+}
+
+.Truncate-End {
+  /* The tail is the point of this mode: it never shrinks and never ellipses. */
+  flex: 0 0 auto;
+  white-space: pre;
+}
+
+.Truncate-Text_mode_clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--truncate-lines, 3);
+  line-clamp: var(--truncate-lines, 3);
+  overflow: hidden;
+}
+
+.Truncate-Text_mode_clamp[data-expanded] {
+  display: block;
+  overflow: visible;
+}
+
+.Truncate-Toggle {
+  display: inline-block;
+  margin-block-start: 2px;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #6694ff;
+  cursor: pointer;
+}
+
+.Truncate-Toggle:hover {
+  color: #1d4ed8;
+}
+
+.Truncate-Toggle:focus-visible {
+  outline: 2px solid #6694ff;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* A path, a hash or a URL is one unbroken word, and would run out past the edge of the
+   popup instead of wrapping inside it. */
+.Truncate-Tooltip {
+  max-width: 360px;
+  overflow-wrap: anywhere;
+}
