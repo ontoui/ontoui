@@ -25,6 +25,7 @@ import '@ontoui/react/styles';
 - [Getting Started](https://ontoui.com/overview/getting-started/): Install the package, import styles, and use your first component.
 - [Button](https://ontoui.com/components/button/): Interactive element that performs an action when clicked.
 - [Accordion](https://ontoui.com/components/accordion/): Set of collapsible panels with headings.
+- [Callout](https://ontoui.com/components/callout/): Block of highlighted text that draws attention to a message.
 - [Checkbox](https://ontoui.com/components/checkbox/): Toggleable input that represents a boolean value.
 - [Chip](https://ontoui.com/components/chip/): Compact label for a tag, category, or attribute.
 - [DataGrid](https://ontoui.com/components/datagrid/): Table component for displaying structured data.

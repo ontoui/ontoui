@@ -40,6 +40,7 @@ import '@ontoui/react/styles'; // import once at the app root
 | ------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
 | `Button`     | `Button.Root`, `Button.Icon`, `Button.Text`                                                                                             |
 | `Accordion`  | `Accordion.Root`, `Accordion.Item`, `Accordion.Header`, `Accordion.Trigger`, `Accordion.Panel`                                          |
+| `Callout`    | `Callout.Root`, `Callout.Icon`, `Callout.Text`                                                                                          |
 | `Checkbox`   | `Checkbox.Root`, `Checkbox.Indicator`                                                                                                   |
 | `Chip`       | `Chip.Root`, `Chip.Icon`, `Chip.Text`                                                                                                   |
 | `OtpField`   | `OtpField.Root`, `OtpField.Input`, `OtpField.Separator`                                                                                 |
@@ -142,6 +143,33 @@ import { Chip } from '@ontoui/react';
 `Chip.Icon` goes before or after `Chip.Text` for a leading or trailing icon. Color is decorative —
 keep the meaning in the label text, not the tint alone. Omitting `Chip.Text` renders an icon-only
 square, which needs `role="img"` and `aria-label` on `Chip.Root` to have any accessible name.
+
+### Callout
+
+A tinted block of text — no state, no interaction. `Callout.Text` is a `<div>`, so the message can
+hold block content such as a paragraph or a list.
+
+```tsx
+import { Callout } from '@ontoui/react';
+
+// color: 'default' (default) | 'success' | 'warning' | 'danger'
+<Callout.Root>
+  <Callout.Text>Changes are saved automatically as you type.</Callout.Text>
+</Callout.Root>
+
+<Callout.Root color="danger" role="alert">
+  <Callout.Icon>
+    <AlertIcon />
+  </Callout.Icon>
+  <Callout.Text>
+    <strong>Payment failed.</strong> Update your card to keep your subscription.
+  </Callout.Text>
+</Callout.Root>
+```
+
+`Callout.Icon` goes before or after `Callout.Text` for a leading or trailing icon. Color and icon are
+both decorative — keep the meaning in the text. A callout that appears in response to a user action
+needs `role="status"` (informational) or `role="alert"` (interrupting error) to be announced.
 
 ### Modal
 

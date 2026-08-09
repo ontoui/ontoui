@@ -32,6 +32,7 @@ export default defineConfig({
           items: [
             { label: 'Accordion', slug: 'components/accordion' },
             { label: 'Button', slug: 'components/button' },
+            { label: 'Callout', slug: 'components/callout' },
             { label: 'Checkbox', slug: 'components/checkbox' },
             { label: 'Chip', slug: 'components/chip' },
             { label: 'CommandMenu', slug: 'components/commandmenu' },

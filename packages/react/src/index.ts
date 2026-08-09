@@ -16,6 +16,14 @@ export type {
   ButtonVariant,
 } from './components/Button';
 
+export { Callout } from './components/Callout';
+export type {
+  CalloutRootProps,
+  CalloutIconProps,
+  CalloutTextProps,
+  CalloutColor,
+} from './components/Callout';
+
 export { Checkbox } from './components/Checkbox';
 export type { CheckboxRootProps, CheckboxIndicatorProps } from './components/Checkbox';
 

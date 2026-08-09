@@ -1,0 +1,58 @@
+.Callout {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  border-radius: 10px;
+}
+
+.Callout-Icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 1.5em; /* one line box, so the icon centers on the first line */
+}
+
+.Callout-Icon svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+/* Fills the row so block content inside it wraps against the box, not its own
+   max-content width; min-width lets long unbreakable words shrink instead of
+   overflowing. */
+.Callout-Text {
+  flex: 1;
+  min-width: 0;
+}
+
+/*
+ * Same background tints as Chip, but a darker text tone from the same hue: a chip
+ * holds a short label, a callout holds a sentence, so its text has to clear AA.
+ */
+.Callout_color_default {
+  color: #4b5563;
+  background-color: #f8f8f8;
+}
+
+.Callout_color_success {
+  color: #1c7a45;
+  background-color: #dcfce7;
+}
+
+.Callout_color_warning {
+  color: #9a5b1a;
+  background-color: #fef3c7;
+}
+
+.Callout_color_danger {
+  color: #b3413f;
+  background-color: #fee2e2;
+}
