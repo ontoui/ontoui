@@ -47,6 +47,7 @@ export default defineConfig({
             { label: 'Radio Group', slug: 'components/radiogroup' },
             { label: 'Select', slug: 'components/select' },
             { label: 'Slider', slug: 'components/slider' },
+            { label: 'Sparkline', slug: 'components/sparkline' },
             { label: 'Switch', slug: 'components/switch' },
             { label: 'Tabs', slug: 'components/tabs' },
             { label: 'TextField', slug: 'components/textfield' },

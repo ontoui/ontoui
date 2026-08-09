@@ -1,0 +1,87 @@
+/*
+ * A chart the size of a word: it sits on the text baseline and takes its tint from one
+ * variable, so a cell or a card restyles the whole series in one declaration.
+ */
+.Sparkline {
+  --sparkline-color: #6694ff;
+
+  display: inline-block;
+  vertical-align: middle;
+  overflow: hidden;
+}
+
+.Sparkline_color_success {
+  --sparkline-color: #16a34a;
+}
+
+.Sparkline_color_warning {
+  --sparkline-color: #d97706;
+}
+
+.Sparkline_color_danger {
+  --sparkline-color: #dc2626;
+}
+
+/*
+ * Round joins keep a stroke this thin from spiking at a sharp turn, and a round cap is what
+ * renders a lone reading — a zero-length subpath — as a dot.
+ */
+.Sparkline-Line {
+  fill: none;
+  stroke: var(--sparkline-color);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Weight under the line, not a second mark: it stays well below the stroke it belongs to. */
+.Sparkline-Area {
+  fill: var(--sparkline-color);
+  fill-opacity: 0.16;
+  stroke: none;
+}
+
+.Sparkline-Bar {
+  fill: var(--sparkline-color);
+}
+
+/* The ring separates the dot from the line it sits on when the series doubles back under it. */
+.Sparkline-Spot {
+  fill: var(--sparkline-color);
+  stroke: #ffffff;
+  stroke-width: 1;
+}
+
+.Sparkline-Baseline {
+  stroke: #e5e7eb;
+  stroke-width: 1;
+}
+
+/*
+ * Forced colors drops every author color, which would leave the chart blank. The system ink
+ * carries the marks instead, and the baseline drops to the border color so it stays recessive.
+ */
+@media (forced-colors: active) {
+  .Sparkline-Line {
+    stroke: CanvasText;
+  }
+
+  .Sparkline-Area,
+  .Sparkline-Bar,
+  .Sparkline-Spot {
+    fill: CanvasText;
+  }
+
+  /* The ring is the surface showing through, so it follows the background, not the ink. */
+  .Sparkline-Spot {
+    stroke: Canvas;
+  }
+
+  .Sparkline-Area {
+    fill-opacity: 0.3;
+  }
+
+  .Sparkline-Baseline {
+    stroke: GrayText;
+  }
+}

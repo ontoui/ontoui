@@ -102,6 +102,20 @@ export type {
   ProgressColor,
 } from './components/Progress';
 
+export { Sparkline } from './components/Sparkline';
+export type {
+  SparklineRootProps,
+  SparklineLineProps,
+  SparklineAreaProps,
+  SparklineBarsProps,
+  SparklineSpotProps,
+  SparklineBaselineProps,
+  SparklineColor,
+  SparklineSpotPoint,
+  SparklineDirection,
+  SparklineSummary,
+} from './components/Sparkline';
+
 export { TextField } from './components/TextField';
 export type {
   TextFieldRootProps,

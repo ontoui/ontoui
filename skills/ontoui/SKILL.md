@@ -58,6 +58,7 @@ import '@ontoui/react/styles'; // import once at the app root
 | `RadioGroup`       | —                                                                                                                                                                                                            |
 | `Select`           | `Select.Root`, `Select.Label`, `Select.Trigger`, `Select.Popup`, `Select.Item`, `Select.Group`, `Select.GroupLabel`, `Select.Separator`                                                                      |
 | `Slider`           | `Slider.Root`, `Slider.Label`, `Slider.Value`, `Slider.Control`, `Slider.Track`, `Slider.Indicator`, `Slider.Thumb`                                                                                          |
+| `Sparkline`        | `Sparkline.Root`, `Sparkline.Line`, `Sparkline.Area`, `Sparkline.Bars`, `Sparkline.Spot`, `Sparkline.Baseline`                                                                                               |
 | `Switch`           | `Switch.Root`, `Switch.Thumb`                                                                                                                                                                                |
 | `Toast`            | `Toast.Provider`, `Toast.Viewport`, `Toast.Root`, `Toast.Content`, `Toast.Title`, `Toast.Description`, `Toast.Close`, `Toast.Action`                                                                         |
 | `XYPad`            | `XYPad.Root`, `XYPad.Label`, `XYPad.Value`, `XYPad.Control`, `XYPad.Grid`, `XYPad.Thumb`                                                                                                                     |
@@ -660,9 +661,69 @@ import { Toast } from '@ontoui/react';
 import { DataGrid } from '@ontoui/react';
 
 <DataGrid
-  rows={rows} // array of row objects
+  data={rows} // array of row objects
   columns={columns} // column definitions
 />;
+```
+
+### Sparkline
+
+A chart the size of a word — a trend beside a number, in a grid cell, or on a metric card. No
+axes and no legend: it carries the shape, and the number beside it carries the value.
+
+`data` is a plain array of numbers, oldest first and evenly spaced. `null` is a gap: it keeps
+its place on the axis and breaks the line rather than being drawn across.
+
+```tsx
+import { Sparkline } from '@ontoui/react';
+
+<Sparkline.Root data={[12, 18, 15, 26, 24, 33, 30, 41]}>
+  <Sparkline.Line />
+  <Sparkline.Spot />
+</Sparkline.Root>;
+```
+
+SVG paints in document order, so write the parts in the order they stack: baseline, area, line,
+spot. Use `Sparkline.Line` for something continuous (a rate, a price, a latency) and
+`Sparkline.Bars` for counts read one at a time (deploys per day, errors per hour).
+
+`width` and `height` are pixels and default to `80 × 20`. Give every cell in a column the same
+size, so the column scans as one chart:
+
+```tsx
+{
+  accessorKey: 'trend',
+  header: 'Last 8h',
+  cell: ({ row }) => (
+    <Sparkline.Root data={row.original.trend} width={72} height={18}>
+      <Sparkline.Line />
+      <Sparkline.Spot />
+    </Sparkline.Root>
+  ),
+}
+```
+
+The range is taken from the data, so each chart fills its own box and two sparklines are
+comparable only when both are given the same `min` and `max`. `baseline` is what bars stand on
+and areas fill down to — `0` when the range spans it, the bottom of the range otherwise.
+
+```tsx
+<Sparkline.Root data={netFlow} width={160} height={40} min={-10} max={10}>
+  <Sparkline.Bars />
+  <Sparkline.Baseline />
+</Sparkline.Root>
+```
+
+The root is `role="img"` with a name worded from the series. Pass `getAriaLabel` to name the
+subject, or `aria-hidden` when the same numbers are already written beside it — as they are on
+a metric card.
+
+```tsx
+<Sparkline.Root data={requests} width={148} height={36} aria-hidden>
+  <Sparkline.Area />
+  <Sparkline.Line />
+  <Sparkline.Spot />
+</Sparkline.Root>
 ```
 
 ## Step 4 — Accessibility

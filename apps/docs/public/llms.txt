@@ -39,6 +39,7 @@ import '@ontoui/react/styles';
 - [Radio Group](https://ontoui.com/components/radiogroup/): Group of mutually exclusive radio inputs.
 - [Select](https://ontoui.com/components/select/): Dropdown input for selecting from a list of options.
 - [Slider](https://ontoui.com/components/slider/): Range input for selecting a numeric value.
+- [Sparkline](https://ontoui.com/components/sparkline/): Chart the size of a word, for a trend that has to sit inside a sentence, a cell, or a metric card.
 - [Switch](https://ontoui.com/components/switch/): Toggle input for on/off states.
 - [Tabs](https://ontoui.com/components/tabs/): Tabbed interface for switching between views.
 - [Text Field](https://ontoui.com/components/textfield/): Single-line or multi-line text input.
