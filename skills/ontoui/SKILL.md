@@ -94,7 +94,15 @@ import { Button } from '@ontoui/react';
     <XIcon />
   </Button.Icon>
 </Button.Root>
+
+// type: 'button' (default) | 'submit' | 'reset'
+<Button.Root type="submit">
+  <Button.Text>Save</Button.Text>
+</Button.Root>
 ```
+
+`type` defaults to `'button'`, so a button inside a form does nothing until it is asked to —
+mark the submitting button `type="submit"` explicitly.
 
 ### TextField (form field with label + validation)
 

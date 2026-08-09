@@ -1,3 +1,4 @@
+import * as React from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Button } from './Button';
@@ -61,6 +62,57 @@ describe('Button', () => {
       </Button.Root>,
     );
     expect(screen.getByRole('button')).toHaveClass('Button_variant_secondary');
+  });
+
+  it('defaults to type="button"', () => {
+    render(
+      <Button.Root>
+        <Button.Text>Click me</Button.Text>
+      </Button.Root>,
+    );
+    expect(screen.getByRole('button')).toHaveAttribute('type', 'button');
+  });
+
+  it('applies the type prop', () => {
+    const { rerender } = render(
+      <Button.Root type="submit">
+        <Button.Text>Save</Button.Text>
+      </Button.Root>,
+    );
+    expect(screen.getByRole('button')).toHaveAttribute('type', 'submit');
+
+    rerender(
+      <Button.Root type="reset">
+        <Button.Text>Reset</Button.Text>
+      </Button.Root>,
+    );
+    expect(screen.getByRole('button')).toHaveAttribute('type', 'reset');
+  });
+
+  it('submits the enclosing form with type="submit"', async () => {
+    const handleSubmit = vi.fn((event: React.FormEvent) => event.preventDefault());
+    render(
+      <form onSubmit={handleSubmit}>
+        <Button.Root type="submit">
+          <Button.Text>Save</Button.Text>
+        </Button.Root>
+      </form>,
+    );
+    await userEvent.click(screen.getByRole('button'));
+    expect(handleSubmit).toHaveBeenCalledTimes(1);
+  });
+
+  it('leaves the enclosing form alone by default', async () => {
+    const handleSubmit = vi.fn((event: React.FormEvent) => event.preventDefault());
+    render(
+      <form onSubmit={handleSubmit}>
+        <Button.Root>
+          <Button.Text>Save</Button.Text>
+        </Button.Root>
+      </form>,
+    );
+    await userEvent.click(screen.getByRole('button'));
+    expect(handleSubmit).not.toHaveBeenCalled();
   });
 
   it('calls onClick handler', async () => {

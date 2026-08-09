@@ -14,6 +14,7 @@ export type {
   ButtonIconProps,
   ButtonTextProps,
   ButtonVariant,
+  ButtonType,
 } from './components/Button';
 
 export { Callout } from './components/Callout';

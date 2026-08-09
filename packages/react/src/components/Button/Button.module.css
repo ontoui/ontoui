@@ -69,6 +69,7 @@
 .Button_variant_secondary {
   color: #8d8d8d;
   background-color: #fcfcfc;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1) inset;
 }
 
 .Button_variant_secondary:hover:not([disabled]) {

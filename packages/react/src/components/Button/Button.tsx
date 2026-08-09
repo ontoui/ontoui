@@ -5,11 +5,15 @@ import styles from './Button.module.css';
 
 export type ButtonVariant = 'primary' | 'secondary';
 
+export type ButtonType = 'button' | 'submit' | 'reset';
+
 export interface ButtonRootProps {
   children?: React.ReactNode;
   id?: string;
   className?: string;
   variant?: ButtonVariant;
+  /** What the button does inside a form. Defaults to `button`, which submits nothing. */
+  type?: ButtonType;
   disabled?: boolean;
   /** Accessible name. Required when the button has no `Button.Text`. */
   'aria-label'?: string;
@@ -19,7 +23,7 @@ export interface ButtonRootProps {
 }
 
 const Root = React.forwardRef<HTMLButtonElement, ButtonRootProps>(function Root(
-  { children, className, variant = 'primary', disabled = false, ...rest },
+  { children, className, variant = 'primary', type = 'button', disabled = false, ...rest },
   ref,
 ) {
   const cls = [styles.Button, styles[`Button_variant_${variant}`], className]
@@ -27,7 +31,7 @@ const Root = React.forwardRef<HTMLButtonElement, ButtonRootProps>(function Root(
     .join(' ');
 
   return (
-    <BaseButton ref={ref} className={cls} disabled={disabled} {...rest}>
+    <BaseButton ref={ref} className={cls} type={type} disabled={disabled} {...rest}>
       {children}
     </BaseButton>
   );
