@@ -1,4 +1,4 @@
-import type { FC } from 'react';
+import { useEffect, useState, type FC } from 'react';
 import { CommandMenu } from '@ontoui/react';
 
 const row: React.CSSProperties = {
@@ -13,8 +13,9 @@ const commands = ['New File', 'New Window', 'Open Folder', 'Save', 'Close Editor
 
 export const GeneralDemo: FC = () => (
   <div className="not-content" style={row}>
-    <div style={{ width: '360px' }}>
-      <CommandMenu.Root items={commands}>
+    <CommandMenu.Root items={commands}>
+      <CommandMenu.Trigger>Open command menu</CommandMenu.Trigger>
+      <CommandMenu.Panel>
         <CommandMenu.Input placeholder="Type a command or search..." />
         <CommandMenu.List>
           {(item: string) => (
@@ -24,8 +25,8 @@ export const GeneralDemo: FC = () => (
           )}
         </CommandMenu.List>
         <CommandMenu.Empty>No results found.</CommandMenu.Empty>
-      </CommandMenu.Root>
-    </div>
+      </CommandMenu.Panel>
+    </CommandMenu.Root>
   </div>
 );
 
@@ -36,8 +37,9 @@ const groupedCommands = [
 
 export const GroupedDemo: FC = () => (
   <div className="not-content" style={row}>
-    <div style={{ width: '360px' }}>
-      <CommandMenu.Root items={groupedCommands}>
+    <CommandMenu.Root items={groupedCommands}>
+      <CommandMenu.Trigger>Open command menu</CommandMenu.Trigger>
+      <CommandMenu.Panel>
         <CommandMenu.Input placeholder="Type a command or search..." />
         <CommandMenu.List>
           {(group: { value: string; items: string[] }) => (
@@ -52,7 +54,43 @@ export const GroupedDemo: FC = () => (
           )}
         </CommandMenu.List>
         <CommandMenu.Empty>No results found.</CommandMenu.Empty>
-      </CommandMenu.Root>
-    </div>
+      </CommandMenu.Panel>
+    </CommandMenu.Root>
   </div>
 );
+
+export const ShortcutDemo: FC = () => {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'k' && (event.metaKey || event.ctrlKey)) {
+        event.preventDefault();
+        setOpen((current) => !current);
+      }
+    }
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  return (
+    <div className="not-content" style={row}>
+      <span>
+        Press <kbd>⌘</kbd> <kbd>K</kbd> to open the command menu.
+      </span>
+      <CommandMenu.Root items={commands} open={open} onOpenChange={setOpen}>
+        <CommandMenu.Panel>
+          <CommandMenu.Input placeholder="Type a command or search..." />
+          <CommandMenu.List>
+            {(item: string) => (
+              <CommandMenu.Item key={item} value={item}>
+                {item}
+              </CommandMenu.Item>
+            )}
+          </CommandMenu.List>
+          <CommandMenu.Empty>No results found.</CommandMenu.Empty>
+        </CommandMenu.Panel>
+      </CommandMenu.Root>
+    </div>
+  );
+};

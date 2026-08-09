@@ -1,10 +1,29 @@
 import * as React from 'react';
 import { Autocomplete as AutocompleteBase } from '@base-ui/react/autocomplete';
+import { Dialog } from '@base-ui/react/dialog';
 import styles from './CommandMenu.module.css';
+import { Button } from '../Button';
+
+interface CommandMenuContextValue {
+  items?: readonly unknown[];
+  value?: string;
+  defaultValue?: string;
+  onValueChange?: (value: string) => void;
+  close: () => void;
+}
+
+const CommandMenuContext = React.createContext<CommandMenuContextValue | null>(null);
+
+function useCommandMenuContext(part: string): CommandMenuContextValue {
+  const context = React.useContext(CommandMenuContext);
+  if (!context) {
+    throw new Error(`CommandMenu.${part} must be rendered inside CommandMenu.Root.`);
+  }
+  return context;
+}
 
 export interface CommandMenuRootProps {
   children?: React.ReactNode;
-  className?: string;
   /**
    * The items to filter against the search query.
    * Can be a flat array of items or an array of groups with items.
@@ -22,29 +41,121 @@ export interface CommandMenuRootProps {
    * Event handler called when the search query changes.
    */
   onValueChange?: (value: string) => void;
+  /**
+   * Whether the command menu is open. Use when controlled.
+   */
+  open?: boolean;
+  /**
+   * Whether the command menu is open when initially rendered.
+   * @default false
+   */
+  defaultOpen?: boolean;
+  /**
+   * Event handler called when the command menu is opened or closed.
+   */
+  onOpenChange?: (open: boolean) => void;
 }
 
 const Root = function Root({
   children,
-  className,
   items,
   value,
   defaultValue,
   onValueChange,
+  open,
+  defaultOpen = false,
+  onOpenChange,
 }: CommandMenuRootProps) {
+  const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen);
+  const isControlled = open !== undefined;
+  const isOpen = isControlled ? open : uncontrolledOpen;
+
+  // Kept in a ref so `close` stays stable across renders and doesn't invalidate
+  // the context value on every keystroke in the input.
+  const onOpenChangeRef = React.useRef(onOpenChange);
+  const isControlledRef = React.useRef(isControlled);
+  React.useEffect(() => {
+    onOpenChangeRef.current = onOpenChange;
+    isControlledRef.current = isControlled;
+  });
+
+  const setOpen = React.useCallback((nextOpen: boolean) => {
+    if (!isControlledRef.current) {
+      setUncontrolledOpen(nextOpen);
+    }
+    onOpenChangeRef.current?.(nextOpen);
+  }, []);
+
+  const close = React.useCallback(() => setOpen(false), [setOpen]);
+
+  const context = React.useMemo<CommandMenuContextValue>(
+    () => ({ items, value, defaultValue, onValueChange, close }),
+    [items, value, defaultValue, onValueChange, close],
+  );
+
   return (
-    <AutocompleteBase.Root
-      inline
-      items={items}
-      value={value}
-      defaultValue={defaultValue}
-      onValueChange={onValueChange}
-    >
-      <div className={[styles.CommandMenu, className].filter(Boolean).join(' ')}>{children}</div>
-    </AutocompleteBase.Root>
+    <CommandMenuContext.Provider value={context}>
+      <Dialog.Root open={isOpen} onOpenChange={setOpen}>
+        {children}
+      </Dialog.Root>
+    </CommandMenuContext.Provider>
   );
 };
 Root.displayName = 'CommandMenu.Root';
+
+export interface CommandMenuTriggerProps {
+  children?: React.ReactNode;
+  /** @default <Button.Root /> */
+  render?: React.ReactElement;
+}
+
+const Trigger = function Trigger({
+  children,
+  render = <Button.Root variant="secondary" />,
+}: CommandMenuTriggerProps) {
+  return <Dialog.Trigger render={render}>{children}</Dialog.Trigger>;
+};
+Trigger.displayName = 'CommandMenu.Trigger';
+
+export interface CommandMenuPanelProps {
+  children?: React.ReactNode;
+  className?: string;
+  /**
+   * The accessible name of the dialog.
+   * @default 'Command menu'
+   */
+  'aria-label'?: string;
+}
+
+const Panel = React.forwardRef<HTMLDivElement, CommandMenuPanelProps>(function Panel(
+  { children, className, 'aria-label': ariaLabel = 'Command menu', ...rest },
+  ref,
+) {
+  const { items, value, defaultValue, onValueChange } = useCommandMenuContext('Panel');
+
+  return (
+    <Dialog.Portal>
+      <Dialog.Backdrop className={styles['CommandMenu-Backdrop']} />
+      <Dialog.Popup
+        ref={ref}
+        aria-label={ariaLabel}
+        className={[styles.CommandMenu, className].filter(Boolean).join(' ')}
+        {...rest}
+      >
+        <AutocompleteBase.Root
+          inline
+          items={items}
+          value={value}
+          defaultValue={defaultValue}
+          onValueChange={onValueChange}
+        >
+          {children}
+        </AutocompleteBase.Root>
+      </Dialog.Popup>
+    </Dialog.Portal>
+  );
+});
+Panel.displayName = 'CommandMenu.Panel';
 
 export interface CommandMenuInputProps {
   className?: string;
@@ -133,18 +244,35 @@ export interface CommandMenuItemProps {
   value?: unknown;
   disabled?: boolean;
   onClick?: React.MouseEventHandler<HTMLDivElement>;
+  /**
+   * Whether choosing this item closes the command menu.
+   * @default true
+   */
+  closeOnSelect?: boolean;
 }
 
 const Item = React.forwardRef<HTMLDivElement, CommandMenuItemProps>(function Item(
-  { children, className, value, disabled, onClick, ...rest },
+  { children, className, value, disabled, onClick, closeOnSelect = true, ...rest },
   ref,
 ) {
+  const { close } = useCommandMenuContext('Item');
+
+  const handleClick = React.useCallback(
+    (event: React.MouseEvent<HTMLDivElement>) => {
+      onClick?.(event);
+      if (closeOnSelect) {
+        close();
+      }
+    },
+    [onClick, closeOnSelect, close],
+  );
+
   return (
     <AutocompleteBase.Item
       ref={ref}
       value={value}
       disabled={disabled}
-      onClick={onClick}
+      onClick={handleClick}
       className={[styles['CommandMenu-Item'], className].filter(Boolean).join(' ')}
       {...rest}
     >
@@ -216,6 +344,8 @@ Separator.displayName = 'CommandMenu.Separator';
 
 export const CommandMenu = {
   Root,
+  Trigger,
+  Panel,
   Input,
   List,
   Empty,

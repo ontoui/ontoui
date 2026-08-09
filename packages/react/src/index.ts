@@ -130,6 +130,8 @@ export type { DataGridProps } from './components/DataGrid';
 export { CommandMenu } from './components/CommandMenu';
 export type {
   CommandMenuRootProps,
+  CommandMenuTriggerProps,
+  CommandMenuPanelProps,
   CommandMenuInputProps,
   CommandMenuListProps,
   CommandMenuEmptyProps,
