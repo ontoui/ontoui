@@ -34,7 +34,7 @@
   ],
   "scripts": {
     "build": "vite build",
-    "dev": "vite build --watch",
+    "dev": "ONTOUI_WATCH=1 vite build --watch",
     "lint": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",

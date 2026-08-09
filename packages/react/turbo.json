@@ -1,0 +1,15 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "dev": {
+      // The watch build skips declaration generation (see vite.config.ts), so
+      // run the package's own cached `build` first to put `dist/index.d.ts` in
+      // place. Scoped to this package rather than the root `dev` task so the
+      // docs app doesn't run a full `astro build` before its dev server.
+      "dependsOn": ["^build", "build"],
+      "persistent": true,
+      "cache": false
+    }
+  }
+}
