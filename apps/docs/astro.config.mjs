@@ -33,6 +33,7 @@ export default defineConfig({
             { label: 'Accordion', slug: 'components/accordion' },
             { label: 'Button', slug: 'components/button' },
             { label: 'Checkbox', slug: 'components/checkbox' },
+            { label: 'Chip', slug: 'components/chip' },
             { label: 'CommandMenu', slug: 'components/commandmenu' },
             { label: 'DataGrid', slug: 'components/datagrid' },
             { label: 'Modal', slug: 'components/modal' },

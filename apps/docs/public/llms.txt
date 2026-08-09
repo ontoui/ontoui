@@ -26,6 +26,7 @@ import '@ontoui/react/styles';
 - [Button](https://ontoui.com/components/button/): Interactive element that performs an action when clicked.
 - [Accordion](https://ontoui.com/components/accordion/): Set of collapsible panels with headings.
 - [Checkbox](https://ontoui.com/components/checkbox/): Toggleable input that represents a boolean value.
+- [Chip](https://ontoui.com/components/chip/): Compact label for a tag, category, or attribute.
 - [DataGrid](https://ontoui.com/components/datagrid/): Table component for displaying structured data.
 - [Modal](https://ontoui.com/components/modal/): Dialog overlay for focused interactions.
 - [OTP Field](https://ontoui.com/components/otpfield/): Input for one-time password codes.

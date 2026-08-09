@@ -1,0 +1,58 @@
+.Chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px;
+  height: 24px;
+  max-width: 100%;
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  border-radius: 6px;
+  cursor: default;
+}
+
+/* Icon-only chip: drop the horizontal padding. */
+.Chip:not(:has(.Chip-Text)) {
+  justify-content: center;
+  width: 24px;
+  padding: 0;
+}
+
+.Chip-Icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+}
+
+.Chip-Icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.Chip_color_default {
+  color: #8d8d8d;
+  background-color: #f8f8f8;
+}
+
+.Chip_color_success {
+  color: #58c07f;
+  background-color: #dcfce7;
+}
+
+.Chip_color_warning {
+  color: #df9358;
+  background-color: #fef3c7;
+}
+
+.Chip_color_danger {
+  color: #ec7373;
+  background-color: #fee2e2;
+}

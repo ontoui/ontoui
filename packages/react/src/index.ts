@@ -19,6 +19,9 @@ export type {
 export { Checkbox } from './components/Checkbox';
 export type { CheckboxRootProps, CheckboxIndicatorProps } from './components/Checkbox';
 
+export { Chip } from './components/Chip';
+export type { ChipRootProps, ChipIconProps, ChipTextProps, ChipColor } from './components/Chip';
+
 export { OtpField } from './components/OtpField';
 export type {
   OtpFieldRootProps,

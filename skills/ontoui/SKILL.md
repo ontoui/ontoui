@@ -41,6 +41,7 @@ import '@ontoui/react/styles'; // import once at the app root
 | `Button`     | `Button.Root`, `Button.Icon`, `Button.Text`                                                                                             |
 | `Accordion`  | `Accordion.Root`, `Accordion.Item`, `Accordion.Header`, `Accordion.Trigger`, `Accordion.Panel`                                          |
 | `Checkbox`   | `Checkbox.Root`, `Checkbox.Indicator`                                                                                                   |
+| `Chip`       | `Chip.Root`, `Chip.Icon`, `Chip.Text`                                                                                                   |
 | `OtpField`   | `OtpField.Root`, `OtpField.Input`, `OtpField.Separator`                                                                                 |
 | `Modal`      | `Modal.Root`, `Modal.Trigger`, `Modal.Panel`, `Modal.Title`, `Modal.Description`, `Modal.Close`                                         |
 | `Popover`    | `Popover.Root`, `Popover.Trigger`, `Popover.Popup`, `Popover.Title`, `Popover.Description`, `Popover.Close`                             |
@@ -117,6 +118,30 @@ import { Checkbox } from '@ontoui/react';
   Accept terms
 </Checkbox.Root>;
 ```
+
+### Chip
+
+A presentational label — no state, no interaction. Wrap it in a `Button.Root` or a link to make it actionable.
+
+```tsx
+import { Chip } from '@ontoui/react';
+
+// color: 'default' (default) | 'success' | 'warning' | 'danger'
+<Chip.Root>
+  <Chip.Text>Design</Chip.Text>
+</Chip.Root>
+
+<Chip.Root color="success">
+  <Chip.Icon>
+    <CheckIcon />
+  </Chip.Icon>
+  <Chip.Text>Published</Chip.Text>
+</Chip.Root>
+```
+
+`Chip.Icon` goes before or after `Chip.Text` for a leading or trailing icon. Color is decorative —
+keep the meaning in the label text, not the tint alone. Omitting `Chip.Text` renders an icon-only
+square, which needs `role="img"` and `aria-label` on `Chip.Root` to have any accessible name.
 
 ### Modal
 
