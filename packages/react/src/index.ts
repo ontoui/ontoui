@@ -5,6 +5,7 @@ export type {
   AccordionHeaderProps,
   AccordionTriggerProps,
   AccordionPanelProps,
+  AccordionPanelContentProps,
 } from './components/Accordion';
 
 export { Button } from './components/Button';

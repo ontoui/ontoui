@@ -154,6 +154,25 @@ describe('Accordion', () => {
     expect(screen.getByTestId('panel')).toHaveClass('Accordion-Panel', 'custom-panel');
   });
 
+  it('applies custom className to PanelContent', async () => {
+    render(
+      <Accordion.Root>
+        <Accordion.Item value="item1">
+          <Accordion.Header>
+            <Accordion.Trigger>Section 1</Accordion.Trigger>
+          </Accordion.Header>
+          <Accordion.Panel>
+            <Accordion.PanelContent className="custom-content" data-testid="content">
+              Content 1
+            </Accordion.PanelContent>
+          </Accordion.Panel>
+        </Accordion.Item>
+      </Accordion.Root>,
+    );
+    await userEvent.click(screen.getByRole('button', { name: /Section 1/i }));
+    expect(screen.getByTestId('content')).toHaveClass('Accordion-PanelContent', 'custom-content');
+  });
+
   it('forwards ref to Item', () => {
     const ref = { current: null };
     render(

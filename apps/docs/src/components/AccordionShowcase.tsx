@@ -17,10 +17,10 @@ export const GeneralDemo: FC = () => (
           <Accordion.Trigger>What is OntoUI?</Accordion.Trigger>
         </Accordion.Header>
         <Accordion.Panel>
-          <div className="Accordion-PanelContent">
+          <Accordion.PanelContent>
             OntoUI is a React component library built on Base UI primitives with a clean, accessible
             design system.
-          </div>
+          </Accordion.PanelContent>
         </Accordion.Panel>
       </Accordion.Item>
       <Accordion.Item value="item2">
@@ -28,10 +28,10 @@ export const GeneralDemo: FC = () => (
           <Accordion.Trigger>How do I get started?</Accordion.Trigger>
         </Accordion.Header>
         <Accordion.Panel>
-          <div className="Accordion-PanelContent">
+          <Accordion.PanelContent>
             Install the package with <code>pnpm add @ontoui/react</code> and import the components
             you need.
-          </div>
+          </Accordion.PanelContent>
         </Accordion.Panel>
       </Accordion.Item>
       <Accordion.Item value="item3">
@@ -39,9 +39,9 @@ export const GeneralDemo: FC = () => (
           <Accordion.Trigger>Is it accessible?</Accordion.Trigger>
         </Accordion.Header>
         <Accordion.Panel>
-          <div className="Accordion-PanelContent">
+          <Accordion.PanelContent>
             Yes. All components follow WAI-ARIA patterns and are keyboard navigable.
-          </div>
+          </Accordion.PanelContent>
         </Accordion.Panel>
       </Accordion.Item>
     </Accordion.Root>
@@ -56,7 +56,7 @@ export const MultipleDemo: FC = () => (
           <Accordion.Trigger>Section A</Accordion.Trigger>
         </Accordion.Header>
         <Accordion.Panel>
-          <div className="Accordion-PanelContent">Content for section A.</div>
+          <Accordion.PanelContent>Content for section A.</Accordion.PanelContent>
         </Accordion.Panel>
       </Accordion.Item>
       <Accordion.Item value="item2">
@@ -64,7 +64,7 @@ export const MultipleDemo: FC = () => (
           <Accordion.Trigger>Section B</Accordion.Trigger>
         </Accordion.Header>
         <Accordion.Panel>
-          <div className="Accordion-PanelContent">Content for section B.</div>
+          <Accordion.PanelContent>Content for section B.</Accordion.PanelContent>
         </Accordion.Panel>
       </Accordion.Item>
       <Accordion.Item value="item3">
@@ -72,7 +72,7 @@ export const MultipleDemo: FC = () => (
           <Accordion.Trigger>Section C</Accordion.Trigger>
         </Accordion.Header>
         <Accordion.Panel>
-          <div className="Accordion-PanelContent">Content for section C.</div>
+          <Accordion.PanelContent>Content for section C.</Accordion.PanelContent>
         </Accordion.Panel>
       </Accordion.Item>
     </Accordion.Root>
@@ -87,7 +87,7 @@ export const DisabledDemo: FC = () => (
           <Accordion.Trigger>Available section</Accordion.Trigger>
         </Accordion.Header>
         <Accordion.Panel>
-          <div className="Accordion-PanelContent">This section is available.</div>
+          <Accordion.PanelContent>This section is available.</Accordion.PanelContent>
         </Accordion.Panel>
       </Accordion.Item>
       <Accordion.Item value="item2" disabled>
@@ -95,7 +95,7 @@ export const DisabledDemo: FC = () => (
           <Accordion.Trigger>Disabled section</Accordion.Trigger>
         </Accordion.Header>
         <Accordion.Panel>
-          <div className="Accordion-PanelContent">This section is disabled.</div>
+          <Accordion.PanelContent>This section is disabled.</Accordion.PanelContent>
         </Accordion.Panel>
       </Accordion.Item>
     </Accordion.Root>

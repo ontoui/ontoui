@@ -5,4 +5,5 @@ export type {
   AccordionHeaderProps,
   AccordionTriggerProps,
   AccordionPanelProps,
+  AccordionPanelContentProps,
 } from './Accordion';

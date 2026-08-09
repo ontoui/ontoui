@@ -98,10 +98,28 @@ const Panel = React.forwardRef<HTMLDivElement, AccordionPanelProps>(function Pan
 });
 Panel.displayName = 'Accordion.Panel';
 
+export interface AccordionPanelContentProps {
+  children?: React.ReactNode;
+  className?: string;
+}
+
+const PanelContent = React.forwardRef<HTMLDivElement, AccordionPanelContentProps>(
+  function PanelContent({ children, className, ...rest }, ref) {
+    const cls = [styles['Accordion-PanelContent'], className].filter(Boolean).join(' ');
+    return (
+      <div ref={ref} className={cls} {...rest}>
+        {children}
+      </div>
+    );
+  },
+);
+PanelContent.displayName = 'Accordion.PanelContent';
+
 export const Accordion = {
   Root,
   Item,
   Header,
   Trigger,
   Panel,
+  PanelContent,
 };

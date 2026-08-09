@@ -19,7 +19,7 @@ import { Accordion } from '@ontoui/react';
       <Accordion.Trigger>What is OntoUI?</Accordion.Trigger>
     </Accordion.Header>
     <Accordion.Panel>
-      <div className="Accordion-PanelContent">OntoUI is a React component library.</div>
+      <Accordion.PanelContent>OntoUI is a React component library.</Accordion.PanelContent>
     </Accordion.Panel>
   </Accordion.Item>
 </Accordion.Root>;
@@ -27,13 +27,14 @@ import { Accordion } from '@ontoui/react';
 
 ## Anatomy
 
-| Part                | Element    | Description                                             |
-| ------------------- | ---------- | ------------------------------------------------------- |
-| `Accordion.Root`    | `<div>`    | Groups all accordion items.                             |
-| `Accordion.Item`    | `<div>`    | Groups a header with its corresponding panel.           |
-| `Accordion.Header`  | `<h3>`     | A heading that labels the corresponding panel.          |
-| `Accordion.Trigger` | `<button>` | A button that opens and closes the corresponding panel. |
-| `Accordion.Panel`   | `<div>`    | A collapsible panel with the accordion item contents.   |
+| Part                     | Element    | Description                                             |
+| ------------------------ | ---------- | ------------------------------------------------------- |
+| `Accordion.Root`         | `<div>`    | Groups all accordion items.                             |
+| `Accordion.Item`         | `<div>`    | Groups a header with its corresponding panel.           |
+| `Accordion.Header`       | `<h3>`     | A heading that labels the corresponding panel.          |
+| `Accordion.Trigger`      | `<button>` | A button that opens and closes the corresponding panel. |
+| `Accordion.Panel`        | `<div>`    | A collapsible panel with the accordion item contents.   |
+| `Accordion.PanelContent` | `<div>`    | Padded wrapper for the panel contents.                  |
 
 ## Examples
 
@@ -49,7 +50,9 @@ Set `multiple` on `Accordion.Root` to allow several panels to be open simultaneo
     <Accordion.Header>
       <Accordion.Trigger>Section A</Accordion.Trigger>
     </Accordion.Header>
-    <Accordion.Panel>Content for section A.</Accordion.Panel>
+    <Accordion.Panel>
+      <Accordion.PanelContent>Content for section A.</Accordion.PanelContent>
+    </Accordion.Panel>
   </Accordion.Item>
 </Accordion.Root>
 ```
@@ -65,7 +68,9 @@ Set `disabled` on an `Accordion.Item` to prevent it from being opened.
   <Accordion.Header>
     <Accordion.Trigger>Disabled section</Accordion.Trigger>
   </Accordion.Header>
-  <Accordion.Panel>This section is disabled.</Accordion.Panel>
+  <Accordion.Panel>
+    <Accordion.PanelContent>This section is disabled.</Accordion.PanelContent>
+  </Accordion.Panel>
 </Accordion.Item>
 ```
 
@@ -90,3 +95,7 @@ Set `disabled` on an `Accordion.Item` to prevent it from being opened.
 ### `Accordion.Panel`
 
 <PropsTable component="Accordion" name="Accordion.Panel" />
+
+### `Accordion.PanelContent`
+
+<PropsTable component="Accordion" name="Accordion.PanelContent" />

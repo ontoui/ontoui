@@ -3,24 +3,23 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.125rem;
-  height: 1.125rem;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   border: 1.5px solid #d1d5db;
   background-color: #ffffff;
-  cursor: pointer;
   flex-shrink: 0;
   transition:
     background-color 150ms,
     border-color 150ms;
 
   &:focus-visible {
-    outline: 2px solid #2b94ff;
+    outline: 2px solid #6694ff;
     outline-offset: 2px;
   }
 
   &[data-checked] {
-    border-color: #2b94ff;
+    border-color: #6694ff;
   }
 
   &[data-disabled] {
@@ -33,5 +32,5 @@
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 50%;
-  background-color: #2b94ff;
+  background-color: #6694ff;
 }
