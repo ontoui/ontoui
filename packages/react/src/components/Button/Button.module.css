@@ -12,7 +12,9 @@
   white-space: nowrap;
   text-decoration: none;
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.05) inset;
   transition:
     background-color 0.15s ease,
     color 0.15s ease,
@@ -21,9 +23,30 @@
   cursor: default;
 }
 
+/* Icon-only button: drop the horizontal padding and keep it square. */
+.Button:not(:has(.Button-Text)) {
+  width: 36px;
+  padding: 0;
+}
+
 .Button:focus-visible {
-  outline: 2px solid #2b94ff;
+  outline: 2px solid #6694ff;
   outline-offset: 2px;
+}
+
+.Button-Icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.Button-Icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .Button[disabled] {
@@ -32,28 +55,27 @@
 }
 
 .Button_variant_primary {
-  color: #ffffff;
-  background-color: #2b94ff;
+  color: rgba(255, 255, 255, 0.95);
+  background-color: #6694ff;
 }
 
 .Button_variant_primary:hover:not([disabled]) {
-  background-color: color-mix(in srgb, #2b94ff 88%, #ffffff);
+  background-color: color-mix(in srgb, #6694ff 88%, #ffffff);
 }
 
 .Button_variant_primary:active:not([disabled]) {
-  background-color: color-mix(in srgb, #2b94ff 92%, #000000);
+  background-color: color-mix(in srgb, #6694ff 92%, #000000);
 }
 
 .Button_variant_secondary {
-  color: #2b94ff;
-  background-color: transparent;
-  border: 1px solid #2b94ff;
+  color: #8d8d8d;
+  background-color: #fcfcfc;
 }
 
 .Button_variant_secondary:hover:not([disabled]) {
-  background-color: color-mix(in srgb, #2b94ff 4%, transparent);
+  background-color: #ffffff;
 }
 
 .Button_variant_secondary:active:not([disabled]) {
-  background-color: color-mix(in srgb, #2b94ff 8%, transparent);
+  background-color: color-mix(in srgb, #fcfcfc 96%, #000000);
 }

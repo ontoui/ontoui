@@ -30,7 +30,7 @@ export interface PopoverTriggerProps {
 const Trigger = function Trigger({
   children,
   className,
-  render = <Button />,
+  render = <Button.Root />,
 }: PopoverTriggerProps) {
   return (
     <BasePopover.Trigger className={className} render={render}>
@@ -115,7 +115,7 @@ export interface PopoverCloseProps {
 }
 
 const Close = React.forwardRef<HTMLButtonElement, PopoverCloseProps>(function Close(
-  { children, className, render = <Button variant="secondary" />, ...rest },
+  { children, className, render = <Button.Root variant="secondary" />, ...rest },
   ref,
 ) {
   return (

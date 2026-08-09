@@ -36,7 +36,11 @@ import '@ontoui/react/styles';
 import { Button } from '@ontoui/react';
 
 export default function App() {
-  return <Button variant="primary">Get started</Button>;
+  return (
+    <Button.Root variant="primary">
+      <Button.Text>Get started</Button.Text>
+    </Button.Root>
+  );
 }
 ```
 

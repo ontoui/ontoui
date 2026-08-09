@@ -14,11 +14,11 @@ function GeneralToasts() {
   return (
     <>
       <div className="not-content" style={row}>
-        <Button
+        <Button.Root
           onClick={() => add({ title: 'Heads up!', description: 'Your changes have been saved.' })}
         >
-          Show toast
-        </Button>
+          <Button.Text>Show toast</Button.Text>
+        </Button.Root>
       </div>
       <Toast.Viewport>
         {toasts.map((toast) => (
@@ -46,7 +46,7 @@ function ActionToasts() {
   return (
     <>
       <div className="not-content" style={row}>
-        <Button
+        <Button.Root
           onClick={() =>
             add({
               title: 'File deleted',
@@ -54,8 +54,8 @@ function ActionToasts() {
             })
           }
         >
-          Delete file
-        </Button>
+          <Button.Text>Delete file</Button.Text>
+        </Button.Root>
       </div>
       <Toast.Viewport>
         {toasts.map((toast) => (

@@ -5,19 +5,21 @@ import styles from './Button.module.css';
 
 export type ButtonVariant = 'primary' | 'secondary';
 
-export interface ButtonProps {
-  children?: string | string[];
+export interface ButtonRootProps {
+  children?: React.ReactNode;
   id?: string;
   className?: string;
   variant?: ButtonVariant;
   disabled?: boolean;
+  /** Accessible name. Required when the button has no `Button.Text`. */
+  'aria-label'?: string;
   onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
   onFocus?: (event: React.FocusEvent<HTMLButtonElement>) => void;
   onBlur?: (event: React.FocusEvent<HTMLButtonElement>) => void;
 }
 
-export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { children, id, className, variant = 'primary', disabled = false, onClick, onFocus, onBlur },
+const Root = React.forwardRef<HTMLButtonElement, ButtonRootProps>(function Root(
+  { children, className, variant = 'primary', disabled = false, ...rest },
   ref,
 ) {
   const cls = [styles.Button, styles[`Button_variant_${variant}`], className]
@@ -25,18 +27,53 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
     .join(' ');
 
   return (
-    <BaseButton
-      ref={ref}
-      id={id}
-      className={cls}
-      disabled={disabled}
-      onClick={onClick}
-      onFocus={onFocus}
-      onBlur={onBlur}
-    >
+    <BaseButton ref={ref} className={cls} disabled={disabled} {...rest}>
       {children}
     </BaseButton>
   );
 });
+Root.displayName = 'Button.Root';
 
-Button.displayName = 'Button';
+export interface ButtonIconProps {
+  children?: React.ReactNode;
+  className?: string;
+}
+
+const Icon = React.forwardRef<HTMLSpanElement, ButtonIconProps>(function Icon(
+  { children, className, ...rest },
+  ref,
+) {
+  const cls = [styles['Button-Icon'], className].filter(Boolean).join(' ');
+
+  return (
+    <span ref={ref} className={cls} aria-hidden="true" {...rest}>
+      {children}
+    </span>
+  );
+});
+Icon.displayName = 'Button.Icon';
+
+export interface ButtonTextProps {
+  children?: React.ReactNode;
+  className?: string;
+}
+
+const Text = React.forwardRef<HTMLSpanElement, ButtonTextProps>(function Text(
+  { children, className, ...rest },
+  ref,
+) {
+  const cls = [styles['Button-Text'], className].filter(Boolean).join(' ');
+
+  return (
+    <span ref={ref} className={cls} {...rest}>
+      {children}
+    </span>
+  );
+});
+Text.displayName = 'Button.Text';
+
+export const Button = {
+  Root,
+  Icon,
+  Text,
+};

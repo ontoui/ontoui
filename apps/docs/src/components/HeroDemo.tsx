@@ -71,7 +71,9 @@ const UserManagement: FC = () => (
         </Select.Root>
       </div>
       <div style={{ marginLeft: 'auto' }}>
-        <Button>Add User</Button>
+        <Button.Root>
+          <Button.Text>Add User</Button.Text>
+        </Button.Root>
       </div>
     </div>
     <DataGrid data={users} columns={userColumns} striped style={{ width: '100%' }} />
@@ -134,8 +136,12 @@ const AccountSettings: FC = () => (
                 Alice Martin
               </div>
               <div style={{ display: 'flex', gap: 6 }}>
-                <Button variant="secondary">Change photo</Button>
-                <Button variant="secondary">Remove</Button>
+                <Button.Root variant="secondary">
+                  <Button.Text>Change photo</Button.Text>
+                </Button.Root>
+                <Button.Root variant="secondary">
+                  <Button.Text>Remove</Button.Text>
+                </Button.Root>
               </div>
             </div>
           </div>
@@ -174,8 +180,12 @@ const AccountSettings: FC = () => (
             </div>
           </div>
           <div style={{ display: 'flex', gap: 10, paddingTop: 2 }}>
-            <Button>Save changes</Button>
-            <Button variant="secondary">Cancel</Button>
+            <Button.Root>
+              <Button.Text>Save changes</Button.Text>
+            </Button.Root>
+            <Button.Root variant="secondary">
+              <Button.Text>Cancel</Button.Text>
+            </Button.Root>
           </div>
         </div>
       </Tabs.Panel>
@@ -265,7 +275,9 @@ const AccountSettings: FC = () => (
               <TextField.Control type="password" placeholder="••••••••" />
             </TextField.Root>
           </div>
-          <Button>Update password</Button>
+          <Button.Root>
+            <Button.Text>Update password</Button.Text>
+          </Button.Root>
 
           <SectionDivider>Two-factor authentication</SectionDivider>
           <label
@@ -364,7 +376,9 @@ const AccountSettings: FC = () => (
             </div>
           </div>
 
-          <Button>Save preferences</Button>
+          <Button.Root>
+            <Button.Text>Save preferences</Button.Text>
+          </Button.Root>
         </div>
       </Tabs.Panel>
     </Tabs.Root>
@@ -546,8 +560,12 @@ const Dashboard: FC = () => (
               </Select.Popup>
             </Select.Root>
           </div>
-          <Button variant="secondary">Export</Button>
-          <Button>New Order</Button>
+          <Button.Root variant="secondary">
+            <Button.Text>Export</Button.Text>
+          </Button.Root>
+          <Button.Root>
+            <Button.Text>New Order</Button.Text>
+          </Button.Root>
         </div>
       </div>
 
@@ -571,7 +589,9 @@ const Dashboard: FC = () => (
           <div style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--text)' }}>
             Recent Transactions
           </div>
-          <Button variant="secondary">View all</Button>
+          <Button.Root variant="secondary">
+            <Button.Text>View all</Button.Text>
+          </Button.Root>
         </div>
         <DataGrid data={transactions} columns={txColumns} striped style={{ width: '100%' }} />
       </div>
@@ -633,9 +653,15 @@ const LoginForm: FC = () => (
 
       {/* Social buttons */}
       <div style={{ display: 'flex', gap: 8, justifyContent: 'center', marginBottom: 18 }}>
-        <Button variant="secondary">GitHub</Button>
-        <Button variant="secondary">Google</Button>
-        <Button variant="secondary">Microsoft</Button>
+        <Button.Root variant="secondary">
+          <Button.Text>GitHub</Button.Text>
+        </Button.Root>
+        <Button.Root variant="secondary">
+          <Button.Text>Google</Button.Text>
+        </Button.Root>
+        <Button.Root variant="secondary">
+          <Button.Text>Microsoft</Button.Text>
+        </Button.Root>
       </div>
 
       {/* Divider */}
@@ -681,7 +707,9 @@ const LoginForm: FC = () => (
           <TextField.Control type="password" placeholder="••••••••" />
         </TextField.Root>
 
-        <Button>Sign in</Button>
+        <Button.Root>
+          <Button.Text>Sign in</Button.Text>
+        </Button.Root>
       </div>
 
       {/* Footer */}

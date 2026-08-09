@@ -20,11 +20,11 @@ Root.displayName = 'Modal.Root';
 
 export interface ModalTriggerProps {
   children?: React.ReactNode;
-  /** @default <Button /> */
+  /** @default <Button.Root /> */
   render?: React.ReactElement;
 }
 
-const Trigger = function Trigger({ children, render = <Button /> }: ModalTriggerProps) {
+const Trigger = function Trigger({ children, render = <Button.Root /> }: ModalTriggerProps) {
   return <Dialog.Trigger render={render}>{children}</Dialog.Trigger>;
 };
 Trigger.displayName = 'Modal.Trigger';
@@ -101,7 +101,7 @@ export interface ModalCloseProps {
 }
 
 const Close = React.forwardRef<HTMLButtonElement, ModalCloseProps>(function Close(
-  { children, className, render = <Button variant="secondary" />, ...rest },
+  { children, className, render = <Button.Root variant="secondary" />, ...rest },
   ref,
 ) {
   return (

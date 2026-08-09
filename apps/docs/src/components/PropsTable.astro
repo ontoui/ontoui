@@ -1,5 +1,6 @@
 ---
 import { withCustomConfig } from 'react-docgen-typescript';
+import fs from 'node:fs';
 import path from 'node:path';
 
 interface Props {
@@ -18,13 +19,15 @@ const componentFile = path.join(
   `${component}.tsx`,
 );
 
-// Cache parsed results per file path so multiple <PropsTable> on the same page
-// only trigger one TypeScript parse instead of one per instance.
+// Cache parsed results per file so multiple <PropsTable> on the same page only
+// trigger one TypeScript parse instead of one per instance. The mtime is part of
+// the key so `astro dev` re-parses after an edit instead of serving stale props
+// for the lifetime of the server.
 const cache = globalThis as Record<string, unknown> as Record<
   string,
   ReturnType<ReturnType<typeof withCustomConfig>['parse']>
 >;
-const cacheKey = `__propsTableCache__${componentFile}`;
+const cacheKey = `__propsTableCache__${componentFile}@${fs.statSync(componentFile).mtimeMs}`;
 if (!cache[cacheKey]) {
   const parser = withCustomConfig(tsconfig, {
     shouldExtractLiteralValuesFromEnum: true,
@@ -36,8 +39,17 @@ if (!cache[cacheKey]) {
 }
 const docs = cache[cacheKey];
 
-const doc = name ? (docs.find((d) => d.displayName === name) ?? docs[0]) : docs[0];
-const props = Object.values(doc?.props ?? {}).filter((p) => p.name !== 'key');
+// Fail loudly: falling back to another component here renders a table of props
+// that look plausible but belong to something else.
+const doc = name ? docs.find((d) => d.displayName === name) : docs[0];
+if (!doc) {
+  throw new Error(
+    name
+      ? `<PropsTable component="${component}" name="${name}" />: no component named "${name}" in ${componentFile}. Found: ${docs.map((d) => d.displayName).join(', ') || '(none)'}`
+      : `<PropsTable component="${component}" />: no components parsed from ${componentFile}`,
+  );
+}
+const props = Object.values(doc.props).filter((p) => p.name !== 'key');
 
 function cleanupType(type: string): string {
   // Remove outer wrapping parentheses from function types: ((x) => void) → (x) => void

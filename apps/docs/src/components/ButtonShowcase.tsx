@@ -14,18 +14,58 @@ const row: React.CSSProperties = {
   marginBlockStart: '16px',
 };
 
+const PlusIcon: FC = () => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M12 5v14M5 12h14" />
+  </svg>
+);
+
 export const GeneralDemo: FC = () => (
   <div className="not-content" style={row}>
-    <Button>Button</Button>
+    <Button.Root>
+      <Button.Text>Button</Button.Text>
+    </Button.Root>
   </div>
 );
 
 export const VariantDemo: FC = () => (
   <div className="not-content" style={row}>
     {variants.map((v) => (
-      <Button key={v} variant={v}>
-        {label(v)}
-      </Button>
+      <Button.Root key={v} variant={v}>
+        <Button.Text>{label(v)}</Button.Text>
+      </Button.Root>
+    ))}
+  </div>
+);
+
+export const IconDemo: FC = () => (
+  <div className="not-content" style={row}>
+    {variants.map((v) => (
+      <Button.Root key={v} variant={v}>
+        <Button.Icon>
+          <PlusIcon />
+        </Button.Icon>
+        <Button.Text>Add Item</Button.Text>
+      </Button.Root>
+    ))}
+  </div>
+);
+
+export const IconOnlyDemo: FC = () => (
+  <div className="not-content" style={row}>
+    {variants.map((v) => (
+      <Button.Root key={v} variant={v} aria-label="Add item">
+        <Button.Icon>
+          <PlusIcon />
+        </Button.Icon>
+      </Button.Root>
     ))}
   </div>
 );
@@ -33,9 +73,9 @@ export const VariantDemo: FC = () => (
 export const DisabledDemo: FC = () => (
   <div className="not-content" style={row}>
     {variants.map((v) => (
-      <Button key={v} variant={v} disabled>
-        {label(v)}
-      </Button>
+      <Button.Root key={v} variant={v} disabled>
+        <Button.Text>{label(v)}</Button.Text>
+      </Button.Root>
     ))}
   </div>
 );

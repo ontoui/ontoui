@@ -8,7 +8,12 @@ export type {
 } from './components/Accordion';
 
 export { Button } from './components/Button';
-export type { ButtonProps, ButtonVariant } from './components/Button';
+export type {
+  ButtonRootProps,
+  ButtonIconProps,
+  ButtonTextProps,
+  ButtonVariant,
+} from './components/Button';
 
 export { Checkbox } from './components/Checkbox';
 export type { CheckboxRootProps, CheckboxIndicatorProps } from './components/Checkbox';

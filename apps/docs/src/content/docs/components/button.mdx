@@ -3,7 +3,13 @@ title: Button
 description: An interactive element that performs an action when clicked.
 ---
 
-import { GeneralDemo, VariantDemo, DisabledDemo } from '../../../components/ButtonShowcase';
+import {
+  GeneralDemo,
+  VariantDemo,
+  IconDemo,
+  IconOnlyDemo,
+  DisabledDemo,
+} from '../../../components/ButtonShowcase';
 import PropsTable from '../../../components/PropsTable.astro';
 
 An interactive element that performs an action when clicked.
@@ -13,8 +19,18 @@ An interactive element that performs an action when clicked.
 ```tsx
 import { Button } from '@ontoui/react';
 
-<Button>Button</Button>;
+<Button.Root>
+  <Button.Text>Button</Button.Text>
+</Button.Root>;
 ```
+
+## Anatomy
+
+| Part          | Element    | Description                                         |
+| ------------- | ---------- | --------------------------------------------------- |
+| `Button.Root` | `<button>` | The interactive element that performs the action.   |
+| `Button.Icon` | `<span>`   | A decorative icon slot. Hidden from screen readers. |
+| `Button.Text` | `<span>`   | The button label.                                   |
 
 ## Examples
 
@@ -25,8 +41,44 @@ Use the `variant` prop to control the visual style of the button.
 <VariantDemo client:load />
 
 ```tsx
-<Button>Primary</Button>
-<Button variant="secondary">Secondary</Button>
+<Button.Root>
+  <Button.Text>Primary</Button.Text>
+</Button.Root>
+<Button.Root variant="secondary">
+  <Button.Text>Secondary</Button.Text>
+</Button.Root>
+```
+
+### Icon
+
+Add a `Button.Icon` to place an icon next to the label. The icon renders wherever you put it, so
+place it before or after `Button.Text` to get a leading or trailing icon. Any icon works — an inline
+SVG or a component from your icon library.
+
+<IconDemo client:load />
+
+```tsx
+<Button.Root>
+  <Button.Icon>
+    <PlusIcon />
+  </Button.Icon>
+  <Button.Text>Add Item</Button.Text>
+</Button.Root>
+```
+
+### Icon only
+
+Omit `Button.Text` for an icon-only button — it renders as a square. Since the icon is hidden from
+screen readers, pass `aria-label` on `Button.Root` to give the button an accessible name.
+
+<IconOnlyDemo client:load />
+
+```tsx
+<Button.Root aria-label="Add item">
+  <Button.Icon>
+    <PlusIcon />
+  </Button.Icon>
+</Button.Root>
 ```
 
 ### Disabled
@@ -36,10 +88,24 @@ Use the `disabled` prop to prevent interaction.
 <DisabledDemo client:load />
 
 ```tsx
-<Button disabled>Primary</Button>
-<Button variant="secondary" disabled>Secondary</Button>
+<Button.Root disabled>
+  <Button.Text>Primary</Button.Text>
+</Button.Root>
+<Button.Root variant="secondary" disabled>
+  <Button.Text>Secondary</Button.Text>
+</Button.Root>
 ```
 
 ## API Reference
 
-<PropsTable component="Button" />
+### Button.Root
+
+<PropsTable component="Button" name="Button.Root" />
+
+### Button.Icon
+
+<PropsTable component="Button" name="Button.Icon" />
+
+### Button.Text
+
+<PropsTable component="Button" name="Button.Text" />

@@ -38,7 +38,7 @@ import '@ontoui/react/styles'; // import once at the app root
 
 | Component    | Sub-parts                                                                                                                               |
 | ------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `Button`     | —                                                                                                                                       |
+| `Button`     | `Button.Root`, `Button.Icon`, `Button.Text`                                                                                             |
 | `Accordion`  | `Accordion.Root`, `Accordion.Item`, `Accordion.Header`, `Accordion.Trigger`, `Accordion.Panel`                                          |
 | `Checkbox`   | `Checkbox.Root`, `Checkbox.Indicator`                                                                                                   |
 | `OtpField`   | `OtpField.Root`, `OtpField.Input`, `OtpField.Separator`                                                                                 |
@@ -63,8 +63,28 @@ import '@ontoui/react/styles'; // import once at the app root
 import { Button } from '@ontoui/react';
 
 // variant: 'primary' (default) | 'secondary'
-<Button variant="primary" onClick={handleClick}>Submit</Button>
-<Button variant="secondary" disabled>Cancel</Button>
+<Button.Root variant="primary" onClick={handleClick}>
+  <Button.Text>Submit</Button.Text>
+</Button.Root>
+
+<Button.Root variant="secondary" disabled>
+  <Button.Text>Cancel</Button.Text>
+</Button.Root>
+
+// With an icon — put Button.Icon before or after Button.Text
+<Button.Root onClick={handleAdd}>
+  <Button.Icon>
+    <PlusIcon />
+  </Button.Icon>
+  <Button.Text>Add Item</Button.Text>
+</Button.Root>
+
+// Icon only — renders square, needs aria-label
+<Button.Root aria-label="Close">
+  <Button.Icon>
+    <XIcon />
+  </Button.Icon>
+</Button.Root>
 ```
 
 ### TextField (form field with label + validation)
@@ -298,7 +318,7 @@ import { DataGrid } from '@ontoui/react';
 
 OntoUI components are built on Base UI primitives which handle most ARIA automatically. Still:
 
-- **Icon-only buttons**: add `aria-label` — `<Button aria-label="Close" />`
+- **Icon-only buttons**: `Button.Icon` is `aria-hidden`, so a button without `Button.Text` needs `aria-label` on `Button.Root`
 - **Form labels**: always use `TextField.Label` or pair a `<label htmlFor>` with the input `id`
 - **Modal/Popover**: `Modal.Title` and `Modal.Description` are wired to `aria-labelledby` / `aria-describedby` automatically — always include them
 - **Images**: pass meaningful `alt` (or `alt=""` for decorative)
@@ -341,7 +361,9 @@ export function DeleteButton({ onDelete }: { onDelete: () => void }) {
       <Modal.Panel>
         <Modal.Title>Confirm deletion</Modal.Title>
         <Modal.Close>Cancel</Modal.Close>
-        <Button onClick={onDelete}>Delete</Button>
+        <Button.Root onClick={onDelete}>
+          <Button.Text>Delete</Button.Text>
+        </Button.Root>
       </Modal.Panel>
     </Modal.Root>
   );

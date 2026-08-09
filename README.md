@@ -37,7 +37,11 @@ import '@ontoui/react/styles.css';
 import { Button } from '@ontoui/react';
 
 export default function App() {
-  return <Button>Click me</Button>;
+  return (
+    <Button.Root>
+      <Button.Text>Click me</Button.Text>
+    </Button.Root>
+  );
 }
 ```
 
