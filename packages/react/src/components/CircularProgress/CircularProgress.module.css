@@ -1,0 +1,146 @@
+/*
+ * The ring and the value share one grid cell, so the value reads as sitting inside the
+ * ring without either being positioned against the other. The label takes the row below.
+ */
+.CircularProgress {
+  display: inline-grid;
+  grid-template-columns: auto;
+  justify-items: center;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #111827;
+}
+
+.CircularProgress-Track {
+  grid-area: 1 / 1;
+  display: block;
+  width: var(--circular-progress-size);
+  height: var(--circular-progress-size);
+}
+
+.CircularProgress-Rail {
+  fill: none;
+  stroke: #e5e7eb;
+  stroke-width: var(--circular-progress-thickness);
+}
+
+/*
+ * The dash pair comes from the inline style Base UI's counterpart would set on a bar:
+ * the visible dash is the completed arc, the offset rotates the gap out of view.
+ * SVG angles start at 3 o'clock, so the arc is turned a quarter back to begin at the top.
+ */
+.CircularProgress-Indicator {
+  fill: none;
+  stroke: #6694ff;
+  stroke-width: var(--circular-progress-thickness);
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  transition: stroke-dashoffset 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.CircularProgress-Value {
+  grid-area: 1 / 1;
+  place-self: center;
+  font-size: max(10px, calc(var(--circular-progress-size) * 0.26));
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: #374151;
+}
+
+.CircularProgress-Label {
+  grid-area: 2 / 1;
+  margin-block-start: 8px;
+  font-weight: 500;
+  text-align: center;
+  color: #374151;
+}
+
+/*
+ * Two motions at once: the whole ring turns at a constant rate while the arc grows and
+ * shrinks, which is what keeps a spinner from looking like it has stalled at the moment
+ * the arc is shortest.
+ */
+.CircularProgress-Track[data-indeterminate] {
+  animation: CircularProgress-spin 1.4s linear infinite;
+  transform-origin: center;
+}
+
+.CircularProgress-Indicator[data-indeterminate] {
+  transition: none;
+  animation: CircularProgress-dash 1.4s ease-in-out infinite;
+}
+
+@keyframes CircularProgress-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Lengths are shares of the circumference, which the root publishes as a unitless number. */
+@keyframes CircularProgress-dash {
+  0% {
+    stroke-dasharray: calc(var(--circular-progress-circumference) * 0.02)
+      calc(var(--circular-progress-circumference) * 0.98);
+    stroke-dashoffset: 0;
+  }
+
+  50% {
+    stroke-dasharray: calc(var(--circular-progress-circumference) * 0.7)
+      calc(var(--circular-progress-circumference) * 0.3);
+    stroke-dashoffset: calc(var(--circular-progress-circumference) * -0.15);
+  }
+
+  100% {
+    stroke-dasharray: calc(var(--circular-progress-circumference) * 0.02)
+      calc(var(--circular-progress-circumference) * 0.98);
+    stroke-dashoffset: calc(var(--circular-progress-circumference) * -0.98);
+  }
+}
+
+.CircularProgress_color_success .CircularProgress-Indicator {
+  stroke: #16a34a;
+}
+
+.CircularProgress_color_warning .CircularProgress-Indicator {
+  stroke: #d97706;
+}
+
+.CircularProgress_color_danger .CircularProgress-Indicator {
+  stroke: #dc2626;
+}
+
+/*
+ * A ring spinning without end is the repeating motion the preference is set to avoid, so
+ * a quarter arc holds still and pulses instead. Something still has to say "running": an
+ * empty ring reads as stalled.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .CircularProgress-Indicator {
+    transition: none;
+  }
+
+  .CircularProgress-Track[data-indeterminate] {
+    animation: none;
+  }
+
+  .CircularProgress-Indicator[data-indeterminate] {
+    stroke-dasharray: calc(var(--circular-progress-circumference) * 0.25)
+      calc(var(--circular-progress-circumference) * 0.75);
+    stroke-dashoffset: 0;
+    animation: CircularProgress-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes CircularProgress-pulse {
+    0%,
+    100% {
+      opacity: 0.3;
+    }
+
+    50% {
+      opacity: 1;
+    }
+  }
+}

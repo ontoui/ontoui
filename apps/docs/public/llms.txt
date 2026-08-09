@@ -28,12 +28,14 @@ import '@ontoui/react/styles';
 - [Callout](https://ontoui.com/components/callout/): Block of highlighted text that draws attention to a message.
 - [Checkbox](https://ontoui.com/components/checkbox/): Toggleable input that represents a boolean value.
 - [Chip](https://ontoui.com/components/chip/): Compact label for a tag, category, or attribute.
+- [Circular Progress](https://ontoui.com/components/circularprogress/): Ring showing how far along a task is, or a spinner when there is nothing to measure.
 - [DataGrid](https://ontoui.com/components/datagrid/): Table component for displaying structured data.
 - [Kbd](https://ontoui.com/components/kbd/): Visual representation of a keyboard key or shortcut.
 - [Modal](https://ontoui.com/components/modal/): Dialog overlay for focused interactions.
 - [NumberField](https://ontoui.com/components/numberfield/): Numeric input with stepper buttons and formatting.
 - [OTP Field](https://ontoui.com/components/otpfield/): Input for one-time password codes.
 - [Popover](https://ontoui.com/components/popover/): Floating panel anchored to a trigger element.
+- [Progress](https://ontoui.com/components/progress/): Horizontal bar showing how far along a task is, or that one is running at all.
 - [Radio Group](https://ontoui.com/components/radiogroup/): Group of mutually exclusive radio inputs.
 - [Select](https://ontoui.com/components/select/): Dropdown input for selecting from a list of options.
 - [Slider](https://ontoui.com/components/slider/): Range input for selecting a numeric value.

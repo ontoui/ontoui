@@ -30,6 +30,16 @@ export type { CheckboxRootProps, CheckboxIndicatorProps } from './components/Che
 export { Chip } from './components/Chip';
 export type { ChipRootProps, ChipIconProps, ChipTextProps, ChipColor } from './components/Chip';
 
+export { CircularProgress } from './components/CircularProgress';
+export type {
+  CircularProgressRootProps,
+  CircularProgressLabelProps,
+  CircularProgressValueProps,
+  CircularProgressTrackProps,
+  CircularProgressIndicatorProps,
+  CircularProgressColor,
+} from './components/CircularProgress';
+
 export { Kbd } from './components/Kbd';
 export type {
   KbdRootProps,
@@ -81,6 +91,16 @@ export type {
   PopoverCloseProps,
   PopoverSide,
 } from './components/Popover';
+
+export { Progress } from './components/Progress';
+export type {
+  ProgressRootProps,
+  ProgressLabelProps,
+  ProgressValueProps,
+  ProgressTrackProps,
+  ProgressIndicatorProps,
+  ProgressColor,
+} from './components/Progress';
 
 export { TextField } from './components/TextField';
 export type {

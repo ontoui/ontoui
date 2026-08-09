@@ -36,30 +36,32 @@ import '@ontoui/react/styles'; // import once at the app root
 
 ### Available components
 
-| Component     | Sub-parts                                                                                                                                                                                                    |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `Button`      | `Button.Root`, `Button.Icon`, `Button.Text`                                                                                                                                                                  |
-| `Accordion`   | `Accordion.Root`, `Accordion.Item`, `Accordion.Header`, `Accordion.Trigger`, `Accordion.Panel`                                                                                                               |
-| `Callout`     | `Callout.Root`, `Callout.Icon`, `Callout.Text`                                                                                                                                                               |
-| `Checkbox`    | `Checkbox.Root`, `Checkbox.Indicator`                                                                                                                                                                        |
-| `Chip`        | `Chip.Root`, `Chip.Icon`, `Chip.Text`                                                                                                                                                                        |
-| `Kbd`         | `Kbd.Root`, `Kbd.Key`, `Kbd.Separator`                                                                                                                                                                       |
-| `NumberField` | `NumberField.Root`, `NumberField.Label`, `NumberField.Group`, `NumberField.Decrement`, `NumberField.Input`, `NumberField.Increment`, `NumberField.ScrubArea`, `NumberField.Description`, `NumberField.Error` |
-| `OtpField`    | `OtpField.Root`, `OtpField.Input`, `OtpField.Separator`                                                                                                                                                      |
-| `Modal`       | `Modal.Root`, `Modal.Trigger`, `Modal.Panel`, `Modal.Title`, `Modal.Description`, `Modal.Close`                                                                                                              |
-| `Popover`     | `Popover.Root`, `Popover.Trigger`, `Popover.Popup`, `Popover.Title`, `Popover.Description`, `Popover.Close`                                                                                                  |
-| `TextField`   | `TextField.Root`, `TextField.Label`, `TextField.Control`, `TextField.AnimatedPlaceholder`, `TextField.Description`, `TextField.Error`                                                                        |
-| `Tooltip`     | `Tooltip.Provider`, `Tooltip.Root`, `Tooltip.Trigger`, `Tooltip.Content`                                                                                                                                     |
-| `Truncate`    | `Truncate.Root`, `Truncate.Text`, `Truncate.Tooltip`, `Truncate.Toggle`                                                                                                                                      |
-| `Tabs`        | `Tabs.Root`, `Tabs.List`, `Tabs.Tab`, `Tabs.Panel`                                                                                                                                                           |
-| `Radio`       | —                                                                                                                                                                                                            |
-| `RadioGroup`  | —                                                                                                                                                                                                            |
-| `Select`      | `Select.Root`, `Select.Label`, `Select.Trigger`, `Select.Popup`, `Select.Item`, `Select.Group`, `Select.GroupLabel`, `Select.Separator`                                                                      |
-| `Slider`      | `Slider.Root`, `Slider.Label`, `Slider.Value`, `Slider.Control`, `Slider.Track`, `Slider.Indicator`, `Slider.Thumb`                                                                                          |
-| `Switch`      | `Switch.Root`, `Switch.Thumb`                                                                                                                                                                                |
-| `Toast`       | `Toast.Provider`, `Toast.Viewport`, `Toast.Root`, `Toast.Content`, `Toast.Title`, `Toast.Description`, `Toast.Close`, `Toast.Action`                                                                         |
-| `XYPad`       | `XYPad.Root`, `XYPad.Label`, `XYPad.Value`, `XYPad.Control`, `XYPad.Grid`, `XYPad.Thumb`                                                                                                                     |
-| `DataGrid`    | —                                                                                                                                                                                                            |
+| Component          | Sub-parts                                                                                                                                                                                                    |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Button`           | `Button.Root`, `Button.Icon`, `Button.Text`                                                                                                                                                                  |
+| `Accordion`        | `Accordion.Root`, `Accordion.Item`, `Accordion.Header`, `Accordion.Trigger`, `Accordion.Panel`                                                                                                               |
+| `Callout`          | `Callout.Root`, `Callout.Icon`, `Callout.Text`                                                                                                                                                               |
+| `Checkbox`         | `Checkbox.Root`, `Checkbox.Indicator`                                                                                                                                                                        |
+| `Chip`             | `Chip.Root`, `Chip.Icon`, `Chip.Text`                                                                                                                                                                        |
+| `Progress`         | `Progress.Root`, `Progress.Label`, `Progress.Value`, `Progress.Track`, `Progress.Indicator`                                                                                                                  |
+| `CircularProgress` | `CircularProgress.Root`, `CircularProgress.Track`, `CircularProgress.Indicator`, `CircularProgress.Value`, `CircularProgress.Label`                                                                          |
+| `Kbd`              | `Kbd.Root`, `Kbd.Key`, `Kbd.Separator`                                                                                                                                                                       |
+| `NumberField`      | `NumberField.Root`, `NumberField.Label`, `NumberField.Group`, `NumberField.Decrement`, `NumberField.Input`, `NumberField.Increment`, `NumberField.ScrubArea`, `NumberField.Description`, `NumberField.Error` |
+| `OtpField`         | `OtpField.Root`, `OtpField.Input`, `OtpField.Separator`                                                                                                                                                      |
+| `Modal`            | `Modal.Root`, `Modal.Trigger`, `Modal.Panel`, `Modal.Title`, `Modal.Description`, `Modal.Close`                                                                                                              |
+| `Popover`          | `Popover.Root`, `Popover.Trigger`, `Popover.Popup`, `Popover.Title`, `Popover.Description`, `Popover.Close`                                                                                                  |
+| `TextField`        | `TextField.Root`, `TextField.Label`, `TextField.Control`, `TextField.AnimatedPlaceholder`, `TextField.Description`, `TextField.Error`                                                                        |
+| `Tooltip`          | `Tooltip.Provider`, `Tooltip.Root`, `Tooltip.Trigger`, `Tooltip.Content`                                                                                                                                     |
+| `Truncate`         | `Truncate.Root`, `Truncate.Text`, `Truncate.Tooltip`, `Truncate.Toggle`                                                                                                                                      |
+| `Tabs`             | `Tabs.Root`, `Tabs.List`, `Tabs.Tab`, `Tabs.Panel`                                                                                                                                                           |
+| `Radio`            | —                                                                                                                                                                                                            |
+| `RadioGroup`       | —                                                                                                                                                                                                            |
+| `Select`           | `Select.Root`, `Select.Label`, `Select.Trigger`, `Select.Popup`, `Select.Item`, `Select.Group`, `Select.GroupLabel`, `Select.Separator`                                                                      |
+| `Slider`           | `Slider.Root`, `Slider.Label`, `Slider.Value`, `Slider.Control`, `Slider.Track`, `Slider.Indicator`, `Slider.Thumb`                                                                                          |
+| `Switch`           | `Switch.Root`, `Switch.Thumb`                                                                                                                                                                                |
+| `Toast`            | `Toast.Provider`, `Toast.Viewport`, `Toast.Root`, `Toast.Content`, `Toast.Title`, `Toast.Description`, `Toast.Close`, `Toast.Action`                                                                         |
+| `XYPad`            | `XYPad.Root`, `XYPad.Label`, `XYPad.Value`, `XYPad.Control`, `XYPad.Grid`, `XYPad.Thumb`                                                                                                                     |
+| `DataGrid`         | —                                                                                                                                                                                                            |
 
 ## Step 3 — Component usage patterns
 
@@ -282,6 +284,84 @@ so `aria-label` on it alone is unreliable. Name the whole shortcut instead:
   <Kbd.Key name="ctrl" />
   <Kbd.Key>`</Kbd.Key>
 </Kbd.Root>
+```
+
+### Progress
+
+A bar reporting how far along a task is. `value` is required and always controlled — the bar
+reflects work happening elsewhere, so it holds no state of its own.
+
+```tsx
+import { Progress } from '@ontoui/react';
+
+// color: 'default' (default) | 'success' | 'warning' | 'danger'
+<Progress.Root value={40}>
+  <Progress.Label>Uploading</Progress.Label>
+  <Progress.Value />
+  <Progress.Track>
+    <Progress.Indicator />
+  </Progress.Track>
+</Progress.Root>;
+```
+
+`value={null}` is indeterminate — the task is running and its progress is unknown. The bar drops
+`aria-valuenow` and animates a sliver along the track; `Progress.Value` renders nothing. Start
+there and switch to a number the moment there is something to measure.
+
+`Progress.Value` reads the value as a percentage of 100 by default, which is the scale `min` and
+`max` already default to. On any other scale pass `format` (`Intl.NumberFormat` options) — it
+drives the announced value too — and word it with the render prop.
+
+```tsx
+<Progress.Root value={3} max={5} format={{ style: 'decimal' }}>
+  <Progress.Label>Onboarding</Progress.Label>
+  <Progress.Value>{(formatted) => `${formatted} of 5 steps`}</Progress.Value>
+  <Progress.Track>
+    <Progress.Indicator />
+  </Progress.Track>
+</Progress.Root>
+```
+
+Always name the bar: `Progress.Label`, or `aria-label` on `Progress.Root`. Color is decorative,
+so keep the meaning in the label. Use `Progress` only for work in flight — a progress bar tells
+assistive technology something is underway, so a static fraction (a rating, a score) needs a
+plain element instead.
+
+### CircularProgress
+
+The same status as `Progress`, drawn as a ring, for places with no line to span — a button, a
+card corner, an avatar overlay. `value`, `min`, `max` and `format` behave exactly as they do
+there.
+
+```tsx
+import { CircularProgress } from '@ontoui/react';
+
+<CircularProgress.Root value={40} size={72}>
+  <CircularProgress.Track>
+    <CircularProgress.Indicator />
+  </CircularProgress.Track>
+  <CircularProgress.Value />
+  <CircularProgress.Label>Uploading</CircularProgress.Label>
+</CircularProgress.Root>;
+```
+
+The value is centred over the ring and the label sits beneath it whatever order the parts are
+written in. Keep the centred text short — it is bounded by the ring's inner diameter.
+
+`size` (diameter, default `40`) and `thickness` (stroke, default `4`) are props rather than CSS
+because the SVG geometry is computed from them. Below about 40px there is no room for text
+inside the ring, so label small ones instead.
+
+`value={null}` is the library's spinner: a root with a track and an indicator, and nothing else.
+Give it an `aria-label` when there is no `CircularProgress.Label`, or it announces only that
+something unnamed is in progress.
+
+```tsx
+<CircularProgress.Root value={null} size={20} thickness={3} aria-label="Loading">
+  <CircularProgress.Track>
+    <CircularProgress.Indicator />
+  </CircularProgress.Track>
+</CircularProgress.Root>
 ```
 
 ### Modal
