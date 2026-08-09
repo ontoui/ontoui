@@ -150,6 +150,18 @@ export type {
 export { DataGrid } from './components/DataGrid';
 export type { DataGridProps } from './components/DataGrid';
 
+export { XYPad } from './components/XYPad';
+export type {
+  XYPadRootProps,
+  XYPadLabelProps,
+  XYPadValueProps,
+  XYPadControlProps,
+  XYPadGridProps,
+  XYPadThumbProps,
+  XYPadValue,
+  XYPadYDirection,
+} from './components/XYPad';
+
 export { CommandMenu } from './components/CommandMenu';
 export type {
   CommandMenuRootProps,

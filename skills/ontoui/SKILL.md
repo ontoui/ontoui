@@ -57,6 +57,7 @@ import '@ontoui/react/styles'; // import once at the app root
 | `Slider`      | `Slider.Root`, `Slider.Label`, `Slider.Value`, `Slider.Control`, `Slider.Track`, `Slider.Indicator`, `Slider.Thumb`                                                                                          |
 | `Switch`      | `Switch.Root`, `Switch.Thumb`                                                                                                                                                                                |
 | `Toast`       | `Toast.Provider`, `Toast.Viewport`, `Toast.Root`, `Toast.Content`, `Toast.Title`, `Toast.Description`, `Toast.Close`, `Toast.Action`                                                                         |
+| `XYPad`       | `XYPad.Root`, `XYPad.Label`, `XYPad.Value`, `XYPad.Control`, `XYPad.Grid`, `XYPad.Thumb`                                                                                                                     |
 | `DataGrid`    | —                                                                                                                                                                                                            |
 
 ## Step 3 — Component usage patterns
@@ -368,6 +369,61 @@ import { Slider } from '@ontoui/react';
   </Slider.Control>
 </Slider.Root>;
 ```
+
+### XYPad
+
+A slider in a square: one drag sets two values. Reach for it when a pair of numbers is read as
+a position — a focal point, a shadow offset, a filter pad — and for two independent quantities
+use two `Slider`s instead.
+
+The value is a point, `{ x, y }`, and each axis carries its own range: `minX`, `maxX`, `stepX`,
+`largeStepX`, and the same four for `y`. Both default to `0`–`100` with a step of `1`; a step of
+`0` leaves an axis continuous.
+
+```tsx
+import { XYPad } from '@ontoui/react';
+
+<XYPad.Root defaultValue={{ x: 50, y: 50 }} style={{ width: 220 }}>
+  <XYPad.Label>Focal point</XYPad.Label>
+  <XYPad.Value />
+  <XYPad.Control>
+    <XYPad.Grid />
+    <XYPad.Thumb />
+  </XYPad.Control>
+</XYPad.Root>;
+```
+
+`y` grows upwards by default, putting `maxY` at the top edge. Set `yDirection="down"` for values
+that map straight to a screen offset, where `maxY` belongs at the bottom.
+
+```tsx
+<XYPad.Root
+  value={offset}
+  onValueChange={setOffset}
+  minX={-24}
+  maxX={24}
+  minY={-24}
+  maxY={24}
+  yDirection="down"
+>
+  <XYPad.Label>Shadow offset</XYPad.Label>
+  <XYPad.Value>{(value) => `${value.x}px, ${value.y}px`}</XYPad.Value>
+  <XYPad.Control>
+    <XYPad.Grid columns={6} rows={6} />
+    <XYPad.Thumb xLabel="Horizontal offset" yLabel="Vertical offset" />
+  </XYPad.Control>
+</XYPad.Root>
+```
+
+`XYPad.Control` is square and fills the width it is given, so size the pad with a width on
+`XYPad.Root`. `XYPad.Grid` is decorative — give it `columns` and `rows` matching `stepX` and
+`stepY` to draw the snap positions.
+
+`XYPad.Thumb` renders a range input per axis, so the pad has two tab stops, each value is
+announced separately, and `nameX`/`nameY` submit with the form. Both inputs answer to all four
+arrow keys. Always render `XYPad.Label` — each input is named by it plus its axis
+("Shadow offset, Horizontal") — and rename the axes with `xLabel`/`yLabel` on `XYPad.Thumb` when
+"Horizontal" and "Vertical" don't describe what the pad controls.
 
 ### Switch
 

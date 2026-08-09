@@ -1,0 +1,125 @@
+.XYPad {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #111827;
+}
+
+.XYPad-Label {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #374151;
+}
+
+.XYPad-Label[data-disabled] {
+  opacity: 0.5;
+}
+
+.XYPad-Value {
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  color: #374151;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+/* The square surface. It sizes itself from the width it is given, so set a width on
+   `XYPad.Root` (or on the control itself) to size the pad. */
+.XYPad-Control {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  cursor: crosshair;
+  /* Without this, a drag on a touch screen scrolls the page instead of moving the thumb. */
+  touch-action: none;
+  user-select: none;
+}
+
+.XYPad-Control:hover:not([data-disabled]) {
+  border-color: #9ca3af;
+}
+
+.XYPad-Control[data-disabled] {
+  opacity: 0.5;
+  background-color: #f9fafb;
+  cursor: not-allowed;
+}
+
+.XYPad-Grid {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  /* Percentages in a repeating gradient measure the box, so a stop every
+     `100% / columns` lands one line on each snap column. */
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      #e5e7eb 0 1px,
+      transparent 1px calc(100% / var(--xypad-grid-columns))
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      #e5e7eb 0 1px,
+      transparent 1px calc(100% / var(--xypad-grid-rows))
+    );
+}
+
+.XYPad-Thumb {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  /* `left`/`top` place the thumb's centre on the value, so it hangs half over the edge
+     at the extremes — the same way the pointer reaches them. */
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 2px solid #6694ff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
+  cursor: grab;
+}
+
+.XYPad-Thumb:has(:focus-visible) {
+  outline: 2px solid #6694ff;
+  outline-offset: 2px;
+}
+
+.XYPad-Thumb[data-dragging] {
+  cursor: grabbing;
+}
+
+.XYPad-Thumb[data-disabled] {
+  cursor: not-allowed;
+  border-color: #9ca3af;
+  background-color: #f3f4f6;
+}
+
+/* The two range inputs and the axis names they are labelled by: reachable by keyboard and
+   read by screen readers, never seen. */
+.XYPad-Input,
+.XYPad-AxisLabel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  /* The control below handles the whole gesture; the inputs must not swallow it. */
+  pointer-events: none;
+}
