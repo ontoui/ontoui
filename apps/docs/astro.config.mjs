@@ -37,6 +37,7 @@ export default defineConfig({
             { label: 'Chip', slug: 'components/chip' },
             { label: 'CommandMenu', slug: 'components/commandmenu' },
             { label: 'DataGrid', slug: 'components/datagrid' },
+            { label: 'Kbd', slug: 'components/kbd' },
             { label: 'Modal', slug: 'components/modal' },
             { label: 'OTP Field', slug: 'components/otpfield' },
             { label: 'Popover', slug: 'components/popover' },

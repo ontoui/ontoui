@@ -30,6 +30,15 @@ export type { CheckboxRootProps, CheckboxIndicatorProps } from './components/Che
 export { Chip } from './components/Chip';
 export type { ChipRootProps, ChipIconProps, ChipTextProps, ChipColor } from './components/Chip';
 
+export { Kbd } from './components/Kbd';
+export type {
+  KbdRootProps,
+  KbdKeyProps,
+  KbdSeparatorProps,
+  KbdKeyName,
+  KbdPlatform,
+} from './components/Kbd';
+
 export { OtpField } from './components/OtpField';
 export type {
   OtpFieldRootProps,

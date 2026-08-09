@@ -29,6 +29,7 @@ import '@ontoui/react/styles';
 - [Checkbox](https://ontoui.com/components/checkbox/): Toggleable input that represents a boolean value.
 - [Chip](https://ontoui.com/components/chip/): Compact label for a tag, category, or attribute.
 - [DataGrid](https://ontoui.com/components/datagrid/): Table component for displaying structured data.
+- [Kbd](https://ontoui.com/components/kbd/): Visual representation of a keyboard key or shortcut.
 - [Modal](https://ontoui.com/components/modal/): Dialog overlay for focused interactions.
 - [OTP Field](https://ontoui.com/components/otpfield/): Input for one-time password codes.
 - [Popover](https://ontoui.com/components/popover/): Floating panel anchored to a trigger element.

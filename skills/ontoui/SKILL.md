@@ -43,6 +43,7 @@ import '@ontoui/react/styles'; // import once at the app root
 | `Callout`    | `Callout.Root`, `Callout.Icon`, `Callout.Text`                                                                                          |
 | `Checkbox`   | `Checkbox.Root`, `Checkbox.Indicator`                                                                                                   |
 | `Chip`       | `Chip.Root`, `Chip.Icon`, `Chip.Text`                                                                                                   |
+| `Kbd`        | `Kbd.Root`, `Kbd.Key`, `Kbd.Separator`                                                                                                  |
 | `OtpField`   | `OtpField.Root`, `OtpField.Input`, `OtpField.Separator`                                                                                 |
 | `Modal`      | `Modal.Root`, `Modal.Trigger`, `Modal.Panel`, `Modal.Title`, `Modal.Description`, `Modal.Close`                                         |
 | `Popover`    | `Popover.Root`, `Popover.Trigger`, `Popover.Popup`, `Popover.Title`, `Popover.Description`, `Popover.Close`                             |
@@ -170,6 +171,50 @@ import { Callout } from '@ontoui/react';
 `Callout.Icon` goes before or after `Callout.Text` for a leading or trailing icon. Color and icon are
 both decorative — keep the meaning in the text. A callout that appears in response to a user action
 needs `role="status"` (informational) or `role="alert"` (interrupting error) to be announced.
+
+### Kbd
+
+Displays a keyboard shortcut — no state, no interaction, and it does not bind the shortcut. Register
+the key handler yourself and keep the two in sync.
+
+Give modifiers and symbol keys a `name`: it picks the right glyph for the user's platform (`⌘` on
+Apple, `Ctrl` elsewhere) and announces the key in words, which bare glyphs do not do. Pass plain
+letters and digits as children.
+
+```tsx
+import { Kbd } from '@ontoui/react';
+
+<Kbd.Root>
+  <Kbd.Key name="mod" />
+  <Kbd.Key>K</Kbd.Key>
+</Kbd.Root>
+
+// Kbd.Separator joins keys: '+' for simultaneous, 'then' for a sequence
+<Kbd.Root>
+  <Kbd.Key>G</Kbd.Key>
+  <Kbd.Separator>then</Kbd.Separator>
+  <Kbd.Key>P</Kbd.Key>
+</Kbd.Root>
+```
+
+Available names: `mod` (Command/Control — prefer this for the primary modifier), `meta`, `ctrl`,
+`alt`, `shift`, `enter`, `escape`, `tab`, `backspace`, `delete`, `space`, `up`, `down`, `left`,
+`right`, `home`, `end`, `pageup`, `pagedown`.
+
+Platform detection is automatic. Override it with `platform="apple" | "other"` on `Kbd.Root` — for a
+cheatsheet documenting both, or to render the right legends on the server when a User-Agent hint
+already tells you the platform. Under SSR with the default `auto`, the HTML carries the portable
+legends and switches after hydration; this is hydration-safe but flashes once on Apple devices.
+
+A symbol key with no `name` (`` ` ``, `/`, `[`) has no spoken form, and `<kbd>` carries no ARIA role,
+so `aria-label` on it alone is unreliable. Name the whole shortcut instead:
+
+```tsx
+<Kbd.Root role="img" aria-label="Control Backtick">
+  <Kbd.Key name="ctrl" />
+  <Kbd.Key>`</Kbd.Key>
+</Kbd.Root>
+```
 
 ### Modal
 
