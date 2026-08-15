@@ -64,6 +64,12 @@ SVG or a component from your icon library.
   </Button.Icon>
   <Button.Text>Add Item</Button.Text>
 </Button.Root>
+<Button.Root variant="secondary">
+  <Button.Icon>
+    <PlusIcon />
+  </Button.Icon>
+  <Button.Text>Add Item</Button.Text>
+</Button.Root>
 ```
 
 ### Icon only
@@ -75,6 +81,11 @@ screen readers, pass `aria-label` on `Button.Root` to give the button an accessi
 
 ```tsx
 <Button.Root aria-label="Add item">
+  <Button.Icon>
+    <PlusIcon />
+  </Button.Icon>
+</Button.Root>
+<Button.Root variant="secondary" aria-label="Add item">
   <Button.Icon>
     <PlusIcon />
   </Button.Icon>

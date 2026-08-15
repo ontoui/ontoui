@@ -32,7 +32,7 @@ const Root = React.forwardRef<HTMLButtonElement, ButtonRootProps>(function Root(
 
   return (
     <BaseButton ref={ref} className={cls} type={type} disabled={disabled} {...rest}>
-      {children}
+      <span className={styles.ButtonInner}>{children}</span>
     </BaseButton>
   );
 });
