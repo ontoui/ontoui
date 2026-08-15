@@ -30,14 +30,14 @@ import { Sparkline } from '@ontoui/react';
 
 ## Anatomy
 
-| Part                 | Description                                                                     |
-| -------------------- | ------------------------------------------------------------------------------- |
-| `Sparkline.Root`     | `<svg role="img">` — the box, the scale, and the accessible name.               |
-| `Sparkline.Line`     | `<path>` — the series as a stroked line.                                        |
-| `Sparkline.Area`     | `<path>` — the fill between the line and the baseline.                          |
-| `Sparkline.Bars`     | `<g>` of `<rect>` — the series as bars standing on the baseline.                |
-| `Sparkline.Spot`     | `<circle>` — a dot on one point: the last reading, the peak, the low.           |
-| `Sparkline.Baseline` | `<line>` — a rule at zero, a target, or an average.                             |
+| Part                 | Description                                                           |
+| -------------------- | --------------------------------------------------------------------- |
+| `Sparkline.Root`     | `<svg role="img">` — the box, the scale, and the accessible name.     |
+| `Sparkline.Line`     | `<path>` — the series as a stroked line.                              |
+| `Sparkline.Area`     | `<path>` — the fill between the line and the baseline.                |
+| `Sparkline.Bars`     | `<g>` of `<rect>` — the series as bars standing on the baseline.      |
+| `Sparkline.Spot`     | `<circle>` — a dot on one point: the last reading, the peak, the low. |
+| `Sparkline.Baseline` | `<line>` — a rule at zero, a target, or an average.                   |
 
 SVG paints in document order, so the parts are stacked in the order you write them: the area
 before the line it sits under, the baseline before the marks that cross it.

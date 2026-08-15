@@ -263,7 +263,13 @@ const Root = React.forwardRef<SVGSVGElement, SparklineRootProps>(function Root(
         min: values.length ? dataMin : null,
         max: values.length ? dataMax : null,
         direction:
-          first === null || last === null ? null : last > first ? 'up' : last < first ? 'down' : 'flat',
+          first === null || last === null
+            ? null
+            : last > first
+              ? 'up'
+              : last < first
+                ? 'down'
+                : 'flat',
         format: formatValue,
       },
     };
@@ -278,9 +284,7 @@ const Root = React.forwardRef<SVGSVGElement, SparklineRootProps>(function Root(
       width={width}
       height={height}
       role="img"
-      aria-label={
-        getAriaLabel ? getAriaLabel(context.summary) : describe(context.summary)
-      }
+      aria-label={getAriaLabel ? getAriaLabel(context.summary) : describe(context.summary)}
       {...rest}
     >
       <SparklineContext.Provider value={context}>{children}</SparklineContext.Provider>
