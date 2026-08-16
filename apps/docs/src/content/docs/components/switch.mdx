@@ -37,12 +37,14 @@ Use the `defaultChecked` prop to render the switch in the on state initially.
 <DefaultCheckedDemo client:load />
 
 ```tsx
+import { Switch } from '@ontoui/react';
+
 <label>
   <Switch.Root defaultChecked>
     <Switch.Thumb />
   </Switch.Root>
   Enabled by default
-</label>
+</label>;
 ```
 
 ### Disabled
@@ -52,12 +54,14 @@ Use the `disabled` prop to prevent interaction.
 <DisabledDemo client:load />
 
 ```tsx
+import { Switch } from '@ontoui/react';
+
 <label>
   <Switch.Root disabled>
     <Switch.Thumb />
   </Switch.Root>
   Disabled
-</label>
+</label>;
 ```
 
 ## API Reference

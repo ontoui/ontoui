@@ -1,25 +1,19 @@
 import { useEffect, useState, type CSSProperties, type FC } from 'react';
 import { CircularProgress } from '@ontoui/react';
-
-const row: CSSProperties = {
-  display: 'flex',
-  gap: '28px',
-  flexWrap: 'wrap',
-  alignItems: 'flex-start',
-  marginBlockStart: '16px',
-};
-
-const column: CSSProperties = {
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '12px',
-  alignItems: 'flex-start',
-  marginBlockStart: '16px',
-};
+import { Demo } from './Demo';
 
 const hint: CSSProperties = {
   fontSize: '13px',
   color: '#6b7280',
+};
+
+/** Groups the rings so the hint below them reads as one caption for the set. */
+const ringRow: CSSProperties = {
+  display: 'flex',
+  gap: '28px',
+  flexWrap: 'wrap',
+  alignItems: 'center',
+  justifyContent: 'center',
 };
 
 /** A value that climbs to 100 and starts over, so the demos show a ring actually filling. */
@@ -40,7 +34,7 @@ export const GeneralDemo: FC = () => {
   const value = useRunningValue();
 
   return (
-    <div className="not-content" style={row}>
+    <Demo gap={28}>
       <CircularProgress.Root value={value} size={72}>
         <CircularProgress.Track>
           <CircularProgress.Indicator />
@@ -48,13 +42,13 @@ export const GeneralDemo: FC = () => {
         <CircularProgress.Value />
         <CircularProgress.Label>Uploading</CircularProgress.Label>
       </CircularProgress.Root>
-    </div>
+    </Demo>
   );
 };
 
 export const IndeterminateDemo: FC = () => (
-  <div className="not-content" style={column}>
-    <div style={row}>
+  <Demo column>
+    <div style={ringRow}>
       <CircularProgress.Root value={null} size={20} thickness={3}>
         <CircularProgress.Track>
           <CircularProgress.Indicator />
@@ -73,11 +67,11 @@ export const IndeterminateDemo: FC = () => (
       </CircularProgress.Root>
     </div>
     <span style={hint}>Without a value the ring is a spinner: it reports work, not progress.</span>
-  </div>
+  </Demo>
 );
 
 export const SizeDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo gap={28}>
     <CircularProgress.Root value={65} size={24} thickness={3}>
       <CircularProgress.Track>
         <CircularProgress.Indicator />
@@ -95,11 +89,11 @@ export const SizeDemo: FC = () => (
       </CircularProgress.Track>
       <CircularProgress.Value />
     </CircularProgress.Root>
-  </div>
+  </Demo>
 );
 
 export const ColorDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo gap={28}>
     <CircularProgress.Root value={45} size={64}>
       <CircularProgress.Track>
         <CircularProgress.Indicator />
@@ -128,5 +122,5 @@ export const ColorDemo: FC = () => (
       <CircularProgress.Value />
       <CircularProgress.Label>Full</CircularProgress.Label>
     </CircularProgress.Root>
-  </div>
+  </Demo>
 );

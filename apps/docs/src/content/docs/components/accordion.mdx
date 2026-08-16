@@ -45,6 +45,8 @@ Set `multiple` on `Accordion.Root` to allow several panels to be open simultaneo
 <MultipleDemo client:load />
 
 ```tsx
+import { Accordion } from '@ontoui/react';
+
 <Accordion.Root multiple>
   <Accordion.Item value="item1">
     <Accordion.Header>
@@ -54,7 +56,7 @@ Set `multiple` on `Accordion.Root` to allow several panels to be open simultaneo
       <Accordion.PanelContent>Content for section A.</Accordion.PanelContent>
     </Accordion.Panel>
   </Accordion.Item>
-</Accordion.Root>
+</Accordion.Root>;
 ```
 
 ### Disabled item
@@ -64,6 +66,8 @@ Set `disabled` on an `Accordion.Item` to prevent it from being opened.
 <DisabledDemo client:load />
 
 ```tsx
+import { Accordion } from '@ontoui/react';
+
 <Accordion.Item value="item2" disabled>
   <Accordion.Header>
     <Accordion.Trigger>Disabled section</Accordion.Trigger>
@@ -71,7 +75,7 @@ Set `disabled` on an `Accordion.Item` to prevent it from being opened.
   <Accordion.Panel>
     <Accordion.PanelContent>This section is disabled.</Accordion.PanelContent>
   </Accordion.Panel>
-</Accordion.Item>
+</Accordion.Item>;
 ```
 
 ## API Reference

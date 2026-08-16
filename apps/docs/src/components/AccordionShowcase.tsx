@@ -1,16 +1,9 @@
 import type { FC } from 'react';
 import { Accordion } from '@ontoui/react';
-
-const row: React.CSSProperties = {
-  display: 'flex',
-  gap: '12px',
-  flexWrap: 'wrap',
-  alignItems: 'center',
-  marginBlockStart: '16px',
-};
+import { Demo } from './Demo';
 
 export const GeneralDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     <Accordion.Root style={{ width: '360px' }}>
       <Accordion.Item value="item1">
         <Accordion.Header>
@@ -45,11 +38,11 @@ export const GeneralDemo: FC = () => (
         </Accordion.Panel>
       </Accordion.Item>
     </Accordion.Root>
-  </div>
+  </Demo>
 );
 
 export const MultipleDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     <Accordion.Root multiple style={{ width: '360px' }}>
       <Accordion.Item value="item1">
         <Accordion.Header>
@@ -76,11 +69,11 @@ export const MultipleDemo: FC = () => (
         </Accordion.Panel>
       </Accordion.Item>
     </Accordion.Root>
-  </div>
+  </Demo>
 );
 
 export const DisabledDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     <Accordion.Root style={{ width: '360px' }}>
       <Accordion.Item value="item1">
         <Accordion.Header>
@@ -99,5 +92,5 @@ export const DisabledDemo: FC = () => (
         </Accordion.Panel>
       </Accordion.Item>
     </Accordion.Root>
-  </div>
+  </Demo>
 );

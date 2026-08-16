@@ -47,7 +47,9 @@ Alternates background color on odd rows for easier scanning.
 <StripedDemo client:load />
 
 ```tsx
-<DataGrid data={data} columns={columns} striped />
+import { DataGrid } from '@ontoui/react';
+
+<DataGrid data={data} columns={columns} striped />;
 ```
 
 ### Bordered
@@ -57,7 +59,9 @@ Adds vertical borders between columns.
 <BorderedDemo client:load />
 
 ```tsx
-<DataGrid data={data} columns={columns} bordered />
+import { DataGrid } from '@ontoui/react';
+
+<DataGrid data={data} columns={columns} bordered />;
 ```
 
 ### Loading
@@ -67,7 +71,9 @@ Shows a loading indicator while data is being fetched.
 <LoadingDemo client:load />
 
 ```tsx
-<DataGrid data={[]} columns={columns} loading />
+import { DataGrid } from '@ontoui/react';
+
+<DataGrid data={[]} columns={columns} loading />;
 ```
 
 ### Empty state
@@ -77,7 +83,9 @@ Displays a message when there is no data to show.
 <EmptyDemo client:load />
 
 ```tsx
-<DataGrid data={[]} columns={columns} emptyText="No results found" />
+import { DataGrid } from '@ontoui/react';
+
+<DataGrid data={[]} columns={columns} emptyText="No results found" />;
 ```
 
 ## API Reference

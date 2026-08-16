@@ -16,6 +16,12 @@
   /* Shared color tokens for SiteHeader */
   --text: #1a1d2e;
   --text-muted: #5a6490;
+
+  /* Example preview frames */
+  --demo-bg: #fbfcff;
+  --demo-border: rgba(107, 159, 255, 0.22);
+  /* The source block's own surface, so the toggle below it matches. */
+  --demo-code-bg: var(--ec-codeBg);
 }
 
 header.header {
@@ -45,4 +51,114 @@ header.header {
 
 .sl-markdown-content .expressive-code .frame pre {
   border-radius: 8px;
+}
+
+/* ─── Example previews ─── */
+
+/* Astro's island wrapper is inline by default, which would put a stray line box
+   between the preview and the code block joined to it below. */
+.sl-markdown-content astro-island:has(> .demo) {
+  display: contents;
+}
+
+.sl-markdown-content .demo {
+  display: flex;
+  min-height: 8rem;
+  margin-block-start: 1.25rem;
+  padding: 2rem 1.5rem;
+  border: 1px solid var(--demo-border);
+  border-radius: 8px;
+  background: var(--demo-bg);
+  /* Portals keep floating parts (menus, tooltips) out of the frame, so a
+     preview only ever scrolls when its own content is wider than the page. */
+  overflow-x: auto;
+}
+
+/* Centered with auto margins rather than justify-content, which would put
+   overflowing content out of reach of the scrollbar. */
+.demo__content {
+  display: flex;
+  justify-content: center;
+  margin: auto;
+  max-width: 100%;
+}
+
+/* A code fence written directly after a preview is the source for that preview,
+   so the two are drawn as one card: the preview on top, the code below it,
+   sharing an outer border. Astro wraps each hydrated preview in an
+   <astro-island>, which is what the code block is a sibling of.
+   A preview followed by anything else stays a self-contained box. */
+.sl-markdown-content astro-island:has(> .demo):has(+ .expressive-code) .demo {
+  border-block-end: 0;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.sl-markdown-content astro-island:has(> .demo) + .expressive-code {
+  margin-block-start: 0;
+}
+
+.sl-markdown-content astro-island:has(> .demo) + .expressive-code .frame pre {
+  border-color: var(--demo-border);
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+
+/* A source block long enough to be worth collapsing gets a toggle below it,
+   which then becomes the foot of the card. Only applied once the script has
+   run, so a block that stays open keeps its own bottom edge. */
+.sl-markdown-content .demo-code .frame pre {
+  border-block-end: 0;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.sl-markdown-content .demo-code.is-collapsed .frame {
+  max-height: var(--demo-code-peek);
+  overflow: hidden;
+}
+
+/* Fades the last visible lines, so the cut reads as "there is more" rather
+   than as the end of the snippet. */
+.sl-markdown-content .demo-code.is-collapsed .frame::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  height: 3.5rem;
+  background: linear-gradient(to top, var(--demo-code-bg), transparent);
+  pointer-events: none;
+}
+
+.sl-markdown-content .demo-code-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  width: 100%;
+  margin-block-start: 0;
+  padding: 0.5rem;
+  border: 1px solid var(--demo-border);
+  border-end-start-radius: 8px;
+  border-end-end-radius: 8px;
+  background: var(--demo-code-bg);
+  color: var(--sl-color-gray-2);
+  font-size: var(--sl-text-sm);
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.sl-markdown-content .demo-code-toggle:hover {
+  background: var(--demo-bg);
+  color: var(--sl-color-text-accent);
+}
+
+.sl-markdown-content .demo-code-toggle svg {
+  width: 1em;
+  height: 1em;
+  transition: transform 0.15s ease;
+}
+
+.sl-markdown-content .demo-code-toggle[aria-expanded='true'] svg {
+  transform: rotate(180deg);
 }

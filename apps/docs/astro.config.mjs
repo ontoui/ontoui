@@ -60,8 +60,10 @@ export default defineConfig({
       ],
       components: {
         Header: './src/components/SiteHeader.astro',
+        MarkdownContent: './src/components/DocsContent.astro',
         ThemeProvider: './src/components/ForceLightTheme.astro',
         ThemeSelect: './src/components/EmptyComponent.astro',
+        Pagination: './src/components/EmptyComponent.astro',
       },
       expressiveCode: {
         themes: ['ayu-light'],

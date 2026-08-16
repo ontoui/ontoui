@@ -1,20 +1,13 @@
 import { useState, type CSSProperties, type FC } from 'react';
 import { XYPad, type XYPadValue } from '@ontoui/react';
-
-const row: CSSProperties = {
-  display: 'flex',
-  gap: '24px',
-  flexWrap: 'wrap',
-  alignItems: 'flex-start',
-  marginBlockStart: '16px',
-};
+import { Demo } from './Demo';
 
 const pad: CSSProperties = {
   width: '220px',
 };
 
 export const GeneralDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo gap={24}>
     <XYPad.Root defaultValue={{ x: 50, y: 50 }} style={pad}>
       <XYPad.Label>Focal point</XYPad.Label>
       <XYPad.Value />
@@ -23,14 +16,14 @@ export const GeneralDemo: FC = () => (
         <XYPad.Thumb />
       </XYPad.Control>
     </XYPad.Root>
-  </div>
+  </Demo>
 );
 
 export const ShadowDemo: FC = () => {
   const [offset, setOffset] = useState<XYPadValue>({ x: 8, y: 12 });
 
   return (
-    <div className="not-content" style={row}>
+    <Demo gap={24}>
       <XYPad.Root
         value={offset}
         onValueChange={setOffset}
@@ -58,12 +51,12 @@ export const ShadowDemo: FC = () => {
           boxShadow: `${offset.x}px ${offset.y}px 24px rgb(0 0 0 / 0.25)`,
         }}
       />
-    </div>
+    </Demo>
   );
 };
 
 export const SnapDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo gap={24}>
     <XYPad.Root defaultValue={{ x: 30, y: 70 }} stepX={10} stepY={10} style={pad}>
       <XYPad.Label>Position</XYPad.Label>
       <XYPad.Value />
@@ -72,11 +65,11 @@ export const SnapDemo: FC = () => (
         <XYPad.Thumb />
       </XYPad.Control>
     </XYPad.Root>
-  </div>
+  </Demo>
 );
 
 export const DisabledDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo gap={24}>
     <XYPad.Root defaultValue={{ x: 40, y: 60 }} disabled style={pad}>
       <XYPad.Label>Focal point</XYPad.Label>
       <XYPad.Value />
@@ -85,5 +78,5 @@ export const DisabledDemo: FC = () => (
         <XYPad.Thumb />
       </XYPad.Control>
     </XYPad.Root>
-  </div>
+  </Demo>
 );

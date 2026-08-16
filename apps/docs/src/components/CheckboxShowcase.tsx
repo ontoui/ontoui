@@ -1,27 +1,20 @@
 import type { FC } from 'react';
 import { Checkbox } from '@ontoui/react';
-
-const row: React.CSSProperties = {
-  display: 'flex',
-  gap: '12px',
-  flexWrap: 'wrap',
-  alignItems: 'center',
-  marginBlockStart: '16px',
-};
+import { Demo } from './Demo';
 
 export const GeneralDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     <label style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
       <Checkbox.Root>
         <Checkbox.Indicator />
       </Checkbox.Root>
       Accept terms and conditions
     </label>
-  </div>
+  </Demo>
 );
 
 export const DisabledDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     <label
       style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', cursor: 'not-allowed' }}
     >
@@ -38,11 +31,11 @@ export const DisabledDemo: FC = () => (
       </Checkbox.Root>
       Disabled checked
     </label>
-  </div>
+  </Demo>
 );
 
 export const IndeterminateDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     <label style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
       <Checkbox.Root indeterminate>
         <Checkbox.Indicator>
@@ -60,5 +53,5 @@ export const IndeterminateDemo: FC = () => (
       </Checkbox.Root>
       Indeterminate
     </label>
-  </div>
+  </Demo>
 );

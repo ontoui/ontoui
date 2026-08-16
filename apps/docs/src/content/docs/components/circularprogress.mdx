@@ -76,11 +76,13 @@ where `840 MB of 1,024 MB` does not — that belongs in a label beside the ring.
 <IndeterminateDemo client:load />
 
 ```tsx
+import { CircularProgress } from '@ontoui/react';
+
 <CircularProgress.Root value={null} size={20} thickness={3}>
   <CircularProgress.Track>
     <CircularProgress.Indicator />
   </CircularProgress.Track>
-</CircularProgress.Root>
+</CircularProgress.Root>;
 ```
 
 This is the library's spinner. A determinate ring is better whenever the work can be measured —
@@ -91,12 +93,14 @@ a spinner says nothing about whether it is nearly done or has barely started.
 <SizeDemo client:load />
 
 ```tsx
+import { CircularProgress } from '@ontoui/react';
+
 <CircularProgress.Root value={65} size={96} thickness={10}>
   <CircularProgress.Track>
     <CircularProgress.Indicator />
   </CircularProgress.Track>
   <CircularProgress.Value />
-</CircularProgress.Root>
+</CircularProgress.Root>;
 ```
 
 `size` is the diameter in pixels and `thickness` is the stroke, both props rather than CSS
@@ -112,6 +116,8 @@ below 40px has no room for text inside it, so give small ones a label instead.
 <ColorDemo client:load />
 
 ```tsx
+import { CircularProgress } from '@ontoui/react';
+
 <CircularProgress.Root value={88} color="warning">
 ```
 

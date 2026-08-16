@@ -55,11 +55,13 @@ Each name resolves to the right glyph and carries its spoken label with it, so `
 <NamedKeysDemo client:load />
 
 ```tsx
+import { Kbd } from '@ontoui/react';
+
 <Kbd.Root>
   <Kbd.Key name="mod" />
   <Kbd.Key name="shift" />
   <Kbd.Key>P</Kbd.Key>
-</Kbd.Root>
+</Kbd.Root>;
 ```
 
 | `name`                     | Apple           | Other           | Announced as       |
@@ -91,6 +93,8 @@ correctly on the server when you already know the platform from a User-Agent hin
 <PlatformDemo client:load />
 
 ```tsx
+import { Kbd } from '@ontoui/react';
+
 <Kbd.Root platform="apple">
   <Kbd.Key name="mod" />
   <Kbd.Key name="alt" />
@@ -134,6 +138,8 @@ spoken shortcut.
 <SeparatorDemo client:load />
 
 ```tsx
+import { Kbd } from '@ontoui/react';
+
 <Kbd.Root>
   <Kbd.Key name="mod" />
   <Kbd.Separator>+</Kbd.Separator>
@@ -156,13 +162,15 @@ disturbing the line.
 <InlineDemo client:load />
 
 ```tsx
+import { Kbd } from '@ontoui/react';
+
 <p>
   Press{' '}
   <Kbd.Root>
     <Kbd.Key name="escape" />
   </Kbd.Root>{' '}
   to close the dialog.
-</p>
+</p>;
 ```
 
 ### Naming an unlisted key
@@ -175,10 +183,12 @@ pair makes it a single labelled object and supersedes the names of the keys insi
 <CustomKeyDemo client:load />
 
 ```tsx
+import { Kbd } from '@ontoui/react';
+
 <Kbd.Root role="img" aria-label="Control Backtick">
   <Kbd.Key name="ctrl" />
   <Kbd.Key>`</Kbd.Key>
-</Kbd.Root>
+</Kbd.Root>;
 ```
 
 ## API Reference

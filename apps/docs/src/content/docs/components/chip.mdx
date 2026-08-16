@@ -39,6 +39,8 @@ label, not the tint, so keep the meaning in the text rather than in the color al
 <ColorsDemo client:load />
 
 ```tsx
+import { Chip } from '@ontoui/react';
+
 <Chip.Root>
   <Chip.Text>Draft</Chip.Text>
 </Chip.Root>
@@ -63,6 +65,8 @@ the box, so icons drawn on a 24×24 viewBox need no extra styling.
 <IconDemo client:load />
 
 ```tsx
+import { Chip } from '@ontoui/react';
+
 <Chip.Root color="success">
   <Chip.Icon>
     <CheckIcon />
@@ -86,11 +90,13 @@ technology unless you name it: pass both `role="img"` and `aria-label` on `Chip.
 <IconOnlyDemo client:load />
 
 ```tsx
+import { Chip } from '@ontoui/react';
+
 <Chip.Root color="success" role="img" aria-label="Published">
   <Chip.Icon>
     <CheckIcon />
   </Chip.Icon>
-</Chip.Root>
+</Chip.Root>;
 ```
 
 ## API Reference

@@ -1,16 +1,9 @@
 import type { FC } from 'react';
 import { Slider } from '@ontoui/react';
-
-const row: React.CSSProperties = {
-  display: 'flex',
-  gap: '12px',
-  flexWrap: 'wrap',
-  alignItems: 'center',
-  marginBlockStart: '16px',
-};
+import { Demo } from './Demo';
 
 export const GeneralDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     <Slider.Root defaultValue={50} style={{ width: '280px' }}>
       <Slider.Label>Volume</Slider.Label>
       <Slider.Value />
@@ -21,11 +14,11 @@ export const GeneralDemo: FC = () => (
         </Slider.Track>
       </Slider.Control>
     </Slider.Root>
-  </div>
+  </Demo>
 );
 
 export const RangeDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     <Slider.Root defaultValue={[20, 80]} style={{ width: '280px' }}>
       <Slider.Label>Price range</Slider.Label>
       <Slider.Control>
@@ -36,11 +29,11 @@ export const RangeDemo: FC = () => (
         </Slider.Track>
       </Slider.Control>
     </Slider.Root>
-  </div>
+  </Demo>
 );
 
 export const VerticalDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     <Slider.Root defaultValue={60} orientation="vertical" style={{ height: '200px' }}>
       <Slider.Label>Volume</Slider.Label>
       <Slider.Value />
@@ -51,11 +44,11 @@ export const VerticalDemo: FC = () => (
         </Slider.Track>
       </Slider.Control>
     </Slider.Root>
-  </div>
+  </Demo>
 );
 
 export const DisabledDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     <Slider.Root defaultValue={40} disabled style={{ width: '280px' }}>
       <Slider.Label>Brightness</Slider.Label>
       <Slider.Value />
@@ -66,5 +59,5 @@ export const DisabledDemo: FC = () => (
         </Slider.Track>
       </Slider.Control>
     </Slider.Root>
-  </div>
+  </Demo>
 );

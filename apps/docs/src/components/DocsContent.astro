@@ -1,0 +1,81 @@
+---
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+---
+
+<Default><slot /></Default>
+
+<script>
+  /**
+   * Lines of the example left showing when a source block is collapsed. Counted
+   * past the imports, which every example opens with and which say nothing about
+   * what the example does.
+   */
+  const PEEK_LINES = 5;
+
+  /** Collapsing that hides fewer lines than this is not worth a toggle. */
+  const MIN_HIDDEN = 3;
+
+  const CHEVRON =
+    '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" ' +
+    'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+
+  /**
+   * Collapses the source block under each example down to a peek, behind a
+   * toggle. The example is what a reader is usually after; the code is one
+   * click away when it isn't.
+   */
+  function collapseExampleSources() {
+    const blocks = document.querySelectorAll<HTMLElement>(
+      '.sl-markdown-content astro-island:has(> .demo) + .expressive-code',
+    );
+
+    blocks.forEach((block, index) => {
+      const frame = block.querySelector<HTMLElement>('.frame');
+      const lines = block.querySelectorAll<HTMLElement>('.ec-line');
+      if (!frame) return;
+
+      // Show the imports in full, then the first few lines of the example
+      // itself, so the peek is never spent entirely on import statements.
+      let cut = 0;
+      while (cut < lines.length && /^\s*(import\b|$)/.test(lines[cut].textContent ?? '')) cut += 1;
+      cut += PEEK_LINES;
+      if (lines.length - cut < MIN_HIDDEN) return;
+
+      // Cut at the top of the first hidden line, so the peek ends cleanly
+      // between lines rather than through one.
+      const peek = lines[cut].offsetTop;
+      if (!peek) return;
+      block.style.setProperty('--demo-code-peek', `${peek}px`);
+
+      frame.id = `example-source-${index}`;
+
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'demo-code-toggle';
+      toggle.setAttribute('aria-controls', frame.id);
+      toggle.innerHTML = `<span></span>${CHEVRON}`;
+      const label = toggle.querySelector('span')!;
+      const hidden = lines.length - cut;
+
+      function setExpanded(expanded: boolean) {
+        block.classList.toggle('is-collapsed', !expanded);
+        toggle.setAttribute('aria-expanded', String(expanded));
+        label.textContent = expanded ? 'Show less' : `Show ${hidden} more lines`;
+      }
+
+      toggle.addEventListener('click', () => {
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        setExpanded(!expanded);
+        // Collapsing shortens the page above the toggle, which can leave it
+        // scrolled off screen.
+        if (expanded) toggle.scrollIntoView({ block: 'nearest' });
+      });
+
+      block.after(toggle);
+      block.classList.add('demo-code');
+      setExpanded(false);
+    });
+  }
+
+  collapseExampleSources();
+</script>

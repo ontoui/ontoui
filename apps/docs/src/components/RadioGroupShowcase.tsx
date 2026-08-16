@@ -1,13 +1,6 @@
 import type { FC } from 'react';
 import { Radio, RadioGroup } from '@ontoui/react';
-
-const row: React.CSSProperties = {
-  display: 'flex',
-  gap: '12px',
-  flexWrap: 'wrap',
-  alignItems: 'center',
-  marginBlockStart: '16px',
-};
+import { Demo } from './Demo';
 
 const labelStyle: React.CSSProperties = {
   display: 'inline-flex',
@@ -17,7 +10,7 @@ const labelStyle: React.CSSProperties = {
 };
 
 export const GeneralDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     <RadioGroup defaultValue="ssd">
       <label style={labelStyle}>
         <Radio value="ssd" />
@@ -32,11 +25,11 @@ export const GeneralDemo: FC = () => (
         NVMe
       </label>
     </RadioGroup>
-  </div>
+  </Demo>
 );
 
 export const DisabledDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     <RadioGroup defaultValue="ssd" disabled>
       <label style={{ ...labelStyle, cursor: 'not-allowed' }}>
         <Radio value="ssd" />
@@ -47,5 +40,5 @@ export const DisabledDemo: FC = () => (
         HDD
       </label>
     </RadioGroup>
-  </div>
+  </Demo>
 );

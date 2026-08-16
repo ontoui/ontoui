@@ -1,25 +1,18 @@
 import type { FC } from 'react';
 import { Button, Toast } from '@ontoui/react';
-
-const row: React.CSSProperties = {
-  display: 'flex',
-  gap: '12px',
-  flexWrap: 'wrap',
-  alignItems: 'center',
-  marginBlockStart: '16px',
-};
+import { Demo } from './Demo';
 
 function GeneralToasts() {
   const { toasts, add } = Toast.useToastManager();
   return (
     <>
-      <div className="not-content" style={row}>
+      <Demo>
         <Button.Root
           onClick={() => add({ title: 'Heads up!', description: 'Your changes have been saved.' })}
         >
           <Button.Text>Show toast</Button.Text>
         </Button.Root>
-      </div>
+      </Demo>
       <Toast.Viewport>
         {toasts.map((toast) => (
           <Toast.Root key={toast.id} toast={toast}>
@@ -45,7 +38,7 @@ function ActionToasts() {
   const { toasts, add, close } = Toast.useToastManager();
   return (
     <>
-      <div className="not-content" style={row}>
+      <Demo>
         <Button.Root
           onClick={() =>
             add({
@@ -56,7 +49,7 @@ function ActionToasts() {
         >
           <Button.Text>Delete file</Button.Text>
         </Button.Root>
-      </div>
+      </Demo>
       <Toast.Viewport>
         {toasts.map((toast) => (
           <Toast.Root key={toast.id} toast={toast}>

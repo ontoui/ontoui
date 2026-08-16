@@ -41,6 +41,8 @@ Use the `variant` prop to control the visual style of the button.
 <VariantDemo client:load />
 
 ```tsx
+import { Button } from '@ontoui/react';
+
 <Button.Root>
   <Button.Text>Primary</Button.Text>
 </Button.Root>
@@ -58,6 +60,8 @@ SVG or a component from your icon library.
 <IconDemo client:load />
 
 ```tsx
+import { Button } from '@ontoui/react';
+
 <Button.Root>
   <Button.Icon>
     <PlusIcon />
@@ -80,6 +84,8 @@ screen readers, pass `aria-label` on `Button.Root` to give the button an accessi
 <IconOnlyDemo client:load />
 
 ```tsx
+import { Button } from '@ontoui/react';
+
 <Button.Root aria-label="Add item">
   <Button.Icon>
     <PlusIcon />
@@ -99,6 +105,8 @@ Use the `disabled` prop to prevent interaction.
 <DisabledDemo client:load />
 
 ```tsx
+import { Button } from '@ontoui/react';
+
 <Button.Root disabled>
   <Button.Text>Primary</Button.Text>
 </Button.Root>

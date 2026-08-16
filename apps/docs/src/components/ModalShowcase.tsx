@@ -1,16 +1,9 @@
 import type { FC } from 'react';
 import { Modal } from '@ontoui/react';
-
-const row: React.CSSProperties = {
-  display: 'flex',
-  gap: '12px',
-  flexWrap: 'wrap',
-  alignItems: 'center',
-  marginBlockStart: '16px',
-};
+import { Demo } from './Demo';
 
 export const GeneralDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     <Modal.Root>
       <Modal.Trigger>Open modal</Modal.Trigger>
       <Modal.Panel>
@@ -21,5 +14,5 @@ export const GeneralDemo: FC = () => (
         <Modal.Close>Close</Modal.Close>
       </Modal.Panel>
     </Modal.Root>
-  </div>
+  </Demo>
 );

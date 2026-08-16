@@ -1,16 +1,9 @@
 import type { FC } from 'react';
 import { NumberField } from '@ontoui/react';
-
-const row: React.CSSProperties = {
-  display: 'flex',
-  gap: '12px',
-  flexWrap: 'wrap',
-  alignItems: 'flex-start',
-  marginBlockStart: '16px',
-};
+import { Demo } from './Demo';
 
 export const GeneralDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     <NumberField.Root defaultValue={1} style={{ width: '200px' }}>
       <NumberField.Label>Quantity</NumberField.Label>
       <NumberField.Group>
@@ -19,11 +12,11 @@ export const GeneralDemo: FC = () => (
         <NumberField.Increment />
       </NumberField.Group>
     </NumberField.Root>
-  </div>
+  </Demo>
 );
 
 export const RangeDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     <NumberField.Root defaultValue={10} min={0} max={100} step={5} style={{ width: '200px' }}>
       <NumberField.Label>Discount</NumberField.Label>
       <NumberField.Group>
@@ -33,11 +26,11 @@ export const RangeDemo: FC = () => (
       </NumberField.Group>
       <NumberField.Description>0–100, in steps of 5.</NumberField.Description>
     </NumberField.Root>
-  </div>
+  </Demo>
 );
 
 export const FormatDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     <NumberField.Root
       defaultValue={1200}
       step={100}
@@ -67,11 +60,11 @@ export const FormatDemo: FC = () => (
         <NumberField.Increment />
       </NumberField.Group>
     </NumberField.Root>
-  </div>
+  </Demo>
 );
 
 export const ScrubDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     <NumberField.Root defaultValue={24} style={{ width: '200px' }}>
       <NumberField.ScrubArea>
         <NumberField.Label>Font size</NumberField.Label>
@@ -85,11 +78,11 @@ export const ScrubDemo: FC = () => (
         Drag the label sideways to change the value.
       </NumberField.Description>
     </NumberField.Root>
-  </div>
+  </Demo>
 );
 
 export const InvalidDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     <NumberField.Root invalid defaultValue={0} min={1} style={{ width: '200px' }}>
       <NumberField.Label>Seats</NumberField.Label>
       <NumberField.Group>
@@ -99,11 +92,11 @@ export const InvalidDemo: FC = () => (
       </NumberField.Group>
       <NumberField.Error>Book at least one seat.</NumberField.Error>
     </NumberField.Root>
-  </div>
+  </Demo>
 );
 
 export const DisabledDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     <NumberField.Root disabled defaultValue={5} style={{ width: '200px' }}>
       <NumberField.Label>Licences</NumberField.Label>
       <NumberField.Group>
@@ -112,5 +105,5 @@ export const DisabledDemo: FC = () => (
         <NumberField.Increment />
       </NumberField.Group>
     </NumberField.Root>
-  </div>
+  </Demo>
 );

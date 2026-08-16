@@ -51,6 +51,8 @@ Pass an array of values to `Slider.Root` and place one `Slider.Thumb` per value 
 <RangeDemo client:load />
 
 ```tsx
+import { Slider } from '@ontoui/react';
+
 <Slider.Root defaultValue={[20, 80]}>
   <Slider.Label>Price range</Slider.Label>
   <Slider.Control>
@@ -60,7 +62,7 @@ Pass an array of values to `Slider.Root` and place one `Slider.Thumb` per value 
       <Slider.Thumb index={1} aria-label="Maximum price" />
     </Slider.Track>
   </Slider.Control>
-</Slider.Root>
+</Slider.Root>;
 ```
 
 ### Vertical
@@ -70,6 +72,8 @@ Set `orientation="vertical"` on `Slider.Root` and give it a height to lay the sl
 <VerticalDemo client:load />
 
 ```tsx
+import { Slider } from '@ontoui/react';
+
 <Slider.Root defaultValue={60} orientation="vertical" style={{ height: '200px' }}>
   <Slider.Label>Volume</Slider.Label>
   <Slider.Value />
@@ -79,7 +83,7 @@ Set `orientation="vertical"` on `Slider.Root` and give it a height to lay the sl
       <Slider.Thumb aria-label="Volume" />
     </Slider.Track>
   </Slider.Control>
-</Slider.Root>
+</Slider.Root>;
 ```
 
 ### Disabled
@@ -89,6 +93,8 @@ Set `disabled` on `Slider.Root` to prevent interaction.
 <DisabledDemo client:load />
 
 ```tsx
+import { Slider } from '@ontoui/react';
+
 <Slider.Root defaultValue={40} disabled>
   <Slider.Label>Brightness</Slider.Label>
   <Slider.Value />
@@ -98,7 +104,7 @@ Set `disabled` on `Slider.Root` to prevent interaction.
       <Slider.Thumb aria-label="Brightness" />
     </Slider.Track>
   </Slider.Control>
-</Slider.Root>
+</Slider.Root>;
 ```
 
 ## API Reference

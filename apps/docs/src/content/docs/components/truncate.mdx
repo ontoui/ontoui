@@ -65,6 +65,8 @@ before them takes the leftover width and ellipses into it.
 <MiddleDemo client:load />
 
 ```tsx
+import { Truncate } from '@ontoui/react';
+
 <Truncate.Root mode="middle" endChars={16}>
   <Truncate.Text>{filePath}</Truncate.Text>
   <Truncate.Tooltip />
@@ -98,10 +100,12 @@ For prose. `lines` is how many lines are shown; `Truncate.Toggle` reveals the re
 <ClampDemo client:load />
 
 ```tsx
+import { Truncate } from '@ontoui/react';
+
 <Truncate.Root mode="clamp" lines={2}>
   <Truncate.Text>{review}</Truncate.Text>
   <Truncate.Toggle />
-</Truncate.Root>
+</Truncate.Root>;
 ```
 
 Use a tooltip or a toggle, not both. A toggle is the better answer for a paragraph — a tooltip

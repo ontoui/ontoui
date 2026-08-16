@@ -55,6 +55,9 @@ Most command palettes open from a shortcut rather than a button. Control `open` 
 <ShortcutDemo client:load />
 
 ```tsx
+import { useEffect, useState } from 'react';
+import { CommandMenu } from '@ontoui/react';
+
 const [open, setOpen] = useState(false);
 
 useEffect(() => {
@@ -90,6 +93,8 @@ Pass an array of groups to `items` and render each one with `CommandMenu.Group`.
 <GroupedDemo client:load />
 
 ```tsx
+import { CommandMenu } from '@ontoui/react';
+
 const groups = [
   { value: 'file', items: ['New File', 'Open Folder', 'Save'] },
   { value: 'edit', items: ['Undo', 'Redo', 'Find'] },

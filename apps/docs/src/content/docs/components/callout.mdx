@@ -45,6 +45,8 @@ not the tint, so keep the meaning in the message rather than in the color alone.
 <ColorsDemo client:load />
 
 ```tsx
+import { Callout } from '@ontoui/react';
+
 <Callout.Root>
   <Callout.Text>Changes are saved automatically as you type.</Callout.Text>
 </Callout.Root>
@@ -73,6 +75,8 @@ right after the last word.
 <IconDemo client:load />
 
 ```tsx
+import { Callout } from '@ontoui/react';
+
 <Callout.Root>
   <Callout.Icon>
     <InfoIcon />
@@ -101,6 +105,8 @@ inherits the callout's color through the cascade.
 <RichContentDemo client:load />
 
 ```tsx
+import { Callout } from '@ontoui/react';
+
 <Callout.Root color="warning">
   <Callout.Icon>
     <AlertIcon />
@@ -109,7 +115,7 @@ inherits the callout's color through the cascade.
     <strong>Heads up.</strong> Deleting a workspace also deletes every project inside it. This can't
     be undone.
   </Callout.Text>
-</Callout.Root>
+</Callout.Root>;
 ```
 
 ### Announcing a callout

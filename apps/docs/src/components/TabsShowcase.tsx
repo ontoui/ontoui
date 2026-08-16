@@ -1,16 +1,9 @@
 import type { FC } from 'react';
 import { Tabs } from '@ontoui/react';
-
-const row: React.CSSProperties = {
-  display: 'flex',
-  gap: '12px',
-  flexWrap: 'wrap',
-  alignItems: 'center',
-  marginBlockStart: '16px',
-};
+import { Demo } from './Demo';
 
 export const GeneralDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     <Tabs.Root defaultValue="overview">
       <Tabs.List>
         <Tabs.Tab value="overview">Overview</Tabs.Tab>
@@ -21,11 +14,11 @@ export const GeneralDemo: FC = () => (
       <Tabs.Panel value="projects">All your active projects.</Tabs.Panel>
       <Tabs.Panel value="account">Profile and billing settings.</Tabs.Panel>
     </Tabs.Root>
-  </div>
+  </Demo>
 );
 
 export const VerticalDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     <Tabs.Root defaultValue="overview" orientation="vertical">
       <Tabs.List>
         <Tabs.Tab value="overview">Overview</Tabs.Tab>
@@ -36,11 +29,11 @@ export const VerticalDemo: FC = () => (
       <Tabs.Panel value="projects">All your active projects.</Tabs.Panel>
       <Tabs.Panel value="account">Profile and billing settings.</Tabs.Panel>
     </Tabs.Root>
-  </div>
+  </Demo>
 );
 
 export const DisabledDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     <Tabs.Root defaultValue="overview">
       <Tabs.List>
         <Tabs.Tab value="overview">Overview</Tabs.Tab>
@@ -53,5 +46,5 @@ export const DisabledDemo: FC = () => (
       <Tabs.Panel value="projects">All your active projects.</Tabs.Panel>
       <Tabs.Panel value="account">Profile and billing settings.</Tabs.Panel>
     </Tabs.Root>
-  </div>
+  </Demo>
 );

@@ -63,10 +63,12 @@ any value that is not a finite number — keeps its place on the axis and is not
 <GapsDemo client:load />
 
 ```tsx
+import { Sparkline } from '@ontoui/react';
+
 <Sparkline.Root data={[12, 18, null, null, 24, 33, 30, null, 38, 47]}>
   <Sparkline.Line />
   <Sparkline.Spot />
-</Sparkline.Root>
+</Sparkline.Root>;
 ```
 
 The line breaks at a gap rather than drawing across it, and a reading left alone between two
@@ -78,6 +80,8 @@ that ends in one still marks the last value there was.
 <MarksDemo client:load />
 
 ```tsx
+import { Sparkline } from '@ontoui/react';
+
 <Sparkline.Root data={data}>
   <Sparkline.Line />
 </Sparkline.Root>
@@ -119,10 +123,12 @@ both directions without any configuration.
 <BaselineDemo client:load />
 
 ```tsx
+import { Sparkline } from '@ontoui/react';
+
 <Sparkline.Root data={[-4, -2, 1, 3, -1, 5, 6, 2, -3, 4, 7, 9]} width={160} height={40}>
   <Sparkline.Bars />
   <Sparkline.Baseline />
-</Sparkline.Root>
+</Sparkline.Root>;
 ```
 
 `Sparkline.Baseline` takes a `value` of its own for a target or an average, and stays inside
@@ -146,6 +152,8 @@ the trend are already written above it:
 <CardDemo client:load />
 
 ```tsx
+import { Sparkline } from '@ontoui/react';
+
 <div className="card">
   <span className="card-label">Requests / week</span>
   <span className="card-value">52k</span>
@@ -154,7 +162,7 @@ the trend are already written above it:
     <Sparkline.Line />
     <Sparkline.Spot />
   </Sparkline.Root>
-</div>
+</div>;
 ```
 
 ## In a data grid
@@ -165,6 +173,9 @@ once. Give every cell the same `width` and `height` so the column scans as a sin
 <GridDemo client:load />
 
 ```tsx
+import { Sparkline } from '@ontoui/react';
+import type { ColumnDef } from '@tanstack/react-table';
+
 const columns: ColumnDef<Service, unknown>[] = [
   { accessorKey: 'name', header: 'Service' },
   { accessorKey: 'errors', header: 'Errors' },
@@ -190,6 +201,8 @@ the same range.
 <ColorDemo client:load />
 
 ```tsx
+import { Sparkline } from '@ontoui/react';
+
 <Sparkline.Root data={data} color="danger">
 ```
 

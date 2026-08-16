@@ -1,16 +1,9 @@
 import type { FC } from 'react';
 import { Select } from '@ontoui/react';
-
-const row: React.CSSProperties = {
-  display: 'flex',
-  gap: '12px',
-  flexWrap: 'wrap',
-  alignItems: 'center',
-  marginBlockStart: '16px',
-};
+import { Demo } from './Demo';
 
 export const GeneralDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     <div style={{ width: '200px' }}>
       <Select.Root>
         <Select.Label>Fruit</Select.Label>
@@ -23,11 +16,11 @@ export const GeneralDemo: FC = () => (
         </Select.Popup>
       </Select.Root>
     </div>
-  </div>
+  </Demo>
 );
 
 export const DisabledDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     <div style={{ width: '200px' }}>
       <Select.Root disabled>
         <Select.Label>Fruit</Select.Label>
@@ -38,11 +31,11 @@ export const DisabledDemo: FC = () => (
         </Select.Popup>
       </Select.Root>
     </div>
-  </div>
+  </Demo>
 );
 
 export const GroupedDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     <div style={{ width: '200px' }}>
       <Select.Root>
         <Select.Label>Produce</Select.Label>
@@ -64,5 +57,5 @@ export const GroupedDemo: FC = () => (
         </Select.Popup>
       </Select.Root>
     </div>
-  </div>
+  </Demo>
 );

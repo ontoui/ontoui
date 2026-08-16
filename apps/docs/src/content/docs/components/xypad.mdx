@@ -56,6 +56,9 @@ shadow, where `maxY` belongs at the bottom.
 <ShadowDemo client:load />
 
 ```tsx
+import { useState } from 'react';
+import { XYPad } from '@ontoui/react';
+
 const [offset, setOffset] = useState({ x: 8, y: 12 });
 
 <XYPad.Root
@@ -85,6 +88,8 @@ an axis continuous.
 <SnapDemo client:load />
 
 ```tsx
+import { XYPad } from '@ontoui/react';
+
 <XYPad.Root defaultValue={{ x: 30, y: 70 }} stepX={10} stepY={10}>
   <XYPad.Label>Position</XYPad.Label>
   <XYPad.Value />
@@ -92,7 +97,7 @@ an axis continuous.
     <XYPad.Grid columns={10} rows={10} />
     <XYPad.Thumb />
   </XYPad.Control>
-</XYPad.Root>
+</XYPad.Root>;
 ```
 
 ### Disabled
@@ -102,6 +107,8 @@ Set `disabled` on `XYPad.Root` to prevent interaction.
 <DisabledDemo client:load />
 
 ```tsx
+import { XYPad } from '@ontoui/react';
+
 <XYPad.Root defaultValue={{ x: 40, y: 60 }} disabled>
   <XYPad.Label>Focal point</XYPad.Label>
   <XYPad.Value />
@@ -109,7 +116,7 @@ Set `disabled` on `XYPad.Root` to prevent interaction.
     <XYPad.Grid />
     <XYPad.Thumb />
   </XYPad.Control>
-</XYPad.Root>
+</XYPad.Root>;
 ```
 
 ### In a form

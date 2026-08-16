@@ -1,22 +1,7 @@
 import type { CSSProperties, FC } from 'react';
 import type { ColumnDef } from '@tanstack/react-table';
 import { DataGrid, Sparkline } from '@ontoui/react';
-
-const column: CSSProperties = {
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '20px',
-  alignItems: 'flex-start',
-  marginBlockStart: '16px',
-};
-
-const row: CSSProperties = {
-  display: 'flex',
-  gap: '24px',
-  flexWrap: 'wrap',
-  alignItems: 'center',
-  marginBlockStart: '16px',
-};
+import { Demo } from './Demo';
 
 const sentence: CSSProperties = {
   fontSize: '15px',
@@ -58,7 +43,7 @@ const deploys = [3, 5, 2, 6, 4, 8, 5, 9, 7, 6, 10, 8];
 const flow = [-4, -2, 1, 3, -1, 5, 6, 2, -3, 4, 7, 9];
 
 export const GeneralDemo: FC = () => (
-  <div className="not-content" style={column}>
+  <Demo column gap={20}>
     <p style={sentence}>
       Requests are up over the last twelve weeks{' '}
       <Sparkline.Root data={requests}>
@@ -72,11 +57,11 @@ export const GeneralDemo: FC = () => (
       </Sparkline.Root>
       .
     </p>
-  </div>
+  </Demo>
 );
 
 export const MarksDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo gap={24}>
     <Sparkline.Root data={requests} width={120} height={32} aria-label="Line">
       <Sparkline.Line />
     </Sparkline.Root>
@@ -88,11 +73,11 @@ export const MarksDemo: FC = () => (
     <Sparkline.Root data={deploys} width={120} height={32} aria-label="Bars">
       <Sparkline.Bars />
     </Sparkline.Root>
-  </div>
+  </Demo>
 );
 
 export const BaselineDemo: FC = () => (
-  <div className="not-content" style={column}>
+  <Demo column gap={20}>
     <Sparkline.Root data={flow} width={160} height={40}>
       <Sparkline.Bars />
       <Sparkline.Baseline />
@@ -100,11 +85,11 @@ export const BaselineDemo: FC = () => (
     <span style={hint}>
       Zero falls inside the range, so the bars stand on it — the negative weeks hang below.
     </span>
-  </div>
+  </Demo>
 );
 
 export const CardDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo gap={24}>
     <div style={card}>
       <span style={cardLabel}>Requests / week</span>
       <span style={cardValue}>52k</span>
@@ -123,7 +108,7 @@ export const CardDemo: FC = () => (
         <Sparkline.Spot />
       </Sparkline.Root>
     </div>
-  </div>
+  </Demo>
 );
 
 interface Service {
@@ -159,13 +144,13 @@ const serviceColumns: ColumnDef<Service, unknown>[] = [
 ];
 
 export const GridDemo: FC = () => (
-  <div className="not-content" style={{ ...column, alignItems: 'stretch' }}>
+  <Demo column gap={20} stretch>
     <DataGrid data={services} columns={serviceColumns} style={{ width: '100%' }} />
-  </div>
+  </Demo>
 );
 
 export const ColorDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo gap={24}>
     {(['default', 'success', 'warning', 'danger'] as const).map((color) => (
       <Sparkline.Root key={color} data={requests} width={100} height={24} color={color}>
         <Sparkline.Area />
@@ -173,11 +158,11 @@ export const ColorDemo: FC = () => (
         <Sparkline.Spot />
       </Sparkline.Root>
     ))}
-  </div>
+  </Demo>
 );
 
 export const GapsDemo: FC = () => (
-  <div className="not-content" style={column}>
+  <Demo column gap={20}>
     <Sparkline.Root data={[12, 18, null, null, 24, 33, 30, null, 38, 47]} width={160} height={40}>
       <Sparkline.Line />
       <Sparkline.Spot />
@@ -186,5 +171,5 @@ export const GapsDemo: FC = () => (
       The weeks with no reading keep their place on the axis, and the line breaks rather than
       drawing across them.
     </span>
-  </div>
+  </Demo>
 );

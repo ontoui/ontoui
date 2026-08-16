@@ -45,13 +45,15 @@ Control which side the popover appears on using the `side` prop on `Popover.Popu
 <SideDemo client:load />
 
 ```tsx
+import { Popover } from '@ontoui/react';
+
 <Popover.Root>
   <Popover.Trigger>top</Popover.Trigger>
   <Popover.Popup side="top">
     <Popover.Title>Opens on top</Popover.Title>
     <Popover.Close>Close</Popover.Close>
   </Popover.Popup>
-</Popover.Root>
+</Popover.Root>;
 ```
 
 ## API Reference

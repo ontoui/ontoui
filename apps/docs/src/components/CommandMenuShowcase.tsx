@@ -1,18 +1,11 @@
 import { useEffect, useState, type FC } from 'react';
 import { CommandMenu } from '@ontoui/react';
-
-const row: React.CSSProperties = {
-  display: 'flex',
-  gap: '12px',
-  flexWrap: 'wrap',
-  alignItems: 'center',
-  marginBlockStart: '16px',
-};
+import { Demo } from './Demo';
 
 const commands = ['New File', 'New Window', 'Open Folder', 'Save', 'Close Editor'];
 
 export const GeneralDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     <CommandMenu.Root items={commands}>
       <CommandMenu.Trigger>Open command menu</CommandMenu.Trigger>
       <CommandMenu.Panel>
@@ -27,7 +20,7 @@ export const GeneralDemo: FC = () => (
         <CommandMenu.Empty>No results found.</CommandMenu.Empty>
       </CommandMenu.Panel>
     </CommandMenu.Root>
-  </div>
+  </Demo>
 );
 
 const groupedCommands = [
@@ -36,7 +29,7 @@ const groupedCommands = [
 ];
 
 export const GroupedDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     <CommandMenu.Root items={groupedCommands}>
       <CommandMenu.Trigger>Open command menu</CommandMenu.Trigger>
       <CommandMenu.Panel>
@@ -56,7 +49,7 @@ export const GroupedDemo: FC = () => (
         <CommandMenu.Empty>No results found.</CommandMenu.Empty>
       </CommandMenu.Panel>
     </CommandMenu.Root>
-  </div>
+  </Demo>
 );
 
 export const ShortcutDemo: FC = () => {
@@ -74,7 +67,7 @@ export const ShortcutDemo: FC = () => {
   }, []);
 
   return (
-    <div className="not-content" style={row}>
+    <Demo>
       <span>
         Press <kbd>⌘</kbd> <kbd>K</kbd> to open the command menu.
       </span>
@@ -91,6 +84,6 @@ export const ShortcutDemo: FC = () => {
           <CommandMenu.Empty>No results found.</CommandMenu.Empty>
         </CommandMenu.Panel>
       </CommandMenu.Root>
-    </div>
+    </Demo>
   );
 };

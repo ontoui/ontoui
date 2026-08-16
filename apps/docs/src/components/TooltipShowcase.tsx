@@ -1,27 +1,20 @@
 import type { FC } from 'react';
 import { Tooltip } from '@ontoui/react';
-
-const row: React.CSSProperties = {
-  display: 'flex',
-  gap: '12px',
-  flexWrap: 'wrap',
-  alignItems: 'center',
-  marginBlockStart: '16px',
-};
+import { Demo } from './Demo';
 
 export const GeneralDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     <Tooltip.Provider>
       <Tooltip.Root>
         <Tooltip.Trigger>Hover me</Tooltip.Trigger>
         <Tooltip.Content>This is a tooltip</Tooltip.Content>
       </Tooltip.Root>
     </Tooltip.Provider>
-  </div>
+  </Demo>
 );
 
 export const PlacementDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     <Tooltip.Provider>
       <Tooltip.Root>
         <Tooltip.Trigger>Top</Tooltip.Trigger>
@@ -40,5 +33,5 @@ export const PlacementDemo: FC = () => (
         <Tooltip.Content side="left">Tooltip on left</Tooltip.Content>
       </Tooltip.Root>
     </Tooltip.Provider>
-  </div>
+  </Demo>
 );

@@ -1,13 +1,6 @@
 import type { CSSProperties, FC } from 'react';
 import { Truncate } from '@ontoui/react';
-
-const column: CSSProperties = {
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '12px',
-  alignItems: 'flex-start',
-  marginBlockStart: '16px',
-};
+import { Demo } from './Demo';
 
 /** Draggable so the tooltip can be watched appearing exactly when the text stops fitting. */
 const resizable: CSSProperties = {
@@ -38,7 +31,7 @@ const REVIEW =
   'friction was the design tokens, which needed a pass to line up with the new scale.';
 
 export const GeneralDemo: FC = () => (
-  <div className="not-content" style={column}>
+  <Demo column>
     <div style={resizable}>
       <Truncate.Root>
         <Truncate.Text>{PATH}</Truncate.Text>
@@ -46,11 +39,11 @@ export const GeneralDemo: FC = () => (
       </Truncate.Root>
     </div>
     <span style={hint}>Drag the bottom-right corner — the tooltip only appears once it clips.</span>
-  </div>
+  </Demo>
 );
 
 export const MiddleDemo: FC = () => (
-  <div className="not-content" style={column}>
+  <Demo column>
     <div style={{ ...resizable, display: 'flex', flexDirection: 'column', gap: '10px' }}>
       <Truncate.Root mode="middle" endChars={16}>
         <Truncate.Text>{PATH}</Truncate.Text>
@@ -62,22 +55,22 @@ export const MiddleDemo: FC = () => (
       </Truncate.Root>
     </div>
     <span style={hint}>Drag the corner — the file name and the last six digits never go.</span>
-  </div>
+  </Demo>
 );
 
 export const ClampDemo: FC = () => (
-  <div className="not-content" style={column}>
+  <Demo column>
     <div style={{ maxWidth: '420px' }}>
       <Truncate.Root mode="clamp" lines={2}>
         <Truncate.Text>{REVIEW}</Truncate.Text>
         <Truncate.Toggle />
       </Truncate.Root>
     </div>
-  </div>
+  </Demo>
 );
 
 export const TooltipDemo: FC = () => (
-  <div className="not-content" style={column}>
+  <Demo column>
     <div style={{ ...resizable, resize: 'none', display: 'flex', flexDirection: 'column' }}>
       <Truncate.Root>
         <Truncate.Text>{PATH}</Truncate.Text>
@@ -92,5 +85,5 @@ export const TooltipDemo: FC = () => (
       Both rows are the same component. Only the clipped one answers to hover, and only it is
       reachable with <kbd>Tab</kbd>.
     </span>
-  </div>
+  </Demo>
 );

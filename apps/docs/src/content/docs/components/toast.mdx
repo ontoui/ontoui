@@ -68,7 +68,9 @@ Use `Toast.Action` to give users a way to respond to the notification.
 <ActionDemo client:load />
 
 ```tsx
-<Toast.Action onClick={() => close(toast.id)}>Undo</Toast.Action>
+import { Toast } from '@ontoui/react';
+
+<Toast.Action onClick={() => close(toast.id)}>Undo</Toast.Action>;
 ```
 
 ## API Reference

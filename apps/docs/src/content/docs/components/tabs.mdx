@@ -43,6 +43,8 @@ Set `orientation="vertical"` on `Tabs.Root` to arrange tabs along the side.
 <VerticalDemo client:load />
 
 ```tsx
+import { Tabs } from '@ontoui/react';
+
 <Tabs.Root defaultValue="overview" orientation="vertical">
   <Tabs.List>
     <Tabs.Tab value="overview">Overview</Tabs.Tab>
@@ -50,7 +52,7 @@ Set `orientation="vertical"` on `Tabs.Root` to arrange tabs along the side.
   </Tabs.List>
   <Tabs.Panel value="overview">Overview content.</Tabs.Panel>
   <Tabs.Panel value="projects">Projects content.</Tabs.Panel>
-</Tabs.Root>
+</Tabs.Root>;
 ```
 
 ### Disabled tab
@@ -60,9 +62,11 @@ Set `disabled` on a `Tabs.Tab` to prevent interaction with that tab.
 <DisabledDemo client:load />
 
 ```tsx
+import { Tabs } from '@ontoui/react';
+
 <Tabs.Tab value="projects" disabled>
   Projects
-</Tabs.Tab>
+</Tabs.Tab>;
 ```
 
 ## API Reference

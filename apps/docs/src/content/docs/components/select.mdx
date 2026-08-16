@@ -46,6 +46,8 @@ A disabled select prevents user interaction.
 <DisabledDemo client:load />
 
 ```tsx
+import { Select } from '@ontoui/react';
+
 <Select.Root disabled>
   <Select.Label>Fruit</Select.Label>
   <Select.Trigger placeholder="Choose a fruit" />
@@ -53,7 +55,7 @@ A disabled select prevents user interaction.
     <Select.Item value="apple">Apple</Select.Item>
     <Select.Item value="banana">Banana</Select.Item>
   </Select.Popup>
-</Select.Root>
+</Select.Root>;
 ```
 
 ### Grouped
@@ -63,6 +65,8 @@ Use `Select.Group` and `Select.GroupLabel` to organize related options into sect
 <GroupedDemo client:load />
 
 ```tsx
+import { Select } from '@ontoui/react';
+
 <Select.Root>
   <Select.Label>Produce</Select.Label>
   <Select.Trigger placeholder="Choose an item" />
@@ -79,7 +83,7 @@ Use `Select.Group` and `Select.GroupLabel` to organize related options into sect
       <Select.Item value="lettuce">Lettuce</Select.Item>
     </Select.Group>
   </Select.Popup>
-</Select.Root>
+</Select.Root>;
 ```
 
 ## API Reference

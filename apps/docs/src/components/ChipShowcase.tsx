@@ -1,13 +1,6 @@
 import type { FC } from 'react';
 import { Chip } from '@ontoui/react';
-
-const row: React.CSSProperties = {
-  display: 'flex',
-  gap: '12px',
-  flexWrap: 'wrap',
-  alignItems: 'center',
-  marginBlockStart: '16px',
-};
+import { Demo } from './Demo';
 
 const CheckIcon: FC = () => (
   <svg
@@ -23,15 +16,15 @@ const CheckIcon: FC = () => (
 );
 
 export const GeneralDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     <Chip.Root>
       <Chip.Text>Design</Chip.Text>
     </Chip.Root>
-  </div>
+  </Demo>
 );
 
 export const ColorsDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     <Chip.Root>
       <Chip.Text>Draft</Chip.Text>
     </Chip.Root>
@@ -44,11 +37,11 @@ export const ColorsDemo: FC = () => (
     <Chip.Root color="danger">
       <Chip.Text>Failed</Chip.Text>
     </Chip.Root>
-  </div>
+  </Demo>
 );
 
 export const IconDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     <Chip.Root color="success">
       <Chip.Icon>
         <CheckIcon />
@@ -61,15 +54,15 @@ export const IconDemo: FC = () => (
         <CheckIcon />
       </Chip.Icon>
     </Chip.Root>
-  </div>
+  </Demo>
 );
 
 export const IconOnlyDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     <Chip.Root color="success" role="img" aria-label="Published">
       <Chip.Icon>
         <CheckIcon />
       </Chip.Icon>
     </Chip.Root>
-  </div>
+  </Demo>
 );

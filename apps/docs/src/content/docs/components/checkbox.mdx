@@ -37,12 +37,14 @@ Use the `disabled` prop to prevent interaction.
 <DisabledDemo client:load />
 
 ```tsx
+import { Checkbox } from '@ontoui/react';
+
 <label>
   <Checkbox.Root disabled>
     <Checkbox.Indicator />
   </Checkbox.Root>
   Disabled
-</label>
+</label>;
 ```
 
 ### Indeterminate
@@ -52,12 +54,14 @@ Use the `indeterminate` prop to represent a partially-selected state. Provide a 
 <IndeterminateDemo client:load />
 
 ```tsx
+import { Checkbox } from '@ontoui/react';
+
 <label>
   <Checkbox.Root indeterminate>
     <Checkbox.Indicator>{/* dash icon */}</Checkbox.Indicator>
   </Checkbox.Root>
   Indeterminate
-</label>
+</label>;
 ```
 
 ## API Reference

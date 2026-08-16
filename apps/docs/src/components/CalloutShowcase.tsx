@@ -1,12 +1,6 @@
 import type { FC } from 'react';
 import { Callout } from '@ontoui/react';
-
-const stack: React.CSSProperties = {
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '12px',
-  marginBlockStart: '16px',
-};
+import { Demo } from './Demo';
 
 const InfoIcon: FC = () => (
   <svg
@@ -36,15 +30,15 @@ const AlertIcon: FC = () => (
 );
 
 export const GeneralDemo: FC = () => (
-  <div className="not-content" style={stack}>
+  <Demo column>
     <Callout.Root>
       <Callout.Text>Changes are saved automatically as you type.</Callout.Text>
     </Callout.Root>
-  </div>
+  </Demo>
 );
 
 export const ColorsDemo: FC = () => (
-  <div className="not-content" style={stack}>
+  <Demo column>
     <Callout.Root>
       <Callout.Text>Changes are saved automatically as you type.</Callout.Text>
     </Callout.Root>
@@ -57,11 +51,11 @@ export const ColorsDemo: FC = () => (
     <Callout.Root color="danger">
       <Callout.Text>We couldn&apos;t process your payment.</Callout.Text>
     </Callout.Root>
-  </div>
+  </Demo>
 );
 
 export const IconDemo: FC = () => (
-  <div className="not-content" style={stack}>
+  <Demo column>
     <Callout.Root>
       <Callout.Icon>
         <InfoIcon />
@@ -77,11 +71,11 @@ export const IconDemo: FC = () => (
         your workspace will be paused at the end of the billing period.
       </Callout.Text>
     </Callout.Root>
-  </div>
+  </Demo>
 );
 
 export const RichContentDemo: FC = () => (
-  <div className="not-content" style={stack}>
+  <Demo column>
     <Callout.Root color="warning">
       <Callout.Icon>
         <AlertIcon />
@@ -91,5 +85,5 @@ export const RichContentDemo: FC = () => (
         can&apos;t be undone.
       </Callout.Text>
     </Callout.Root>
-  </div>
+  </Demo>
 );

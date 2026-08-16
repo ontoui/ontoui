@@ -1,16 +1,8 @@
 import type { FC } from 'react';
 import { Kbd } from '@ontoui/react';
-
-const row: React.CSSProperties = {
-  display: 'flex',
-  gap: '16px',
-  flexWrap: 'wrap',
-  alignItems: 'center',
-  marginBlockStart: '16px',
-};
+import { Demo } from './Demo';
 
 const prose: React.CSSProperties = {
-  marginBlockStart: '16px',
   fontSize: '14px',
   color: '#374151',
   lineHeight: 1.7,
@@ -25,20 +17,20 @@ const caption: React.CSSProperties = {
 const column: React.CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
-  alignItems: 'flex-start',
+  alignItems: 'center',
 };
 
 export const GeneralDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo gap={16}>
     <Kbd.Root>
       <Kbd.Key name="mod" />
       <Kbd.Key>K</Kbd.Key>
     </Kbd.Root>
-  </div>
+  </Demo>
 );
 
 export const NamedKeysDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo gap={16}>
     <Kbd.Root>
       <Kbd.Key name="mod" />
       <Kbd.Key name="shift" />
@@ -55,11 +47,11 @@ export const NamedKeysDemo: FC = () => (
       <Kbd.Key name="up" />
       <Kbd.Key name="down" />
     </Kbd.Root>
-  </div>
+  </Demo>
 );
 
 export const PlatformDemo: FC = () => (
-  <div className="not-content" style={{ ...row, gap: '40px' }}>
+  <Demo gap={40}>
     <div style={column}>
       <span style={caption}>{'platform="apple"'}</span>
       <Kbd.Root platform="apple">
@@ -76,11 +68,11 @@ export const PlatformDemo: FC = () => (
         <Kbd.Key name="backspace" />
       </Kbd.Root>
     </div>
-  </div>
+  </Demo>
 );
 
 export const SeparatorDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo gap={16}>
     <Kbd.Root>
       <Kbd.Key name="mod" />
       <Kbd.Separator>+</Kbd.Separator>
@@ -93,28 +85,30 @@ export const SeparatorDemo: FC = () => (
       <Kbd.Separator>then</Kbd.Separator>
       <Kbd.Key>P</Kbd.Key>
     </Kbd.Root>
-  </div>
+  </Demo>
 );
 
 export const InlineDemo: FC = () => (
-  <div className="not-content" style={prose}>
-    Press{' '}
-    <Kbd.Root>
-      <Kbd.Key name="escape" />
-    </Kbd.Root>{' '}
-    to close the dialog, or{' '}
-    <Kbd.Root>
-      <Kbd.Key name="enter" />
-    </Kbd.Root>{' '}
-    to confirm.
-  </div>
+  <Demo>
+    <p style={prose}>
+      Press{' '}
+      <Kbd.Root>
+        <Kbd.Key name="escape" />
+      </Kbd.Root>{' '}
+      to close the dialog, or{' '}
+      <Kbd.Root>
+        <Kbd.Key name="enter" />
+      </Kbd.Root>{' '}
+      to confirm.
+    </p>
+  </Demo>
 );
 
 export const CustomKeyDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo gap={16}>
     <Kbd.Root role="img" aria-label="Control Backtick">
       <Kbd.Key name="ctrl" />
       <Kbd.Key>`</Kbd.Key>
     </Kbd.Root>
-  </div>
+  </Demo>
 );

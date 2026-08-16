@@ -1,16 +1,9 @@
 import type { FC } from 'react';
 import { Popover } from '@ontoui/react';
-
-const row: React.CSSProperties = {
-  display: 'flex',
-  gap: '12px',
-  flexWrap: 'wrap',
-  alignItems: 'center',
-  marginBlockStart: '16px',
-};
+import { Demo } from './Demo';
 
 export const GeneralDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     <Popover.Root>
       <Popover.Trigger>Open popover</Popover.Trigger>
       <Popover.Popup>
@@ -19,11 +12,11 @@ export const GeneralDemo: FC = () => (
         <Popover.Close>Close</Popover.Close>
       </Popover.Popup>
     </Popover.Root>
-  </div>
+  </Demo>
 );
 
 export const SideDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     {(['top', 'right', 'bottom', 'left'] as const).map((side) => (
       <Popover.Root key={side}>
         <Popover.Trigger>{side}</Popover.Trigger>
@@ -33,5 +26,5 @@ export const SideDemo: FC = () => (
         </Popover.Popup>
       </Popover.Root>
     ))}
-  </div>
+  </Demo>
 );

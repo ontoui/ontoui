@@ -1,18 +1,11 @@
 import type { FC } from 'react';
 import { Button } from '@ontoui/react';
 import type { ButtonVariant } from '@ontoui/react';
+import { Demo } from './Demo';
 
 const variants: ButtonVariant[] = ['primary', 'secondary'];
 
 const label = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-
-const row: React.CSSProperties = {
-  display: 'flex',
-  gap: '12px',
-  flexWrap: 'wrap',
-  alignItems: 'center',
-  marginBlockStart: '16px',
-};
 
 const PlusIcon: FC = () => (
   <svg
@@ -28,25 +21,25 @@ const PlusIcon: FC = () => (
 );
 
 export const GeneralDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     <Button.Root>
       <Button.Text>Button</Button.Text>
     </Button.Root>
-  </div>
+  </Demo>
 );
 
 export const VariantDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     {variants.map((v) => (
       <Button.Root key={v} variant={v}>
         <Button.Text>{label(v)}</Button.Text>
       </Button.Root>
     ))}
-  </div>
+  </Demo>
 );
 
 export const IconDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     {variants.map((v) => (
       <Button.Root key={v} variant={v}>
         <Button.Icon>
@@ -55,11 +48,11 @@ export const IconDemo: FC = () => (
         <Button.Text>Add Item</Button.Text>
       </Button.Root>
     ))}
-  </div>
+  </Demo>
 );
 
 export const IconOnlyDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     {variants.map((v) => (
       <Button.Root key={v} variant={v} aria-label="Add item">
         <Button.Icon>
@@ -67,15 +60,15 @@ export const IconOnlyDemo: FC = () => (
         </Button.Icon>
       </Button.Root>
     ))}
-  </div>
+  </Demo>
 );
 
 export const DisabledDemo: FC = () => (
-  <div className="not-content" style={row}>
+  <Demo>
     {variants.map((v) => (
       <Button.Root key={v} variant={v} disabled>
         <Button.Text>{label(v)}</Button.Text>
       </Button.Root>
     ))}
-  </div>
+  </Demo>
 );

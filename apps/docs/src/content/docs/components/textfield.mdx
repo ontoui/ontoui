@@ -45,11 +45,13 @@ Set the `invalid` prop on `TextField.Root` to mark the field as invalid and reve
 <InvalidDemo client:load />
 
 ```tsx
+import { TextField } from '@ontoui/react';
+
 <TextField.Root invalid>
   <TextField.Label>Username</TextField.Label>
   <TextField.Control placeholder="Enter username" />
   <TextField.Error>Username is required.</TextField.Error>
-</TextField.Root>
+</TextField.Root>;
 ```
 
 ### Animated placeholder
@@ -61,6 +63,8 @@ be asked for instead of waiting to be guessed at.
 <AnimatedPlaceholderDemo client:load />
 
 ```tsx
+import { TextField } from '@ontoui/react';
+
 <TextField.Root>
   <TextField.Label>Search reports</TextField.Label>
   <TextField.AnimatedPlaceholder
@@ -68,7 +72,7 @@ be asked for instead of waiting to be guessed at.
     examples={['March expenses', 'unpaid invoices', 'headcount by team']}
   />
   <TextField.Control placeholder="Search reports" />
-</TextField.Root>
+</TextField.Root>;
 ```
 
 The part renders nothing of its own — it drives the placeholder of `TextField.Control`, so
@@ -95,10 +99,12 @@ Set `disabled` on `TextField.Root` to disable the entire field group.
 <DisabledDemo client:load />
 
 ```tsx
+import { TextField } from '@ontoui/react';
+
 <TextField.Root disabled>
   <TextField.Label>Read-only field</TextField.Label>
   <TextField.Control placeholder="Disabled input" />
-</TextField.Root>
+</TextField.Root>;
 ```
 
 ## API Reference

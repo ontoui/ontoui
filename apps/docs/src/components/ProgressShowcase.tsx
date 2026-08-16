@@ -1,14 +1,6 @@
 import { useEffect, useState, type CSSProperties, type FC } from 'react';
 import { Progress } from '@ontoui/react';
-
-const column: CSSProperties = {
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '20px',
-  alignItems: 'stretch',
-  maxWidth: '360px',
-  marginBlockStart: '16px',
-};
+import { Demo } from './Demo';
 
 const hint: CSSProperties = {
   fontSize: '13px',
@@ -33,7 +25,7 @@ export const GeneralDemo: FC = () => {
   const value = useRunningValue();
 
   return (
-    <div className="not-content" style={column}>
+    <Demo column gap={20} stretch maxWidth={360}>
       <Progress.Root value={value}>
         <Progress.Label>Uploading</Progress.Label>
         <Progress.Value />
@@ -41,12 +33,12 @@ export const GeneralDemo: FC = () => {
           <Progress.Indicator />
         </Progress.Track>
       </Progress.Root>
-    </div>
+    </Demo>
   );
 };
 
 export const IndeterminateDemo: FC = () => (
-  <div className="not-content" style={column}>
+  <Demo column gap={20} stretch maxWidth={360}>
     <Progress.Root value={null}>
       <Progress.Label>Connecting</Progress.Label>
       <Progress.Track>
@@ -56,11 +48,11 @@ export const IndeterminateDemo: FC = () => (
     <span style={hint}>
       No value, so the bar says only that something is running — not how far along it is.
     </span>
-  </div>
+  </Demo>
 );
 
 export const ColorDemo: FC = () => (
-  <div className="not-content" style={column}>
+  <Demo column gap={20} stretch maxWidth={360}>
     <Progress.Root value={72}>
       <Progress.Label>Disk used</Progress.Label>
       <Progress.Value />
@@ -89,11 +81,11 @@ export const ColorDemo: FC = () => (
         <Progress.Indicator />
       </Progress.Track>
     </Progress.Root>
-  </div>
+  </Demo>
 );
 
 export const BoundsDemo: FC = () => (
-  <div className="not-content" style={column}>
+  <Demo column gap={20} stretch maxWidth={360}>
     <Progress.Root value={3} max={5} format={{ style: 'decimal' }}>
       <Progress.Label>Onboarding</Progress.Label>
       <Progress.Value>{(formatted) => `${formatted} of 5 steps`}</Progress.Value>
@@ -108,5 +100,5 @@ export const BoundsDemo: FC = () => (
         <Progress.Indicator />
       </Progress.Track>
     </Progress.Root>
-  </div>
+  </Demo>
 );
