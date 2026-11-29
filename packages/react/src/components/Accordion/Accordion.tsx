@@ -62,6 +62,11 @@ const Header = React.forwardRef<HTMLHeadingElement, AccordionHeaderProps>(functi
 Header.displayName = 'Accordion.Header';
 
 export interface AccordionTriggerProps {
+  /**
+   * What the trigger shows. The label, optionally led or trailed by an `Accordion.Icon` —
+   * they are laid out in the order they are written. The chevron is added by the component
+   * and always sits at the far edge.
+   */
   children?: React.ReactNode;
   className?: string;
 }
@@ -73,12 +78,32 @@ const Trigger = React.forwardRef<HTMLButtonElement, AccordionTriggerProps>(funct
   const cls = [styles['Accordion-Trigger'], className].filter(Boolean).join(' ');
   return (
     <BaseAccordion.Trigger ref={ref} className={cls} {...rest}>
-      {children}
+      <span className={styles['Accordion-TriggerInner']}>{children}</span>
       <span className={styles['Accordion-TriggerIcon']} />
     </BaseAccordion.Trigger>
   );
 });
 Trigger.displayName = 'Accordion.Trigger';
+
+export interface AccordionIconProps {
+  /** The icon itself — an inline `<svg>` or a component from an icon library. */
+  children?: React.ReactNode;
+  /** Appended to the class list on the icon's `<span>`, after the component's own classes. */
+  className?: string;
+}
+
+const Icon = React.forwardRef<HTMLSpanElement, AccordionIconProps>(function Icon(
+  { children, className, ...rest },
+  ref,
+) {
+  const cls = [styles['Accordion-Icon'], className].filter(Boolean).join(' ');
+  return (
+    <span ref={ref} className={cls} {...rest}>
+      {children}
+    </span>
+  );
+});
+Icon.displayName = 'Accordion.Icon';
 
 export interface AccordionPanelProps {
   children?: React.ReactNode;
@@ -120,6 +145,7 @@ export const Accordion = {
   Item,
   Header,
   Trigger,
+  Icon,
   Panel,
   PanelContent,
 };

@@ -59,6 +59,37 @@
 }
 
 /*
+ * Holds the label and any Accordion.Icon together as one group, so the trigger's
+ * space-between pushes only the chevron to the far edge.
+ */
+.Accordion-TriggerInner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+/*
+ * A 1rem box the caller's icon fills, matching the chevron on the other edge in both
+ * size and tone: the label stays the darkest thing in the row.
+ */
+.Accordion-Icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  color: #6d7180;
+}
+
+.Accordion-Icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/*
  * The chevron is a mask rather than an image: the ink in the data URI only describes the
  * shape, and the colour comes from the fill painted through it — so forced-colors replaces
  * it along with every other author colour.

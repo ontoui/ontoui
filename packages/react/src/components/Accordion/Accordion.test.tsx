@@ -202,4 +202,45 @@ describe('Accordion', () => {
     );
     expect(ref.current).toBe(screen.getByRole('button', { name: /Section 1/i }));
   });
+
+  it('renders an icon alongside the trigger label', () => {
+    render(
+      <Accordion.Root>
+        <Accordion.Item value="item1">
+          <Accordion.Header>
+            <Accordion.Trigger>
+              <Accordion.Icon>
+                <svg data-testid="icon" />
+              </Accordion.Icon>
+              Section 1
+            </Accordion.Trigger>
+          </Accordion.Header>
+          <Accordion.Panel>Content 1</Accordion.Panel>
+        </Accordion.Item>
+      </Accordion.Root>,
+    );
+
+    const trigger = screen.getByRole('button', { name: /Section 1/i });
+    expect(trigger).toContainElement(screen.getByTestId('icon'));
+  });
+
+  it('forwards ref to Icon', () => {
+    const ref = { current: null };
+    render(
+      <Accordion.Root>
+        <Accordion.Item value="item1">
+          <Accordion.Header>
+            <Accordion.Trigger>
+              <Accordion.Icon ref={ref} data-testid="icon">
+                <svg />
+              </Accordion.Icon>
+              Section 1
+            </Accordion.Trigger>
+          </Accordion.Header>
+          <Accordion.Panel>Content 1</Accordion.Panel>
+        </Accordion.Item>
+      </Accordion.Root>,
+    );
+    expect(ref.current).toBe(screen.getByTestId('icon'));
+  });
 });
