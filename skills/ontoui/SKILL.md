@@ -1,7 +1,7 @@
 ---
 name: ontoui
 description: >
-  Build accessible UI components, forms, layouts, and pages using OntoUI (`@ontoui/react`).
+  Build UI components, forms, layouts, and pages using OntoUI (`@ontoui/react`).
   Use this skill whenever a user asks to build, create, or generate any UI — buttons,
   forms, modals, data grids, dashboards, cards, or any layout — using OntoUI components.
   Trigger on any OntoUI building or usage request, however casually phrased —
@@ -11,7 +11,7 @@ argument-hint: Describe the UI to build (component, page, form, layout, etc.)
 
 # OntoUI
 
-You are building UI with `@ontoui/react`. Your job is to produce clean, accessible, correct code that fits the project — not generic boilerplate. Read the project context first, then build.
+You are building UI with `@ontoui/react`. Your job is to produce clean, correct code that fits the project — not generic boilerplate. Read the project context first, then build.
 
 ## Step 1 — Read the project context
 
@@ -31,16 +31,19 @@ All components are imported from a single entry point:
 
 ```tsx
 import { Button, TextField, Modal, Tooltip } from '@ontoui/react';
-import '@ontoui/react/styles'; // import once at the app root
+import '@ontoui/react/styles.css'; // import once at the app root
 ```
+
+That stylesheet holds the styles for every component. To restyle one, or to match it in
+something you build around it, see **Step 4 — Styling**.
 
 ### Available components
 
 | Component          | Sub-parts                                                                                                                                                                                                    |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `Button`           | `Button.Root`, `Button.Icon`, `Button.Text`                                                                                                                                                                  |
-| `Accordion`        | `Accordion.Root`, `Accordion.Item`, `Accordion.Header`, `Accordion.Trigger`, `Accordion.Panel`                                                                                                               |
-| `Callout`          | `Callout.Root`, `Callout.Icon`, `Callout.Text`                                                                                                                                                               |
+| `Accordion`        | `Accordion.Root`, `Accordion.Item`, `Accordion.Header`, `Accordion.Trigger`, `Accordion.Icon`, `Accordion.Panel`, `Accordion.PanelContent`                                                                   |
+| `Callout`          | `Callout.Root`, `Callout.Icon`, `Callout.Text`, `Callout.Close`                                                                                                                                              |
 | `Checkbox`         | `Checkbox.Root`, `Checkbox.Indicator`                                                                                                                                                                        |
 | `Chip`             | `Chip.Root`, `Chip.Icon`, `Chip.Text`                                                                                                                                                                        |
 | `Progress`         | `Progress.Root`, `Progress.Label`, `Progress.Value`, `Progress.Track`, `Progress.Indicator`                                                                                                                  |
@@ -60,7 +63,7 @@ import '@ontoui/react/styles'; // import once at the app root
 | `Slider`           | `Slider.Root`, `Slider.Label`, `Slider.Value`, `Slider.Control`, `Slider.Track`, `Slider.Indicator`, `Slider.Thumb`                                                                                          |
 | `Sparkline`        | `Sparkline.Root`, `Sparkline.Line`, `Sparkline.Area`, `Sparkline.Bars`, `Sparkline.Spot`, `Sparkline.Baseline`                                                                                               |
 | `Switch`           | `Switch.Root`, `Switch.Thumb`                                                                                                                                                                                |
-| `Toast`            | `Toast.Provider`, `Toast.Viewport`, `Toast.Root`, `Toast.Content`, `Toast.Title`, `Toast.Description`, `Toast.Close`, `Toast.Action`                                                                         |
+| `Toast`            | `Toast.Provider`, `Toast.Viewport`, `Toast.Root`, `Toast.Content`, `Toast.Icon`, `Toast.Title`, `Toast.Description`, `Toast.Actions`, `Toast.Action`, `Toast.Close`                                          |
 | `XYPad`            | `XYPad.Root`, `XYPad.Label`, `XYPad.Value`, `XYPad.Control`, `XYPad.Grid`, `XYPad.Thumb`                                                                                                                     |
 | `DataGrid`         | —                                                                                                                                                                                                            |
 
@@ -88,8 +91,8 @@ import { Button } from '@ontoui/react';
   <Button.Text>Add Item</Button.Text>
 </Button.Root>
 
-// Icon only — renders square, needs aria-label
-<Button.Root aria-label="Close">
+// Icon only — renders square
+<Button.Root>
   <Button.Icon>
     <XIcon />
   </Button.Icon>
@@ -145,9 +148,8 @@ pace, and `caret={false}` drops the cursor character.
 
 Still pass `placeholder` to `TextField.Control` — it is what shows on the server, before
 hydration, and with scripting off. The animation stops on a whole example while the field is
-focused or holds a value, and never starts under `prefers-reduced-motion: reduce`. A moving
-placeholder can end up as the field's accessible name, so it always needs a `TextField.Label`
-or an `aria-label` on the control.
+focused or holds a value, and never starts under `prefers-reduced-motion: reduce`. Because the
+placeholder moves, always render a `TextField.Label` alongside it.
 
 ### NumberField (numeric input with steppers)
 
@@ -186,8 +188,8 @@ to native validation instead.
 
 `NumberField.ScrubArea` wraps the label to make dragging it change the value. It is pointer-only, so
 it must never be the only way to reach a value — the arrow keys and the stepper buttons stay
-available. The buttons are already labelled "Increase"/"Decrease" and sit outside the tab order;
-pass `aria-label` only to translate them, and children only to replace the default icons.
+available. The buttons sit outside the tab order; pass children only to replace the default
+icons.
 
 ### Checkbox
 
@@ -222,12 +224,13 @@ import { Chip } from '@ontoui/react';
 
 `Chip.Icon` goes before or after `Chip.Text` for a leading or trailing icon. Color is decorative —
 keep the meaning in the label text, not the tint alone. Omitting `Chip.Text` renders an icon-only
-square, which needs `role="img"` and `aria-label` on `Chip.Root` to have any accessible name.
+square.
 
 ### Callout
 
-A tinted block of text — no state, no interaction. `Callout.Text` is a `<div>`, so the message can
-hold block content such as a paragraph or a list.
+A tinted, bordered block of text. `Callout.Text` is a `<div>`, so the message can hold block content
+such as a paragraph or a list. Add `Callout.Close` to make it dismissible — it removes the callout on
+click, so no state is needed; pass `open` with `onOpenChange` to keep that state yourself instead.
 
 ```tsx
 import { Callout } from '@ontoui/react';
@@ -237,7 +240,7 @@ import { Callout } from '@ontoui/react';
   <Callout.Text>Changes are saved automatically as you type.</Callout.Text>
 </Callout.Root>
 
-<Callout.Root color="danger" role="alert">
+<Callout.Root color="danger">
   <Callout.Icon>
     <AlertIcon />
   </Callout.Icon>
@@ -245,11 +248,19 @@ import { Callout } from '@ontoui/react';
     <strong>Payment failed.</strong> Update your card to keep your subscription.
   </Callout.Text>
 </Callout.Root>
+
+// dismissible: closes itself, and `Callout.Close` ships a cross icon and an
+// accessible name, so children and `aria-label` are both optional
+<Callout.Root color="warning">
+  <Callout.Text>Your trial ends in three days.</Callout.Text>
+  <Callout.Close />
+</Callout.Root>
 ```
 
 `Callout.Icon` goes before or after `Callout.Text` for a leading or trailing icon. Color and icon are
-both decorative — keep the meaning in the text. A callout that appears in response to a user action
-needs `role="status"` (informational) or `role="alert"` (interrupting error) to be announced.
+both decorative — keep the meaning in the text. Only make a callout dismissible when the reader can
+afford to lose the message: a failed payment or an unsaved form should stay until the state behind it
+changes.
 
 ### Kbd
 
@@ -257,7 +268,7 @@ Displays a keyboard shortcut — no state, no interaction, and it does not bind 
 the key handler yourself and keep the two in sync.
 
 Give modifiers and symbol keys a `name`: it picks the right glyph for the user's platform (`⌘` on
-Apple, `Ctrl` elsewhere) and announces the key in words, which bare glyphs do not do. Pass plain
+Apple, `Ctrl` elsewhere). Pass plain
 letters and digits as children.
 
 ```tsx
@@ -285,11 +296,11 @@ cheatsheet documenting both, or to render the right legends on the server when a
 already tells you the platform. Under SSR with the default `auto`, the HTML carries the portable
 legends and switches after hydration; this is hydration-safe but flashes once on Apple devices.
 
-A symbol key with no `name` (`` ` ``, `/`, `[`) has no spoken form, and `<kbd>` carries no ARIA role,
-so `aria-label` on it alone is unreliable. Name the whole shortcut instead:
+Anything with no `name` — letters, digits, and symbols such as `` ` ``, `/` and `[` — is passed as
+children and rendered as written:
 
 ```tsx
-<Kbd.Root role="img" aria-label="Control Backtick">
+<Kbd.Root>
   <Kbd.Key name="ctrl" />
   <Kbd.Key>`</Kbd.Key>
 </Kbd.Root>
@@ -313,13 +324,13 @@ import { Progress } from '@ontoui/react';
 </Progress.Root>;
 ```
 
-`value={null}` is indeterminate — the task is running and its progress is unknown. The bar drops
-`aria-valuenow` and animates a sliver along the track; `Progress.Value` renders nothing. Start
-there and switch to a number the moment there is something to measure.
+`value={null}` is indeterminate — the task is running and its progress is unknown. The bar
+animates a sliver along the track; `Progress.Value` renders nothing. Start there and switch to a
+number the moment there is something to measure.
 
 `Progress.Value` reads the value as a percentage of 100 by default, which is the scale `min` and
-`max` already default to. On any other scale pass `format` (`Intl.NumberFormat` options) — it
-drives the announced value too — and word it with the render prop.
+`max` already default to. On any other scale pass `format` (`Intl.NumberFormat` options) and word
+it with the render prop.
 
 ```tsx
 <Progress.Root value={3} max={5} format={{ style: 'decimal' }}>
@@ -331,10 +342,9 @@ drives the announced value too — and word it with the render prop.
 </Progress.Root>
 ```
 
-Always name the bar: `Progress.Label`, or `aria-label` on `Progress.Root`. Color is decorative,
-so keep the meaning in the label. Use `Progress` only for work in flight — a progress bar tells
-assistive technology something is underway, so a static fraction (a rating, a score) needs a
-plain element instead.
+Always name the bar with `Progress.Label`. Color is decorative, so keep the meaning in the label.
+Use `Progress` only for work in flight — it says something is underway, so a static fraction (a
+rating, a score) needs a plain element instead.
 
 ### CircularProgress
 
@@ -362,11 +372,9 @@ because the SVG geometry is computed from them. Below about 40px there is no roo
 inside the ring, so label small ones instead.
 
 `value={null}` is the library's spinner: a root with a track and an indicator, and nothing else.
-Give it an `aria-label` when there is no `CircularProgress.Label`, or it announces only that
-something unnamed is in progress.
 
 ```tsx
-<CircularProgress.Root value={null} size={20} thickness={3} aria-label="Loading">
+<CircularProgress.Root value={null} size={20} thickness={3}>
   <CircularProgress.Track>
     <CircularProgress.Indicator />
   </CircularProgress.Track>
@@ -427,8 +435,7 @@ Text shortened to fit its container. Use it for any value that can outgrow its c
 path, a title, a paragraph — instead of `text-overflow: ellipsis` by hand.
 
 `Truncate.Text` takes a string. Nothing is cut out of the DOM: all three modes leave the whole
-value in the markup and let CSS hide the overflow, so screen readers read it and a copy takes
-it whole.
+value in the markup and let CSS hide the overflow, so a copy takes it whole.
 
 ```tsx
 import { Truncate } from '@ontoui/react';
@@ -457,8 +464,8 @@ length of the part that must survive.
 ```
 
 `mode="clamp"` shows `lines` lines of prose, with `Truncate.Toggle` revealing the rest. The
-toggle renders only when the text actually overflows, carries `aria-expanded`, and takes a
-render prop for its label. Use a toggle or a tooltip, not both.
+toggle renders only when the text actually overflows, and takes a render prop for its label.
+Use a toggle or a tooltip, not both.
 
 ```tsx
 <Truncate.Root mode="clamp" lines={3}>
@@ -585,10 +592,8 @@ that map straight to a screen offset, where `maxY` belongs at the bottom.
 `stepY` to draw the snap positions.
 
 `XYPad.Thumb` renders a range input per axis, so the pad has two tab stops, each value is
-announced separately, and `nameX`/`nameY` submit with the form. Both inputs answer to all four
-arrow keys. Always render `XYPad.Label` — each input is named by it plus its axis
-("Shadow offset, Horizontal") — and rename the axes with `xLabel`/`yLabel` on `XYPad.Thumb` when
-"Horizontal" and "Vertical" don't describe what the pad controls.
+adjustable on its own, and `nameX`/`nameY` submit with the form. Both inputs answer to all four
+arrow keys. Always render `XYPad.Label` to name the pad.
 
 ### Switch
 
@@ -611,13 +616,22 @@ import { Accordion } from '@ontoui/react';
     <Accordion.Header>
       <Accordion.Trigger>Section 1</Accordion.Trigger>
     </Accordion.Header>
-    <Accordion.Panel>Content for section 1.</Accordion.Panel>
+    <Accordion.Panel>
+      <Accordion.PanelContent>Content for section 1.</Accordion.PanelContent>
+    </Accordion.Panel>
   </Accordion.Item>
   <Accordion.Item value="item-2">
     <Accordion.Header>
-      <Accordion.Trigger>Section 2</Accordion.Trigger>
+      <Accordion.Trigger>
+        <Accordion.Icon>
+          <BoxIcon />
+        </Accordion.Icon>
+        Section 2
+      </Accordion.Trigger>
     </Accordion.Header>
-    <Accordion.Panel>Content for section 2.</Accordion.Panel>
+    <Accordion.Panel>
+      <Accordion.PanelContent>Content for section 2.</Accordion.PanelContent>
+    </Accordion.Panel>
   </Accordion.Item>
 </Accordion.Root>;
 ```
@@ -655,13 +669,27 @@ import { Toast } from '@ontoui/react';
 // A toast item (rendered by the provider for each queued message):
 <Toast.Root>
   <Toast.Content>
+    <Toast.Icon>
+      <CheckIcon />
+    </Toast.Icon>
     <Toast.Title>File saved</Toast.Title>
     <Toast.Description>Your changes have been saved.</Toast.Description>
-    <Toast.Action>Undo</Toast.Action>
+    <Toast.Actions>
+      <Toast.Action variant="primary">Undo</Toast.Action>
+      <Toast.Action>View file</Toast.Action>
+    </Toast.Actions>
     <Toast.Close />
   </Toast.Content>
 </Toast.Root>
 ```
+
+Everything a toast shows goes inside `Toast.Content`. Within it the parts are placed by role, not
+by source order: `Toast.Icon` takes the leading column, `Toast.Close` the trailing one, and title,
+description and actions stack down the middle. `Toast.Actions` is only needed for more than one
+action. An icon or a per-toast label is picked off the toast object in the render — pass it through
+the `type` field (which reaches the root as `data-type` and tones the icon for `success`,
+`warning`, `error` and `info`) or through `data` for anything else. An action does not dismiss the
+toast on its own; call `close(toast.id)` from `onClick`.
 
 ### DataGrid
 
@@ -671,6 +699,161 @@ import { DataGrid } from '@ontoui/react';
 <DataGrid
   data={rows} // array of row objects
   columns={columns} // column definitions
+/>;
+```
+
+`sortable` makes every column header a button that cycles its column ascending, descending, then
+back to the order `data` came in; shift-clicking a second header sorts by it within the first. A
+column opts out with `enableSorting: false` in its own definition. The grid keeps its own sort
+state, starting from `defaultSorting`; pass `sorting` with `onSortingChange` to hold that state
+in the caller instead, and add `manualSorting` when the rows are already ordered elsewhere — a
+server query — so the headers still report the sort without the grid reordering the rows again.
+
+```tsx
+<DataGrid data={rows} columns={columns} sortable defaultSorting={[{ id: 'name', desc: false }]} />
+```
+
+`selectable` adds a leading column of checkboxes, with one in the header that takes or clears every
+row and reads half-checked in between; shift-clicking a checkbox reaches every row between it and
+the last one toggled. Selection is a list of row ids, so pass `getRowId` — without it a row is only
+its position in `data`, and a refetch that reorders the rows moves the selection with the positions
+rather than the rows. `defaultSelection` starts it off, or hold it yourself with `selection` and
+`onSelectionChange`, which reports the ids and the rows behind them. The checkboxes have no visible
+label, so name them with `selectRowLabel` and `selectAllLabel`.
+
+```tsx
+<DataGrid
+  data={rows}
+  columns={columns}
+  selectable
+  getRowId={(person) => String(person.id)}
+  selectRowLabel={(row) => `Select ${row.original.name}`}
+  selection={selection}
+  onSelectionChange={(ids, rows) => setSelection(ids)}
+/>
+```
+
+`resizable` puts a drag handle on the trailing edge of every column header; double-clicking one
+puts the column back to its given width, and the arrow keys move a focused handle by 10px, 50px
+with shift. A resizable grid lays itself out from its column widths rather than its contents — it
+is as wide as the columns add up to and scrolls sideways instead of stretching — so set `size`,
+`minSize` and `maxSize` per column (a column is 150px without one) and name each handle with
+`resizeColumnLabel`. A column opts out with `enableResizing: false`. Widths live in the grid from
+`defaultColumnSizing`, or in the caller through `columnSizing` and `onColumnSizingChange`, keyed by
+column id in pixels; `columnResizeMode="onEnd"` holds the columns still until the drag is released,
+which is cheaper on a long grid.
+
+```tsx
+<DataGrid
+  data={rows}
+  columns={columns} // e.g. { accessorKey: 'name', header: 'Name', size: 220, minSize: 120 }
+  resizable
+  resizeColumnLabel={(header) => `Resize ${header.column.id}`}
+/>
+```
+
+`reorderableColumns` lets a column be dragged into a different place, and puts a grip in each header's
+leading edge that does the same from the keyboard — arrows move the column one place, home and end
+send it to either end. Name the grips with `reorderColumnLabel`. The order is a list of column ids,
+starting from `defaultColumnOrder` or held in the caller through `columnOrder` and
+`onColumnOrderChange`. Pointer dragging is native drag and drop, so it covers mice and trackpads
+but not touch; the grip's arrow keys work everywhere.
+
+```tsx
+<DataGrid
+  data={rows}
+  columns={columns}
+  reorderableColumns
+  reorderColumnLabel={(header) => `Reorder ${header.column.id}`}
+  columnOrder={columnOrder}
+  onColumnOrderChange={setColumnOrder}
+/>
+```
+
+`reorderableRows` does the same for rows, through a gutter of grips down the leading edge — drag
+one, or use the arrows, home and end. Only the grip starts a drag: a row is already something to
+click, select and read text out of. Name the grips with `reorderRowLabel`, and pass `getRowId`,
+since the order is a list of row ids. It starts from `defaultRowOrder` or is held in the caller
+through `rowOrder` and `onRowOrderChange`, which reports the ids and the rows behind them.
+
+A sort and a hand-set row order both decide what order the rows are in, and the sort wins: while
+any column is sorted the grips report themselves unavailable rather than taking a drag the sort
+would undo. Both props can be on together — clearing the sort hands the rows back. Rows an order
+says nothing about keep the place `data` gave them and follow the ones it names.
+
+```tsx
+<DataGrid
+  data={rows}
+  columns={columns}
+  reorderableRows
+  getRowId={(person) => String(person.id)}
+  reorderRowLabel={(row) => `Reorder ${row.original.name}`}
+  rowOrder={rowOrder}
+  onRowOrderChange={setRowOrder}
+/>
+```
+
+`renderExpanded` gives rows somewhere to open onto: whatever it returns is rendered in a panel of
+its own directly under the row, spanning the full width of the grid rather than sitting inside a
+column — a paragraph, a form, a chart, a second grid. Giving it is the whole switch; there is no
+separate `expandable` prop. A chevron appears in a leading gutter, named with `expandRowLabel`.
+`getRowCanExpand` turns down the rows that have nothing behind them, which keep their place in the
+gutter but show no chevron.
+
+Which rows are open is a list of row ids, so pass `getRowId` here too: that is what keeps a row
+open through a sort, a drag into a new place, and a refetch that reorders `data`. It starts from
+`defaultExpanded` or is held in the caller through `expanded` and `onExpandedChange`, which
+reports the ids and the rows behind them. More than one row can be open at once unless
+`expandMultiple={false}`, which has opening a row shut whichever one was open before it — that
+governs what opening a row does, so an `expanded` the caller passes with several ids is left
+alone until the next chevron is used.
+
+```tsx
+<DataGrid
+  data={rows}
+  columns={columns}
+  getRowId={(person) => String(person.id)}
+  renderExpanded={(row) => <PersonDetail person={row.original} />}
+  expandRowLabel={(row) => `Expand ${row.original.name}`}
+  getRowCanExpand={(row) => row.original.status === 'Active'}
+/>
+```
+
+A column opts its cells into being edited in place through `meta.editable` — TanStack's own slot
+on a column definition, typed by an augmentation the package ships, so the columns stay plain
+`ColumnDef`s and there is no grid-level switch. `meta.editor` picks the editor: a text field
+without it, or `{ type: 'number', min, max, step, format }`, `{ type: 'select', options }`, or a
+component taking `DataGridEditorProps` for anything else. `meta.validate` returns a message to
+turn a draft down, and the editor stays open holding it. An editable cell is a tab stop of its
+own — the pointer tints it, one click rings it, and Enter, F2, a second click or any character
+opens it; Enter commits, Escape drops the draft, Tab commits and moves to the next editable
+cell — and that is the whole focus model; there are no arrow keys between cells.
+`getCellCanEdit` refines the column's `editable` cell by cell.
+
+The grid never writes to `data`: `onCellValueChange` reports `row`, `rowId`, `columnId`, `value`
+and `previousValue` on commit, only when the value actually changed, and the rows stay the
+caller's. Which cell is open is a `{ rowId, columnId }`, so pass `getRowId` here too; it starts
+from `defaultEditing` or lives in the caller through `editing` and `onEditingChange`.
+
+```tsx
+const columns: ColumnDef<Person, unknown>[] = [
+  { accessorKey: 'name', header: 'Name', meta: { editable: true } },
+  {
+    accessorKey: 'tasks',
+    header: 'Tasks',
+    meta: { editable: true, editor: { type: 'number', min: 0 } },
+  },
+];
+
+<DataGrid
+  data={rows}
+  columns={columns}
+  getRowId={(person) => String(person.id)}
+  onCellValueChange={({ rowId, columnId, value }) =>
+    setRows((current) =>
+      current.map((row) => (String(row.id) === rowId ? { ...row, [columnId]: value } : row)),
+    )
+  }
 />;
 ```
 
@@ -722,27 +905,32 @@ and areas fill down to — `0` when the range spans it, the bottom of the range 
 </Sparkline.Root>
 ```
 
-The root is `role="img"` with a name worded from the series. Pass `getAriaLabel` to name the
-subject, or `aria-hidden` when the same numbers are already written beside it — as they are on
-a metric card.
+On a metric card the value and the delta are already written beside the chart, so the chart
+carries the shape and the text carries the numbers.
 
 ```tsx
-<Sparkline.Root data={requests} width={148} height={36} aria-hidden>
+<Sparkline.Root data={requests} width={148} height={36}>
   <Sparkline.Area />
   <Sparkline.Line />
   <Sparkline.Spot />
 </Sparkline.Root>
 ```
 
-## Step 4 — Accessibility
+## Step 4 — Styling
 
-OntoUI components are built on Base UI primitives which handle most ARIA automatically. Still:
+There is no theming layer: no CSS custom properties to override, no theme provider and no dark
+mode. Every colour, radius and size is a plain value in the stylesheet. To restyle a part, pass
+it a `className` and override it with ordinary CSS.
 
-- **Icon-only buttons**: `Button.Icon` is `aria-hidden`, so a button without `Button.Text` needs `aria-label` on `Button.Root`
-- **Form labels**: always use `TextField.Label` or pair a `<label htmlFor>` with the input `id`
-- **Modal/Popover**: `Modal.Title` and `Modal.Description` are wired to `aria-labelledby` / `aria-describedby` automatically — always include them
-- **Images**: pass meaningful `alt` (or `alt=""` for decorative)
-- **Heading hierarchy**: use `h1`–`h6` in order; don't skip levels
+The main values, to use when matching anything you build around the components:
+
+- Text `#131727`, muted text `#6d7180`, subtle text and placeholders `#9ea2af`
+- Surface `#ffffff`, subtle surface `#f9fafb`, muted fill `#f3f4f6`
+- Border `#e5e7eb`, control border `#d2d4db`
+- Accent `#657dff`, accent text `#4555d5`, focus ring `#7088fe` (2px wide, 2px offset)
+- Success `#0ca34c`, warning `#d57a00`, danger `#dc2627`
+- Radius `8px` for fields and popovers, `10px` for buttons, callouts and toasts; body text
+  `14px`; control height `36px`
 
 ## Step 5 — Forms and validation
 
@@ -799,7 +987,7 @@ Produce:
 1. **Complete, runnable code** — correct imports, no placeholders like `TODO` or `// rest of component`
 2. **Proper import statements** — one `import { ... } from '@ontoui/react'` line, then local imports
 3. **Component separation** — split into multiple components/files if the component is complex or contains clearly separable parts
-4. **Brief explanation after the code** — 2–4 sentences on the key decisions made (component choices, accessibility, form wiring). Skip the explanation if the request was trivial.
+4. **Brief explanation after the code** — 2–4 sentences on the key decisions made (component choices, form wiring). Skip the explanation if the request was trivial.
 
 ```tsx
 // Good import style

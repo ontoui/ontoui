@@ -47,7 +47,7 @@ ComponentName/
 ## Build & Outputs
 
 - Dual output: `dist/index.js` (ESM) + `dist/index.cjs` (CJS) + `dist/index.d.ts`
-- CSS exported separately via `@ontoui/react/styles`
+- CSS exported separately via `@ontoui/react/styles.css`
 - `react`, `react-dom`, `react/jsx-runtime`, and `@base-ui/react` are externalized
 
 ## Key Commands
@@ -55,5 +55,6 @@ ComponentName/
 ```bash
 pnpm build       # build all packages (Turbo)
 pnpm test        # run tests (Turbo)
+pnpm lint        # types, eslint, prettier
 pnpm dev         # start docs dev server
 ```

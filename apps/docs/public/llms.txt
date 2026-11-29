@@ -15,20 +15,50 @@ pnpm add @ontoui/react
 Import styles once in your app entry point:
 
 ```ts
-import '@ontoui/react/styles';
+import '@ontoui/react/styles.css';
 ```
 
 **Requirements:** React 18+, Node.js 18+
 
+The rich text editor ships as its own package, so ProseMirror stays out of the core library:
+
+```bash
+npm install @ontoui/react-text-editor @ontoui/react
+```
+
+One stylesheet covers it — the ProseMirror plugin styles it depends on are bundled in:
+
+```ts
+import '@ontoui/react-text-editor/styles.css';
+```
+
+## Styling
+
+There is no theming layer: no CSS custom properties to override, no theme provider and no dark
+mode. Every colour, radius and size is a plain value in the stylesheet. To restyle a part, pass
+it a `className` and override it with ordinary CSS.
+
+The main values, for matching anything you build around the components:
+
+- Text `#131727`, muted text `#6d7180`, subtle text and placeholders `#9ea2af`
+- Surface `#ffffff`, subtle surface `#f9fafb`, muted fill `#f3f4f6`
+- Border `#e5e7eb`, control border `#d2d4db`
+- Accent `#657dff`, accent text `#4555d5`, focus ring `#7088fe` (2px wide, 2px offset)
+- Success `#0ca34c`, warning `#d57a00`, danger `#dc2627`
+- Radius `8px` for fields and popovers, `10px` for buttons, callouts and toasts; body text
+  `14px`; control height `36px`
+
 ## Documentation
 
 - [Getting Started](https://ontoui.com/overview/getting-started/): Install the package, import styles, and use your first component.
+- [Text Editor](https://ontoui.com/text-editor/overview/): Rich text editor for React, built on ProseMirror — formatting toolbar, `/` command menu, tables, media embeds, HTML in and out. Ships separately as `@ontoui/react-text-editor`.
 - [Button](https://ontoui.com/components/button/): Interactive element that performs an action when clicked.
 - [Accordion](https://ontoui.com/components/accordion/): Set of collapsible panels with headings.
 - [Callout](https://ontoui.com/components/callout/): Block of highlighted text that draws attention to a message.
 - [Checkbox](https://ontoui.com/components/checkbox/): Toggleable input that represents a boolean value.
 - [Chip](https://ontoui.com/components/chip/): Compact label for a tag, category, or attribute.
 - [Circular Progress](https://ontoui.com/components/circularprogress/): Ring showing how far along a task is, or a spinner when there is nothing to measure.
+- [CommandMenu](https://ontoui.com/components/commandmenu/): Searchable list of actions in an overlay, opened from a keyboard shortcut.
 - [DataGrid](https://ontoui.com/components/datagrid/): Table component for displaying structured data.
 - [Kbd](https://ontoui.com/components/kbd/): Visual representation of a keyboard key or shortcut.
 - [Modal](https://ontoui.com/components/modal/): Dialog overlay for focused interactions.
