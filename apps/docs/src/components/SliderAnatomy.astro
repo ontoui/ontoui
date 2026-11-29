@@ -1,0 +1,160 @@
+---
+/**
+ * The Slider anatomy diagram: a slider at 50 at the size it really renders — the label and the
+ * value on rows of their own, the 40px control they sit above, the 4px rail through its middle
+ * and the 18px thumb on it — with a short leader running in to each of the seven parts, so the
+ * names in the table below can be found on the component itself.
+ *
+ * `Slider.Root` is a flex column that draws nothing, so the box it holds everything in is the one
+ * thing the diagram has to supply. Everything inside it is held back until it is pointed at. The
+ * rows are stacked 6px apart and the rail and its fill share three of their four edges, so boxes
+ * marked out around any two of them would run within a few pixels of each other and read as one
+ * doubled rule; shown one at a time, the edges they share cost nothing. Around the rail the ring
+ * stands a couple of pixels clear rather than along it: a hairline laid on a 4px bar lands on the
+ * fill and all but disappears.
+ *
+ * The label and the value are named from the right, where their rows run on empty. Each is a
+ * block in the column, so its box is the full width of the slider and not the width of the words
+ * in it — which the ring says plainly when either is pointed at, and a leader run in to the words
+ * themselves would not.
+ *
+ * The three parts that live on the rail are named from below, at the three places that tell them
+ * apart: the fill, the thumb at the end of it, and the rail out where it is still empty.
+ *
+ * Each annotation carries its own `--delay` (when it arrives in the reveal) and `--len` (how long
+ * its leader is, for the draw). The order is the order the parts nest in — the root, the rows in
+ * it, the control, then the rail and what sits on it — which is also what the markup needs: a
+ * region drawn later takes the pointer first.
+ *
+ * The frame, the motion and the marks are in `AnatomyFigure.astro` and `styles/anatomy.css`.
+ */
+import AnatomyFigure from './AnatomyFigure.astro';
+---
+
+<AnatomyFigure
+  name="slider"
+  viewBox="0 0 531 198"
+  desc={`A slider at the halfway mark: the label "Volume" on one row, the value "50" on the next,
+    and below them a rail filled from the left with a round thumb at the end of the fill. Labels
+    point to its seven parts: Slider.Root around the whole of it, Slider.Label and Slider.Value on
+    the rows above, Slider.Control the band the rail runs through, Slider.Track the rail,
+    Slider.Indicator the filled part of it, and Slider.Thumb the handle.`}
+>
+  {/* The two rows above the control */}
+  <g class="anatomy__component">
+    <text
+      x="147"
+      y="48"
+      textLength="44"
+      lengthAdjust="spacing"
+      fill="#131727"
+      font-size="14"
+      font-weight="500">Volume</text
+    >
+
+    <text
+      x="147"
+      y="78"
+      textLength="18"
+      lengthAdjust="spacing"
+      fill="#131727"
+      font-size="14">50</text
+    >
+  </g>
+
+  {/* The control, arriving just behind the rows that name it. Two fills from the one neutral ramp
+      — the rail barely off the canvas, the filled part well clear of it — and the thumb white, the
+      way the component draws it, ringed in the same ink as the fill. */}
+  <g class="anatomy__component" style="--delay: 70ms">
+    <rect
+      x="147"
+      y="110"
+      width="250"
+      height="4"
+      rx="2"
+      fill="#131727"
+      fill-opacity="0.16"></rect>
+
+    <rect
+      x="147"
+      y="110"
+      width="125"
+      height="4"
+      rx="2"
+      fill="#131727"
+      fill-opacity="0.5"></rect>
+
+    <circle
+      cx="272"
+      cy="112"
+      r="8"
+      fill="#ffffff"
+      stroke="#131727"
+      stroke-opacity="0.5"
+      stroke-width="2"></circle>
+  </g>
+
+  {/* The annotations. Each one carries a hit area covering its name and leader, so the whole
+      annotation answers to the pointer and not just the hairlines. */}
+
+  {/* Slider.Root — the column, which draws nothing, so its region is the box the diagram supplies.
+      It wraps the rest, which is why it comes first. */}
+  <g class="anatomy__annot" style="--delay: 130ms; --len: 14">
+    <rect class="anatomy__hit" x="40" y="74" width="98" height="18"></rect>
+    <rect class="anatomy__part" x="136.5" y="21.5" width="271" height="121" rx="14"></rect>
+    <line class="anatomy__leader" x1="122.5" y1="82.5" x2="136.5" y2="82.5"></line>
+    <text class="anatomy__label" x="114.5" y="86" text-anchor="end">Slider.Root</text>
+  </g>
+
+  {/* Slider.Label — in through the right, on to the empty end of its row */}
+  <g class="anatomy__annot" style="--delay: 180ms; --len: 32">
+    <rect class="anatomy__hit" x="387" y="36" width="104" height="18"></rect>
+    <rect class="anatomy__edge" x="144.5" y="29.5" width="255" height="29" rx="5"></rect>
+    <line class="anatomy__leader" x1="421" y1="44.5" x2="389" y2="44.5"></line>
+    <text class="anatomy__label" x="429" y="48">Slider.Label</text>
+  </g>
+
+  {/* Slider.Value — the same way in, one row down */}
+  <g class="anatomy__annot" style="--delay: 230ms; --len: 32">
+    <rect class="anatomy__hit" x="387" y="66" width="104" height="18"></rect>
+    <rect class="anatomy__edge" x="144.5" y="59.5" width="255" height="29" rx="5"></rect>
+    <line class="anatomy__leader" x1="421" y1="74.5" x2="389" y2="74.5"></line>
+    <text class="anatomy__label" x="429" y="78">Slider.Value</text>
+  </g>
+
+  {/* Slider.Control — the band the rail runs through, which reaches well above and below it. Named
+      from the left, low enough to be clear of the rail and everything on it. */}
+  <g class="anatomy__annot" style="--delay: 280ms; --len: 33">
+    <rect class="anatomy__hit" x="20" y="114" width="136" height="18"></rect>
+    <rect class="anatomy__edge" x="144.5" y="89.5" width="255" height="45" rx="5"></rect>
+    <line class="anatomy__leader" x1="122.5" y1="122.5" x2="155" y2="122.5"></line>
+    <text class="anatomy__label" x="114.5" y="126" text-anchor="end">Slider.Control</text>
+  </g>
+
+  {/* Slider.Track — up on to the rail, out where it is still empty. After the control, whose band
+      it runs through. */}
+  <g class="anatomy__annot" style="--delay: 330ms; --len: 43">
+    <rect class="anatomy__hit" x="336" y="115" width="83" height="59"></rect>
+    <rect class="anatomy__edge" x="144.5" y="107.5" width="255" height="9" rx="4.5"></rect>
+    <line class="anatomy__leader" x1="377.5" y1="156.5" x2="377.5" y2="114"></line>
+    <text class="anatomy__label" x="377.5" y="172.5" text-anchor="middle">Slider.Track</text>
+  </g>
+
+  {/* Slider.Indicator — the same way up, on to the filled part. After the track, whose rail it
+      sits inside. */}
+  <g class="anatomy__annot" style="--delay: 380ms; --len: 43">
+    <rect class="anatomy__hit" x="108" y="115" width="109" height="59"></rect>
+    <rect class="anatomy__edge" x="144.5" y="107.5" width="130" height="9" rx="4.5"></rect>
+    <line class="anatomy__leader" x1="162.5" y1="156.5" x2="162.5" y2="114"></line>
+    <text class="anatomy__label" x="162.5" y="172.5" text-anchor="middle">Slider.Indicator</text>
+  </g>
+
+  {/* Slider.Thumb — up on to the handle at the end of the fill. Last: it sits over both the rail
+      and the fill, and takes the pointer from them where they meet. */}
+  <g class="anatomy__annot" style="--delay: 430ms; --len: 36">
+    <rect class="anatomy__hit" x="231" y="122" width="83" height="52"></rect>
+    <circle class="anatomy__edge" cx="272" cy="112" r="11.5"></circle>
+    <line class="anatomy__leader" x1="272.5" y1="156.5" x2="272.5" y2="121"></line>
+    <text class="anatomy__label" x="272.5" y="172.5" text-anchor="middle">Slider.Thumb</text>
+  </g>
+</AnatomyFigure>

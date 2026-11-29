@@ -1,0 +1,194 @@
+---
+/**
+ * The Popover anatomy diagram: the trigger with the popup it opens, both at the size they really
+ * render — the 123×36 button, the popup 320 wide by 148 tall with its own 16px padding, a 16px
+ * title, a description that wraps onto a second line and a 36px close button — with a short
+ * leader running in to each of the six parts, so the names in the table below can be found on the
+ * component itself.
+ *
+ * Unlike the modal, the two are drawn where they really are relative to each other: the popup is
+ * anchored to the trigger, centred under it and 8px clear, which is the component's own default
+ * and the one thing about a popover that a drawing can say and a table cannot.
+ *
+ * `Popover.Root` draws nothing — it is a context provider, with no element of its own — so its
+ * region is the one mark here that is not around something rendered. It stands for what Root
+ * coordinates, which is what the code sample above the diagram shows inside it. In the document
+ * the popup is not under Root at all, having gone through a portal; the region is about the
+ * markup, not the DOM.
+ *
+ * `Popover.Title` and `Popover.Description` are stacked 4px apart and both span the popup's
+ * content width, so they share two edges and nearly a third; they are marked only while pointed
+ * at, and what tells them apart until then is where their leaders land. The popup, the trigger
+ * and the close button draw shapes of their own, so their lines are laid on those.
+ *
+ * The names inside the popup come in from the left, stacked at the height of the part each one
+ * points at; the trigger, which sits above everything, is named from above; and the root's name
+ * sits under everything it holds.
+ *
+ * Each annotation carries its own `--delay` (when it arrives in the reveal) and `--len` (how long
+ * its leader is, for the draw). The order is the order the parts nest in — the root, then the
+ * trigger and the popup, then what is inside the popup — so the drawing assembles itself from the
+ * outside in, and a region drawn later takes the pointer first.
+ *
+ * The frame, the motion and the marks are in `AnatomyFigure.astro` and `styles/anatomy.css`.
+ */
+import AnatomyFigure from './AnatomyFigure.astro';
+---
+
+<AnatomyFigure
+  name="popover"
+  viewBox="0 0 509 279"
+  desc={`A button labelled "Open popover" with the popup it opens directly below it: a panel
+    holding the heading "Popover title", two lines of description and a Close button. Labels
+    point to its six parts: Popover.Root around both, Popover.Trigger the button, Popover.Popup
+    the panel, and Popover.Title, Popover.Description and Popover.Close its contents.`}
+>
+  {/* The trigger, where it sits in the page. One neutral ramp throughout, so the primary
+      button's fill is drawn as the component's own surface and outline: the diagram is a map of
+      the parts, not a swatch of the component's color. */}
+  <g class="anatomy__component">
+    <rect
+      x="270.5"
+      y="40.5"
+      width="122"
+      height="35"
+      rx="10"
+      fill="#ffffff"
+      stroke="#e5e7eb"></rect>
+
+    <text
+      x="285"
+      y="63.5"
+      textLength="93"
+      lengthAdjust="spacing"
+      fill="#131727"
+      font-size="14"
+      font-weight="500">Open popover</text
+    >
+  </g>
+
+  {/* The popup, 8px under the trigger and centred on it, arriving just behind it */}
+  <g class="anatomy__component" style="--delay: 70ms">
+    <rect
+      x="172.5"
+      y="84.5"
+      width="319"
+      height="147"
+      rx="8"
+      fill="#ffffff"
+      stroke="#e5e7eb"></rect>
+
+    <text
+      x="188"
+      y="114.5"
+      textLength="98"
+      lengthAdjust="spacing"
+      fill="#131727"
+      font-size="16"
+      font-weight="700">Popover title</text
+    >
+
+    {/* The description, at the width it wraps at: the popup's 288px of content is exactly where
+        this sentence breaks, and a second line is what makes the popup 148 tall. */}
+    <text
+      x="188"
+      y="139.5"
+      textLength="263"
+      lengthAdjust="spacing"
+      fill="#131727"
+      fill-opacity="0.65"
+      font-size="14">This is a popover anchored to the trigger</text
+    >
+    <text
+      x="188"
+      y="159.5"
+      textLength="46"
+      lengthAdjust="spacing"
+      fill="#131727"
+      fill-opacity="0.65"
+      font-size="14">button.</text
+    >
+
+    {/* The close button, secondary: a wash rather than an outline, which is enough to read as a
+        button and leaves the popup the only outline inside the popup. */}
+    <rect
+      x="188"
+      y="180"
+      width="67"
+      height="36"
+      rx="10"
+      fill="#131727"
+      fill-opacity="0.07"></rect>
+
+    <text
+      x="203"
+      y="203.5"
+      textLength="37"
+      lengthAdjust="spacing"
+      fill="#131727"
+      font-size="14"
+      font-weight="500">Close</text
+    >
+  </g>
+
+  {/* The annotations, over the component so the leaders cross its outlines. Each one carries a
+      hit area covering its name and leader, so the whole annotation answers to the pointer and
+      not just the hairlines. */}
+
+  {/* Popover.Root — no element of its own, so the region is the drawing's own: the box holding
+      the trigger and the popup, standing well clear of both so no two lines read as one. Its
+      name sits under everything it holds. It comes first: every region below is inside it and
+      takes the pointer first. */}
+  <g class="anatomy__annot" style="--delay: 130ms; --len: 15">
+    <rect class="anatomy__hit" x="288" y="238" width="90" height="32"></rect>
+    <rect class="anatomy__part" x="165.5" y="33.5" width="333" height="206" rx="14"></rect>
+    <line class="anatomy__leader" x1="332" y1="254.5" x2="332" y2="239.5"></line>
+    <text class="anatomy__label" x="332" y="264" text-anchor="middle">Popover.Root</text>
+  </g>
+
+  {/* Popover.Trigger — from above, the one side of it nothing else needs. A button with an
+      outline of its own, so the leader stops at that outline and the highlight is the outline,
+      traced over the component's own. */}
+  <g class="anatomy__annot" style="--delay: 190ms; --len: 17">
+    <rect class="anatomy__hit" x="274" y="6" width="115" height="38"></rect>
+    <rect class="anatomy__edge" x="270.5" y="40.5" width="122" height="35" rx="10"></rect>
+    <line class="anatomy__leader" x1="331.5" y1="23.5" x2="331.5" y2="40.5"></line>
+    <text class="anatomy__label" x="331.5" y="16" text-anchor="middle">Popover.Trigger</text>
+  </g>
+
+  {/* Popover.Popup — the same again on the panel. In at the one band of its left edge with
+      nothing behind it: between the description and the close button. */}
+  <g class="anatomy__annot" style="--delay: 250ms; --len: 18">
+    <rect class="anatomy__hit" x="49" y="164" width="126" height="18"></rect>
+    <rect class="anatomy__edge" x="172.5" y="84.5" width="319" height="147" rx="8"></rect>
+    <line class="anatomy__leader" x1="154.5" y1="172.5" x2="172.5" y2="172.5"></line>
+    <text class="anatomy__label" x="146.5" y="176" text-anchor="end">Popover.Popup</text>
+  </g>
+
+  {/* Popover.Title — in through the popup's border and its padding, on to the heading's own
+      block, which spans the content width rather than the words. Held a couple of units clear of
+      them sideways, so the line never sits on a glyph, and left at the block's own height, which
+      is what keeps the 4px between this and the description below. */}
+  <g class="anatomy__annot" style="--delay: 310ms; --len: 30">
+    <rect class="anatomy__hit" x="49" y="99" width="138" height="18"></rect>
+    <rect class="anatomy__edge" x="184.5" y="95.5" width="295" height="24" rx="5"></rect>
+    <line class="anatomy__leader" x1="154.5" y1="107.5" x2="184.5" y2="107.5"></line>
+    <text class="anatomy__label" x="146.5" y="111" text-anchor="end">Popover.Title</text>
+  </g>
+
+  {/* Popover.Description — the block below it, both lines of it */}
+  <g class="anatomy__annot" style="--delay: 370ms; --len: 30">
+    <rect class="anatomy__hit" x="8" y="135" width="179" height="18"></rect>
+    <rect class="anatomy__edge" x="184.5" y="123.5" width="295" height="40" rx="5"></rect>
+    <line class="anatomy__leader" x1="154.5" y1="143.5" x2="184.5" y2="143.5"></line>
+    <text class="anatomy__label" x="146.5" y="147" text-anchor="end">Popover.Description</text>
+  </g>
+
+  {/* Popover.Close — a button again, so its line is laid just inside the wash it is drawn as */}
+  <g class="anatomy__annot" style="--delay: 430ms; --len: 34">
+    <rect class="anatomy__hit" x="49" y="190" width="142" height="18"></rect>
+    <rect class="anatomy__edge" x="188.5" y="180.5" width="66" height="35" rx="9.5"></rect>
+    <line class="anatomy__leader" x1="154.5" y1="198.5" x2="188.5" y2="198.5"></line>
+    <text class="anatomy__label" x="146.5" y="202" text-anchor="end">Popover.Close</text>
+  </g>
+</AnatomyFigure>

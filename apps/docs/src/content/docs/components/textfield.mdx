@@ -9,7 +9,8 @@ import {
   AnimatedPlaceholderDemo,
   DisabledDemo,
 } from '../../../components/TextFieldShowcase';
-import PropsTable from '../../../components/PropsTable.astro';
+import PropsList from '../../../components/PropsList.astro';
+import TextFieldAnatomy from '../../../components/TextFieldAnatomy.astro';
 
 A labeled text input with support for descriptions and validation errors.
 
@@ -26,6 +27,8 @@ import { TextField } from '@ontoui/react';
 ```
 
 ## Anatomy
+
+<TextFieldAnatomy />
 
 | Part                            | Description                                             |
 | ------------------------------- | ------------------------------------------------------- |
@@ -88,9 +91,8 @@ hydration, and with scripting off; the animation upgrades it once it starts.
 
 The animation stops on a whole example — never mid-word — while the field is focused or
 holds a value, and under `prefers-reduced-motion: reduce` it never starts, leaving the first
-example as a still placeholder. Because the text is a placeholder it can end up as the
-field's accessible name, so always render a `TextField.Label` (or pass `aria-label` to the
-control) to give the field a name that does not move.
+example as a still placeholder. Because the text moves, always render a `TextField.Label` as
+well, so the field carries a name that stays put.
 
 ### Disabled
 
@@ -111,24 +113,24 @@ import { TextField } from '@ontoui/react';
 
 ### `TextField.Root`
 
-<PropsTable component="TextField" name="TextField.Root" />
+<PropsList component="TextField" name="TextField.Root" />
 
 ### `TextField.Label`
 
-<PropsTable component="TextField" name="TextField.Label" />
+<PropsList component="TextField" name="TextField.Label" />
 
 ### `TextField.Control`
 
-<PropsTable component="TextField" name="TextField.Control" />
+<PropsList component="TextField" name="TextField.Control" />
 
 ### `TextField.AnimatedPlaceholder`
 
-<PropsTable component="TextField" name="TextField.AnimatedPlaceholder" />
+<PropsList component="TextField" name="TextField.AnimatedPlaceholder" />
 
 ### `TextField.Description`
 
-<PropsTable component="TextField" name="TextField.Description" />
+<PropsList component="TextField" name="TextField.Description" />
 
 ### `TextField.Error`
 
-<PropsTable component="TextField" name="TextField.Error" />
+<PropsList component="TextField" name="TextField.Error" />

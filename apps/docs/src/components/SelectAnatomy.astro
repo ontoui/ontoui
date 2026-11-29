@@ -1,0 +1,228 @@
+---
+/**
+ * The Select anatomy diagram: the label, the trigger and the open popup, at the size they really
+ * render — a 36px trigger with its value and chevron, a popup the width of the trigger holding
+ * two groups of three 32px items with a rule between them — with a short leader running in to
+ * each of the eight parts, so the names in the table below can be found on the component itself.
+ *
+ * The popup is open, and grouped, because five of the eight parts only exist that way: nothing of
+ * `Select.Popup`, `Select.Item`, `Select.Group`, `Select.GroupLabel` or `Select.Separator` is on
+ * screen while the select is shut. The width is the one measurement that is not the component's
+ * own — `Select.Trigger` fills whatever it is given, and the popup takes the trigger's width, so
+ * the 200px here is the width the example's container sets.
+ *
+ * `Select.Root` draws nothing — it is a context provider, with no element of its own — so its
+ * region is the one mark here that is not around something rendered. It stands for what Root
+ * groups, which is what the code sample above the diagram shows inside it. In the document the
+ * popup is not under Root at all, having gone through a portal; the region is about the markup,
+ * not the DOM.
+ *
+ * Inside the popup every part shares its left and right edges with every other — a group is the
+ * width of the list, and so are its label and its items — so regions drawn there at once would
+ * read as one stack of doubled rules. They are marked only while pointed at, and what tells them
+ * apart until then is where their leaders land: the group on the first group, the group label and
+ * the item on the second, so no region is ever drawn inside another one being drawn. The
+ * separator is a single hairline, too thin to take a line along it, so it is ringed a couple of
+ * units out instead, where the line is on the canvas and can be seen.
+ *
+ * The trigger and the popup have outlines of their own, so their lines are laid on those. The
+ * names are split down the two sides — the parts you see shut on the left, the parts that only
+ * exist open shared between them — and the root's name sits under everything it holds.
+ *
+ * Each annotation carries its own `--delay` (when it arrives in the reveal) and `--len` (how long
+ * its leader is, for the draw). The order is the order the parts nest in, so the drawing
+ * assembles itself from the outside in, and a region drawn later takes the pointer first.
+ *
+ * The frame, the motion and the marks are in `AnatomyFigure.astro` and `styles/anatomy.css`.
+ */
+import AnatomyFigure from './AnatomyFigure.astro';
+---
+
+<AnatomyFigure
+  name="select"
+  viewBox="0 0 493 375"
+  desc={`A select labelled "Produce" showing the placeholder "Choose an item", with its popup open
+    below it: a list of two groups, Fruits with Apple, Banana and Orange and Vegetables with
+    Carrot, Lettuce and Spinach, a rule between them. Labels point to its eight parts:
+    Select.Root around everything, Select.Label, Select.Trigger, Select.Popup, Select.Group,
+    Select.GroupLabel, Select.Item and Select.Separator.`}
+>
+  {/* The label and the trigger: what is on screen while the select is shut */}
+  <g class="anatomy__component">
+    <text
+      x="150"
+      y="30.5"
+      textLength="55"
+      lengthAdjust="spacing"
+      fill="#131727"
+      font-size="14"
+      font-weight="500">Produce</text
+    >
+
+    <rect
+      x="150.5"
+      y="39.5"
+      width="199"
+      height="35"
+      rx="8"
+      fill="#ffffff"
+      stroke="#e5e7eb"></rect>
+
+    {/* The value, held back the way the component holds a placeholder back from a chosen one */}
+    <text
+      x="163"
+      y="62.5"
+      textLength="100"
+      lengthAdjust="spacing"
+      fill="#131727"
+      fill-opacity="0.45"
+      font-size="14">Choose an item</text
+    >
+
+    <path
+      d="M339 55l4 4 4-4"
+      fill="none"
+      stroke="#131727"
+      stroke-opacity="0.55"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
+  </g>
+
+  {/* The popup, opening against the trigger's bottom edge, arriving just behind it */}
+  <g class="anatomy__component" style="--delay: 70ms">
+    <rect
+      x="150.5"
+      y="76.5"
+      width="199"
+      height="252"
+      rx="8"
+      fill="#ffffff"
+      stroke="#e5e7eb"></rect>
+
+    {/* A group label is set small, in capitals and spaced out — written in capitals here because
+        the component's `text-transform` is not the drawing's to inherit. */}
+    <text
+      x="163"
+      y="97"
+      textLength="44"
+      lengthAdjust="spacing"
+      fill="#131727"
+      fill-opacity="0.55"
+      font-size="11"
+      font-weight="600">FRUITS</text
+    >
+
+    <text x="163" y="123.5" textLength="37" lengthAdjust="spacing" fill="#131727" font-size="14"
+      >Apple</text
+    >
+    <text x="163" y="155.5" textLength="48" lengthAdjust="spacing" fill="#131727" font-size="14"
+      >Banana</text
+    >
+    <text x="163" y="187.5" textLength="48" lengthAdjust="spacing" fill="#131727" font-size="14"
+      >Orange</text
+    >
+
+    <line x1="155" y1="202.5" x2="345" y2="202.5" stroke="#e5e7eb"></line>
+
+    <text
+      x="163"
+      y="223"
+      textLength="79"
+      lengthAdjust="spacing"
+      fill="#131727"
+      fill-opacity="0.55"
+      font-size="11"
+      font-weight="600">VEGETABLES</text
+    >
+
+    <text x="163" y="249.5" textLength="41" lengthAdjust="spacing" fill="#131727" font-size="14"
+      >Carrot</text
+    >
+    <text x="163" y="281.5" textLength="49" lengthAdjust="spacing" fill="#131727" font-size="14"
+      >Lettuce</text
+    >
+    <text x="163" y="313.5" textLength="52" lengthAdjust="spacing" fill="#131727" font-size="14"
+      >Spinach</text
+    >
+  </g>
+
+  {/* The annotations, over the component so the leaders cross its outlines. Each one carries a
+      hit area covering its name and leader, so the whole annotation answers to the pointer and
+      not just the hairlines. */}
+
+  {/* Select.Root — no element of its own, so the region is the drawing's own: the box holding the
+      label, the trigger and the popup, standing clear of all three. Its name sits under
+      everything it holds, and it comes first: every region below is inside it. */}
+  <g class="anatomy__annot" style="--delay: 130ms; --len: 15">
+    <rect class="anatomy__hit" x="210" y="334" width="80" height="32"></rect>
+    <rect class="anatomy__part" x="143.5" y="8.5" width="213" height="327" rx="14"></rect>
+    <line class="anatomy__leader" x1="250" y1="350.5" x2="250" y2="335.5"></line>
+    <text class="anatomy__label" x="250" y="360" text-anchor="middle">Select.Root</text>
+  </g>
+
+  {/* Select.Label — a block of text with no edge of its own, and 4px above the trigger, so its
+      region is held a couple of units clear of the word sideways and left at the block's own
+      height. */}
+  <g class="anatomy__annot" style="--delay: 180ms; --len: 14">
+    <rect class="anatomy__hit" x="42" y="16" width="109" height="18"></rect>
+    <rect class="anatomy__edge" x="147.5" y="14.5" width="204" height="20" rx="5"></rect>
+    <line class="anatomy__leader" x1="133.5" y1="24.5" x2="147.5" y2="24.5"></line>
+    <text class="anatomy__label" x="125.5" y="28" text-anchor="end">Select.Label</text>
+  </g>
+
+  {/* Select.Trigger — a button with an outline of its own, so the leader stops at that outline
+      and the highlight is the outline, traced over the component's own. The value and the
+      chevron inside it are drawn by the trigger rather than passed in, and the table does not
+      list them, so they are left unnamed. */}
+  <g class="anatomy__annot" style="--delay: 230ms; --len: 17">
+    <rect class="anatomy__hit" x="28" y="49" width="125" height="18"></rect>
+    <rect class="anatomy__edge" x="150.5" y="39.5" width="199" height="35" rx="8"></rect>
+    <line class="anatomy__leader" x1="133.5" y1="57.5" x2="150.5" y2="57.5"></line>
+    <text class="anatomy__label" x="125.5" y="61" text-anchor="end">Select.Trigger</text>
+  </g>
+
+  {/* Select.Popup — the same again on the list's panel, in at its bottom edge, below the last
+      item and clear of every leader arriving from the other side. */}
+  <g class="anatomy__annot" style="--delay: 280ms; --len: 17">
+    <rect class="anatomy__hit" x="346" y="318" width="111" height="18"></rect>
+    <rect class="anatomy__edge" x="150.5" y="76.5" width="199" height="252" rx="8"></rect>
+    <line class="anatomy__leader" x1="366" y1="326.5" x2="349.5" y2="326.5"></line>
+    <text class="anatomy__label" x="374" y="330">Select.Popup</text>
+  </g>
+
+  {/* Select.Group — the first group: a label and the items under it, as one block */}
+  <g class="anatomy__annot" style="--delay: 330ms; --len: 22">
+    <rect class="anatomy__hit" x="342" y="131" width="114" height="18"></rect>
+    <rect class="anatomy__edge" x="154.5" y="80.5" width="190" height="117" rx="5"></rect>
+    <line class="anatomy__leader" x1="366" y1="139.5" x2="344.5" y2="139.5"></line>
+    <text class="anatomy__label" x="374" y="143">Select.Group</text>
+  </g>
+
+  {/* Select.GroupLabel — named on the second group, so its region is never drawn inside the one
+      the group is showing */}
+  <g class="anatomy__annot" style="--delay: 380ms; --len: 21">
+    <rect class="anatomy__hit" x="8" y="209" width="148" height="18"></rect>
+    <rect class="anatomy__edge" x="154.5" y="206.5" width="190" height="21" rx="4"></rect>
+    <line class="anatomy__leader" x1="133.5" y1="217.5" x2="154.5" y2="217.5"></line>
+    <text class="anatomy__label" x="125.5" y="221" text-anchor="end">Select.GroupLabel</text>
+  </g>
+
+  {/* Select.Item — the first item of that same group, traced on the rounded box an item takes
+      when it is highlighted */}
+  <g class="anatomy__annot" style="--delay: 430ms; --len: 21">
+    <rect class="anatomy__hit" x="49" y="235" width="107" height="18"></rect>
+    <rect class="anatomy__edge" x="154.5" y="227.5" width="190" height="32" rx="6"></rect>
+    <line class="anatomy__leader" x1="133.5" y1="243.5" x2="154.5" y2="243.5"></line>
+    <text class="anatomy__label" x="125.5" y="247" text-anchor="end">Select.Item</text>
+  </g>
+
+  {/* Select.Separator — one hairline, ringed rather than traced: a line laid along it would be
+      the line itself. */}
+  <g class="anatomy__annot" style="--delay: 480ms; --len: 19">
+    <rect class="anatomy__hit" x="342" y="194" width="142" height="18"></rect>
+    <rect class="anatomy__edge" x="152.5" y="199.5" width="195" height="6" rx="3"></rect>
+    <line class="anatomy__leader" x1="366" y1="202.5" x2="347.5" y2="202.5"></line>
+    <text class="anatomy__label" x="374" y="206">Select.Separator</text>
+  </g>
+</AnatomyFigure>

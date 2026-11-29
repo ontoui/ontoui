@@ -1,4 +1,4 @@
-import type { FC } from 'react';
+import { useState, type FC } from 'react';
 import { Callout } from '@ontoui/react';
 import { Demo } from './Demo';
 
@@ -32,7 +32,14 @@ const AlertIcon: FC = () => (
 export const GeneralDemo: FC = () => (
   <Demo column>
     <Callout.Root>
-      <Callout.Text>Changes are saved automatically as you type.</Callout.Text>
+      <Callout.Icon>
+        <InfoIcon />
+      </Callout.Icon>
+      <Callout.Text>
+        <strong>Note.</strong> A callout draws attention to a message without interrupting the page.
+        It takes an icon, a line of text, and a way to dismiss it.
+      </Callout.Text>
+      <Callout.Close />
     </Callout.Root>
   </Demo>
 );
@@ -87,3 +94,31 @@ export const RichContentDemo: FC = () => (
     </Callout.Root>
   </Demo>
 );
+
+export const DismissDemo: FC = () => (
+  <Demo column>
+    <Callout.Root color="warning">
+      <Callout.Icon>
+        <AlertIcon />
+      </Callout.Icon>
+      <Callout.Text>Your trial ends in three days.</Callout.Text>
+      <Callout.Close />
+    </Callout.Root>
+  </Demo>
+);
+
+export const ControlledDismissDemo: FC = () => {
+  const [open, setOpen] = useState(true);
+
+  return (
+    <Demo column>
+      <Callout.Root color="danger" open={open} onOpenChange={setOpen}>
+        <Callout.Icon>
+          <AlertIcon />
+        </Callout.Icon>
+        <Callout.Text>We couldn&apos;t process your payment.</Callout.Text>
+        <Callout.Close />
+      </Callout.Root>
+    </Demo>
+  );
+};

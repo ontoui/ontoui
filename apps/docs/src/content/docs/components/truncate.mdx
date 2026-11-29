@@ -9,7 +9,7 @@ import {
   ClampDemo,
   TooltipDemo,
 } from '../../../components/TruncateShowcase';
-import PropsTable from '../../../components/PropsTable.astro';
+import PropsList from '../../../components/PropsList.astro';
 
 Text shortened to fit its container — trailing off at the end, cut in the middle so both ends
 survive, or clamped to a few lines with a toggle. The tooltip appears only when text is
@@ -39,8 +39,7 @@ import { Truncate } from '@ontoui/react';
 tooltip has to repeat it.
 
 Nothing is cut out of the DOM. All three modes leave the whole string in the markup and let
-CSS hide the overflow, so a screen reader reads the full value and a selection copies it —
-ellipsis and all.
+CSS hide the overflow, so a selection copies the full value — ellipsis and all.
 
 ## Modes
 
@@ -163,14 +162,13 @@ already sets it on itself.
 </div>
 ```
 
-## Accessibility
+## Behavior
 
-- **The full text is always in the DOM.** Truncation is visual, so a screen reader reads the
-  whole value whether or not it fits. The tooltip repeats it for sighted users.
+- **The full text is always in the DOM.** Truncation is visual, so a selection copies the whole
+  value whether or not it fits. The tooltip repeats it on hover.
 - **Truncated text is a tab stop**, and only then, so a keyboard user can bring up the tooltip.
   Text that fits, or that has no `Truncate.Tooltip`, stays out of the tab order.
-- **`Truncate.Toggle` carries `aria-expanded`** and points `aria-controls` at the text it
-  reveals. Give it a label in your own wording through its render prop when "Show more" is too
+- **Give `Truncate.Toggle` your own wording** through its render prop when "Show more" is too
   vague to stand on its own in a list of them.
 - **Nothing can be measured on the server.** Under SSR the text renders unmeasured, so a
   toggle appears at hydration rather than in the first paint. Reserve its space in a layout
@@ -180,16 +178,16 @@ already sets it on itself.
 
 ### `Truncate.Root`
 
-<PropsTable component="Truncate" name="Truncate.Root" />
+<PropsList component="Truncate" name="Truncate.Root" />
 
 ### `Truncate.Text`
 
-<PropsTable component="Truncate" name="Truncate.Text" />
+<PropsList component="Truncate" name="Truncate.Text" />
 
 ### `Truncate.Tooltip`
 
-<PropsTable component="Truncate" name="Truncate.Tooltip" />
+<PropsList component="Truncate" name="Truncate.Tooltip" />
 
 ### `Truncate.Toggle`
 
-<PropsTable component="Truncate" name="Truncate.Toggle" />
+<PropsList component="Truncate" name="Truncate.Toggle" />

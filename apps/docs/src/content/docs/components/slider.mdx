@@ -9,7 +9,8 @@ import {
   VerticalDemo,
   DisabledDemo,
 } from '../../../components/SliderShowcase';
-import PropsTable from '../../../components/PropsTable.astro';
+import PropsList from '../../../components/PropsList.astro';
+import SliderAnatomy from '../../../components/SliderAnatomy.astro';
 
 A draggable input for selecting a numeric value within a range.
 
@@ -24,7 +25,7 @@ import { Slider } from '@ontoui/react';
   <Slider.Control>
     <Slider.Track>
       <Slider.Indicator />
-      <Slider.Thumb aria-label="Volume" />
+      <Slider.Thumb />
     </Slider.Track>
   </Slider.Control>
 </Slider.Root>;
@@ -32,10 +33,12 @@ import { Slider } from '@ontoui/react';
 
 ## Anatomy
 
+<SliderAnatomy />
+
 | Part               | Element    | Description                                                  |
 | ------------------ | ---------- | ------------------------------------------------------------ |
 | `Slider.Root`      | `<div>`    | Groups all parts and holds the slider state.                 |
-| `Slider.Label`     | `<div>`    | An accessible label associated with the slider thumbs.       |
+| `Slider.Label`     | `<div>`    | The label shown alongside the slider.                        |
 | `Slider.Value`     | `<output>` | Displays the current value as text.                          |
 | `Slider.Control`   | `<div>`    | The clickable, interactive area of the slider.               |
 | `Slider.Track`     | `<div>`    | The full range of the slider; contains indicator and thumbs. |
@@ -58,8 +61,8 @@ import { Slider } from '@ontoui/react';
   <Slider.Control>
     <Slider.Track>
       <Slider.Indicator />
-      <Slider.Thumb index={0} aria-label="Minimum price" />
-      <Slider.Thumb index={1} aria-label="Maximum price" />
+      <Slider.Thumb index={0} />
+      <Slider.Thumb index={1} />
     </Slider.Track>
   </Slider.Control>
 </Slider.Root>;
@@ -80,7 +83,7 @@ import { Slider } from '@ontoui/react';
   <Slider.Control>
     <Slider.Track>
       <Slider.Indicator />
-      <Slider.Thumb aria-label="Volume" />
+      <Slider.Thumb />
     </Slider.Track>
   </Slider.Control>
 </Slider.Root>;
@@ -101,7 +104,7 @@ import { Slider } from '@ontoui/react';
   <Slider.Control>
     <Slider.Track>
       <Slider.Indicator />
-      <Slider.Thumb aria-label="Brightness" />
+      <Slider.Thumb />
     </Slider.Track>
   </Slider.Control>
 </Slider.Root>;
@@ -111,28 +114,28 @@ import { Slider } from '@ontoui/react';
 
 ### `Slider.Root`
 
-<PropsTable component="Slider" name="Slider.Root" />
+<PropsList component="Slider" name="Slider.Root" />
 
 ### `Slider.Label`
 
-<PropsTable component="Slider" name="Slider.Label" />
+<PropsList component="Slider" name="Slider.Label" />
 
 ### `Slider.Value`
 
-<PropsTable component="Slider" name="Slider.Value" />
+<PropsList component="Slider" name="Slider.Value" />
 
 ### `Slider.Control`
 
-<PropsTable component="Slider" name="Slider.Control" />
+<PropsList component="Slider" name="Slider.Control" />
 
 ### `Slider.Track`
 
-<PropsTable component="Slider" name="Slider.Track" />
+<PropsList component="Slider" name="Slider.Track" />
 
 ### `Slider.Indicator`
 
-<PropsTable component="Slider" name="Slider.Indicator" />
+<PropsList component="Slider" name="Slider.Indicator" />
 
 ### `Slider.Thumb`
 
-<PropsTable component="Slider" name="Slider.Thumb" />
+<PropsList component="Slider" name="Slider.Thumb" />

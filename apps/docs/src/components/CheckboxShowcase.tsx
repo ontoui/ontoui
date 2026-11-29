@@ -45,7 +45,6 @@ export const IndeterminateDemo: FC = () => (
             height="10"
             viewBox="0 0 10 10"
             fill="none"
-            aria-hidden="true"
           >
             <path d="M2 5H8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
           </svg>

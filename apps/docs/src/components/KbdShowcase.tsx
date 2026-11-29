@@ -4,13 +4,13 @@ import { Demo } from './Demo';
 
 const prose: React.CSSProperties = {
   fontSize: '14px',
-  color: '#374151',
+  color: '#131727',
   lineHeight: 1.7,
 };
 
 const caption: React.CSSProperties = {
   fontSize: '12px',
-  color: '#9ca3af',
+  color: '#9ea2af',
   marginBlockEnd: '6px',
 };
 
@@ -106,7 +106,7 @@ export const InlineDemo: FC = () => (
 
 export const CustomKeyDemo: FC = () => (
   <Demo gap={16}>
-    <Kbd.Root role="img" aria-label="Control Backtick">
+    <Kbd.Root>
       <Kbd.Key name="ctrl" />
       <Kbd.Key>`</Kbd.Key>
     </Kbd.Root>

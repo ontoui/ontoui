@@ -10,7 +10,8 @@ import {
   IconOnlyDemo,
   DisabledDemo,
 } from '../../../components/ButtonShowcase';
-import PropsTable from '../../../components/PropsTable.astro';
+import PropsList from '../../../components/PropsList.astro';
+import ButtonAnatomy from '../../../components/ButtonAnatomy.astro';
 
 A control that runs an action on click, such as submitting a form, opening a modal, or confirming a choice. Two variants set the weight: primary for the main action on a screen, secondary for everything alongside it.
 
@@ -26,11 +27,13 @@ import { Button } from '@ontoui/react';
 
 ## Anatomy
 
-| Part          | Element    | Description                                         |
-| ------------- | ---------- | --------------------------------------------------- |
-| `Button.Root` | `<button>` | The interactive element that performs the action.   |
-| `Button.Icon` | `<span>`   | A decorative icon slot. Hidden from screen readers. |
-| `Button.Text` | `<span>`   | The button label.                                   |
+<ButtonAnatomy />
+
+| Part          | Element    | Description                                       |
+| ------------- | ---------- | ------------------------------------------------- |
+| `Button.Root` | `<button>` | The interactive element that performs the action. |
+| `Button.Icon` | `<span>`   | A decorative icon slot.                           |
+| `Button.Text` | `<span>`   | The button label.                                 |
 
 ## Examples
 
@@ -78,20 +81,19 @@ import { Button } from '@ontoui/react';
 
 ### Icon only
 
-Omit `Button.Text` for an icon-only button — it renders as a square. Since the icon is hidden from
-screen readers, pass `aria-label` on `Button.Root` to give the button an accessible name.
+Omit `Button.Text` for an icon-only button — it renders as a square.
 
 <IconOnlyDemo client:load />
 
 ```tsx
 import { Button } from '@ontoui/react';
 
-<Button.Root aria-label="Add item">
+<Button.Root>
   <Button.Icon>
     <PlusIcon />
   </Button.Icon>
 </Button.Root>
-<Button.Root variant="secondary" aria-label="Add item">
+<Button.Root variant="secondary">
   <Button.Icon>
     <PlusIcon />
   </Button.Icon>
@@ -119,12 +121,12 @@ import { Button } from '@ontoui/react';
 
 ### Button.Root
 
-<PropsTable component="Button" name="Button.Root" />
+<PropsList component="Button" name="Button.Root" />
 
 ### Button.Icon
 
-<PropsTable component="Button" name="Button.Icon" />
+<PropsList component="Button" name="Button.Icon" />
 
 ### Button.Text
 
-<PropsTable component="Button" name="Button.Text" />
+<PropsList component="Button" name="Button.Text" />

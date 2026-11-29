@@ -1,0 +1,118 @@
+---
+/**
+ * The Callout anatomy diagram: a callout at the size it really renders — its 12/14 padding, its
+ * own radius, the 16px icon column, the 8px gaps, the dismiss button pulled 4px into the padding
+ * — with a short leader running in to each of the four parts, so the names in the table below can
+ * be found on the component itself.
+ *
+ * One row of four things, which is what makes this one straightforward: `Callout.Icon`,
+ * `Callout.Text` and `Callout.Close` sit side by side inside `Callout.Root` and never overlap, so
+ * each can be named where it stands — the icon and the close button from above, at opposite ends
+ * of the row, the message from below, and the root from the left, the way the button diagram names
+ * the part that is the box itself.
+ *
+ * The message is shown as one line. A callout wraps across as many as it needs, but a second line
+ * would only stretch the same four regions taller without naming anything new.
+ *
+ * Each annotation carries its own `--delay` (when it arrives in the reveal) and `--len` (how long
+ * its leader is, for the draw). The order is the order the parts nest in — the root first, then
+ * the three things inside it — which is also what the markup needs: a region drawn later takes
+ * the pointer first, and all three sit within the root.
+ *
+ * The frame, the motion and the marks are in `AnatomyFigure.astro` and `styles/anatomy.css`.
+ */
+import AnatomyFigure from './AnatomyFigure.astro';
+---
+
+<AnatomyFigure
+  name="callout"
+  viewBox="0 0 452 128"
+  desc={`A callout holding an icon, a line of message text, and a dismiss button at the far end of
+    the row. Labels point to its four parts: Callout.Root is the box itself, Callout.Icon the icon
+    at its start, Callout.Text the message filling the row, and Callout.Close the button that
+    dismisses it.`}
+>
+  {/* The component: the callout and everything it draws of its own */}
+  <g class="anatomy__component">
+    <rect
+      x="123.5"
+      y="38.5"
+      width="283"
+      height="46"
+      rx="10"
+      fill="#ffffff"
+      stroke="#e5e7eb"></rect>
+
+    {/* A ring, standing in for whatever icon is slotted in. Round rather than a plus: a mark with
+        a stroke across its middle would carry on the line of the leader arriving from above and
+        read as one line through the icon rather than a leader stopping at it. */}
+    <circle
+      cx="146"
+      cy="61.5"
+      r="5.5"
+      fill="none"
+      stroke="#131727"
+      stroke-opacity="0.55"
+      stroke-width="1.5"></circle>
+
+    <text
+      x="162"
+      y="66"
+      textLength="205"
+      lengthAdjust="spacing"
+      fill="#131727"
+      font-size="14">Changes are saved automatically.</text
+    >
+
+    {/* The cross the close button ships, at the 14px it is drawn at. Held back the way the
+        component holds it back, and diagonal, so nothing in it lies along its leader. */}
+    <path
+      d="M380.5 56.5l10 10M390.5 56.5l-10 10"
+      fill="none"
+      stroke="#131727"
+      stroke-opacity="0.65"
+      stroke-width="1.5"
+      stroke-linecap="round"></path>
+  </g>
+
+  {/* The annotations, over the component so the leaders cross its outline. Each one carries a hit
+      area covering its name and leader, so the whole annotation answers to the pointer and not
+      just the hairlines. */}
+
+  {/* Callout.Root — the box has a border of its own, so the leader stops at that border and the
+      highlight is the border, traced over the component's own. Its filled region is also what
+      makes the box itself answer to the pointer, which the three groups below take back where
+      they overlap it: they are drawn later. */}
+  <g class="anatomy__annot" style="--delay: 140ms; --len: 14">
+    <rect class="anatomy__hit" x="20" y="53" width="105" height="18"></rect>
+    <rect class="anatomy__edge" x="123.5" y="38.5" width="283" height="46" rx="10"></rect>
+    <line class="anatomy__leader" x1="109.5" y1="61.5" x2="123.5" y2="61.5"></line>
+    <text class="anatomy__label" x="101.5" y="65" text-anchor="end">Callout.Root</text>
+  </g>
+
+  {/* Callout.Icon — down through the top edge, on to the icon at the start of the row */}
+  <g class="anatomy__annot" style="--delay: 220ms; --len: 21">
+    <rect class="anatomy__hit" x="104" y="9" width="84" height="40"></rect>
+    <rect class="anatomy__part" x="135.5" y="48.5" width="21" height="26" rx="5"></rect>
+    <line class="anatomy__leader" x1="146" y1="27.5" x2="146" y2="48.5"></line>
+    <text class="anatomy__label" x="146" y="19.5" text-anchor="middle">Callout.Icon</text>
+  </g>
+
+  {/* Callout.Text — up through the bottom edge, on to the message. Its region is the whole of what
+      the text fills: the row between the icon and the close button, which is what `flex: 1` makes
+      of it. */}
+  <g class="anatomy__annot" style="--delay: 300ms; --len: 24">
+    <rect class="anatomy__hit" x="223" y="75" width="83" height="42"></rect>
+    <rect class="anatomy__part" x="159.5" y="48.5" width="210" height="26" rx="5"></rect>
+    <line class="anatomy__leader" x1="264.5" y1="98.5" x2="264.5" y2="74.5"></line>
+    <text class="anatomy__label" x="264.5" y="114.5" text-anchor="middle">Callout.Text</text>
+  </g>
+
+  {/* Callout.Close — down through the top edge at the other end of the row */}
+  <g class="anatomy__annot" style="--delay: 380ms; --len: 21">
+    <rect class="anatomy__hit" x="341" y="9" width="89" height="40"></rect>
+    <rect class="anatomy__part" x="372.5" y="48.5" width="26" height="26" rx="5"></rect>
+    <line class="anatomy__leader" x1="385.5" y1="27.5" x2="385.5" y2="48.5"></line>
+    <text class="anatomy__label" x="385.5" y="19.5" text-anchor="middle">Callout.Close</text>
+  </g>
+</AnatomyFigure>

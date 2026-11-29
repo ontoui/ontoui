@@ -4,7 +4,7 @@ import { Demo } from './Demo';
 
 const hint: CSSProperties = {
   fontSize: '13px',
-  color: '#6b7280',
+  color: '#6d7180',
 };
 
 /** Groups the rings so the hint below them reads as one caption for the set. */

@@ -8,8 +8,11 @@ import {
   ColorsDemo,
   IconDemo,
   RichContentDemo,
+  DismissDemo,
+  ControlledDismissDemo,
 } from '../../../components/CalloutShowcase';
-import PropsTable from '../../../components/PropsTable.astro';
+import PropsList from '../../../components/PropsList.astro';
+import CalloutAnatomy from '../../../components/CalloutAnatomy.astro';
 
 A block of highlighted text that draws attention to a message.
 
@@ -19,28 +22,38 @@ A block of highlighted text that draws attention to a message.
 import { Callout } from '@ontoui/react';
 
 <Callout.Root>
-  <Callout.Text>Changes are saved automatically as you type.</Callout.Text>
+  <Callout.Icon>
+    <InfoIcon />
+  </Callout.Icon>
+  <Callout.Text>
+    <strong>Note.</strong> A callout draws attention to a message without interrupting the page. It
+    takes an icon, a line of text, and a way to dismiss it.
+  </Callout.Text>
+  <Callout.Close />
 </Callout.Root>;
 ```
 
 ## Anatomy
 
-| Part           | Element  | Description                                         |
-| -------------- | -------- | --------------------------------------------------- |
-| `Callout.Root` | `<div>`  | The callout container. Carries the color and shape. |
-| `Callout.Icon` | `<span>` | A decorative icon slot. Hidden from screen readers. |
-| `Callout.Text` | `<div>`  | The message. Fills the row and wraps across lines.  |
+<CalloutAnatomy />
 
-`Callout` is presentational — it renders a block of text and has no interaction or state.
-`Callout.Text` is a `<div>` rather than a `<span>`, so a message can hold block content such as a
-paragraph or a list.
+| Part            | Element    | Description                                         |
+| --------------- | ---------- | --------------------------------------------------- |
+| `Callout.Root`  | `<div>`    | The callout container. Carries the color and shape. |
+| `Callout.Icon`  | `<span>`   | A decorative icon slot.                             |
+| `Callout.Text`  | `<div>`    | The message. Fills the row and wraps across lines.  |
+| `Callout.Close` | `<button>` | Dismisses the callout.                              |
+
+A callout is a block of text and nothing more until you add a `Callout.Close` — the only state it
+keeps is whether it has been dismissed. `Callout.Text` is a `<div>` rather than a `<span>`, so a
+message can hold block content such as a paragraph or a list.
 
 ## Examples
 
 ### Colors
 
-Use the `color` prop to convey tone. Colors are decorative only — screen readers announce the text,
-not the tint, so keep the meaning in the message rather than in the color alone.
+Use the `color` prop to convey tone. Colors are decorative only, so keep the meaning in the
+message rather than in the color alone.
 
 <ColorsDemo client:load />
 
@@ -94,8 +107,8 @@ import { Callout } from '@ontoui/react';
 </Callout.Root>
 ```
 
-The icon is hidden from screen readers, so it must not be the only thing carrying a meaning — a
-warning triangle next to text that never says anything is wrong announces as nothing at all.
+The icon is decorative, so it must not be the only thing carrying a meaning — a warning triangle
+next to text that never says anything is wrong leaves the reader guessing.
 
 ### Rich content
 
@@ -118,32 +131,70 @@ import { Callout } from '@ontoui/react';
 </Callout.Root>;
 ```
 
-### Announcing a callout
+### Dismissing
 
-A callout that is on the page from the start needs no role. One that appears in response to a user
-action should announce itself: pass `role="status"` for informational messages, or `role="alert"`
-for errors that interrupt the user.
+Add a `Callout.Close` to let the reader dismiss the callout. It closes itself — the callout stops
+rendering on click — so a message the reader is done with needs no state in your component. The
+button sits at the end of the row, after the message, and ships a cross icon and the accessible name
+`"Dismiss"`; pass children or `aria-label` to change either.
+
+<DismissDemo client:load />
 
 ```tsx
-<Callout.Root role="alert" color="danger">
-  <Callout.Text>{error}</Callout.Text>
-</Callout.Root>
+import { Callout } from '@ontoui/react';
+
+<Callout.Root color="warning">
+  <Callout.Icon>
+    <AlertIcon />
+  </Callout.Icon>
+  <Callout.Text>Your trial ends in three days.</Callout.Text>
+  <Callout.Close />
+</Callout.Root>;
 ```
 
-Keep the callout mounted and swap its text rather than mounting it alongside the message — a live
-region that is already on the page announces reliably, while one that appears with its text already
-in place may be missed.
+Dismiss only what the reader can afford to lose. A message that reports the result of something they
+did — a payment that failed, a form that could not be saved — should stay until the underlying state
+changes, and a callout they can close is the wrong shape for it.
+
+`onOpenChange` fires on every dismissal, whether or not the callout keeps its own state, so it is
+where a preference is persisted. To stop the callout closing — to confirm first, say — call
+`preventDefault` on the click event in `Callout.Close`.
+
+### Controlled dismissal
+
+Pass `open` together with `onOpenChange` to keep the state in your own component. The callout then
+shows exactly what `open` says, so pressing `Callout.Close` asks rather than acts: nothing is removed
+until you pass the new value. `defaultOpen={false}` covers the other case — a callout that starts out
+hidden and manages itself from there.
+
+<ControlledDismissDemo client:load />
+
+```tsx
+import { useState } from 'react';
+import { Callout } from '@ontoui/react';
+
+const [open, setOpen] = useState(true);
+
+<Callout.Root color="danger" open={open} onOpenChange={setOpen}>
+  <Callout.Text>We couldn't process your payment.</Callout.Text>
+  <Callout.Close />
+</Callout.Root>;
+```
 
 ## API Reference
 
 ### Callout.Root
 
-<PropsTable component="Callout" name="Callout.Root" />
+<PropsList component="Callout" name="Callout.Root" />
 
 ### Callout.Icon
 
-<PropsTable component="Callout" name="Callout.Icon" />
+<PropsList component="Callout" name="Callout.Icon" />
 
 ### Callout.Text
 
-<PropsTable component="Callout" name="Callout.Text" />
+<PropsList component="Callout" name="Callout.Text" />
+
+### Callout.Close
+
+<PropsList component="Callout" name="Callout.Close" />

@@ -69,7 +69,11 @@ export default defineConfig({
       expressiveCode: {
         themes: ['ayu-light'],
       },
-      customCss: ['@ontoui/react/styles.css', './src/styles/common.css'],
+      customCss: [
+        '@ontoui/react/styles.css',
+        './src/styles/common.css',
+        './src/styles/anatomy.css',
+      ],
       social: [
         {
           icon: 'github',

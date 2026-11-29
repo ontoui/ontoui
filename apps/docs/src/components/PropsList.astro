@@ -1,0 +1,327 @@
+---
+import { withCustomConfig } from 'react-docgen-typescript';
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Props {
+  /**
+   * Component directory under the package's `src/components/`, holding a
+   * `<component>.tsx`. Ignored when `file` names the source outright.
+   */
+  component?: string;
+  name?: string;
+  /**
+   * Workspace package under `packages/` to read from. Defaults to `react`; the
+   * parts that ship as their own package name it here.
+   */
+  pkg?: string;
+  /**
+   * Source file to parse, relative to the package root, for the parts that
+   * don't follow the `src/components/<component>/<component>.tsx` layout.
+   */
+  file?: string;
+}
+
+const { component, name, pkg = 'react', file } = Astro.props;
+
+if (!component && !file) {
+  throw new Error('<PropsList /> needs either a `component` or a `file`.');
+}
+
+const repoRoot = path.resolve(process.cwd(), '../..');
+const packageRoot = path.join(repoRoot, 'packages', pkg);
+const tsconfig = path.join(packageRoot, 'tsconfig.json');
+const componentFile = file
+  ? path.join(packageRoot, file)
+  : path.join(packageRoot, 'src/components', component!, `${component}.tsx`);
+
+// How the page's own markup reads, so a failed lookup points back at it rather
+// than at the resolved path.
+const usage = file
+  ? `<PropsList pkg="${pkg}" file="${file}"${name ? ` name="${name}"` : ''} />`
+  : `<PropsList component="${component}"${name ? ` name="${name}"` : ''} />`;
+
+// Cache parsed results per file so multiple <PropsList> on the same page only
+// trigger one TypeScript parse instead of one per instance. The mtime is part of
+// the key so `astro dev` re-parses after an edit instead of serving stale props
+// for the lifetime of the server.
+const cache = globalThis as Record<string, unknown> as Record<
+  string,
+  ReturnType<ReturnType<typeof withCustomConfig>['parse']>
+>;
+const cacheKey = `__propsListCache__${componentFile}@${fs.statSync(componentFile).mtimeMs}`;
+if (!cache[cacheKey]) {
+  const parser = withCustomConfig(tsconfig, {
+    shouldExtractLiteralValuesFromEnum: true,
+    shouldRemoveUndefinedFromOptional: true,
+    skipChildrenPropWithoutDoc: false,
+    shouldIncludePropTagMap: true,
+  });
+  cache[cacheKey] = parser.parse(componentFile);
+}
+const docs = cache[cacheKey];
+
+// Fail loudly: falling back to another component here renders a list of props
+// that look plausible but belong to something else.
+const doc = name ? docs.find((d) => d.displayName === name) : docs[0];
+if (!doc) {
+  throw new Error(
+    name
+      ? `${usage}: no component named "${name}" in ${componentFile}. Found: ${docs.map((d) => d.displayName).join(', ') || '(none)'}`
+      : `${usage}: no components parsed from ${componentFile}`,
+  );
+}
+/**
+ * Whether the prop hands work back to the caller — `onClick`, `onValueChange` and the rest.
+ * React's naming convention is the test, so it catches the callbacks that are not DOM events
+ * as well, and leaves alone the function props that are not callbacks, such as `render`.
+ */
+function isEvent(prop: { name: string }): boolean {
+  return /^on[A-Z]/.test(prop.name);
+}
+
+const props = Object.values(doc.props).filter((p) => p.name !== 'key');
+
+// Events last, under a heading of their own. What a part is configured with is what a reader
+// scans this list for, and a run of handlers in the middle of it buries whatever follows them.
+// Within each group the props keep the order they are declared in.
+const groups = [
+  { title: null, props: props.filter((prop) => !isEvent(prop)) },
+  { title: 'Events', props: props.filter(isEvent) },
+].filter((group) => group.props.length > 0);
+
+function cleanupType(type: string): string {
+  // Remove outer wrapping parentheses from function types: ((x) => void) → (x) => void
+  let result = type;
+  if (result.startsWith('((') && result.endsWith(')')) {
+    result = result.slice(1, -1);
+  }
+  // Replace expanded React event types back to React.* form:
+  // e.g. MouseEvent<HTMLButtonElement, MouseEvent> → React.MouseEvent<HTMLButtonElement>
+  // e.g. FocusEvent<HTMLButtonElement, Element>   → React.FocusEvent<HTMLButtonElement>
+  result = result.replace(
+    /\b(Mouse|Keyboard|Focus)Event<([^,>]+(?:<[^>]*>)?),\s*[^>,]+>/g,
+    'React.$1Event<$2>',
+  );
+  return result;
+}
+
+function resolveType(prop: (typeof props)[number]): string {
+  if (
+    Array.isArray(prop.type?.value) &&
+    prop.type.value.every((v: unknown) => typeof (v as { value: unknown }).value === 'string')
+  ) {
+    return cleanupType((prop.type.value as { value: string }[]).map((v) => v.value).join(' | '));
+  }
+  return cleanupType(prop.type?.name ?? '—');
+}
+
+/**
+ * The default the component falls back to, preferring an explicit `@default` tag over the
+ * value read off the destructured parameter — the tag is the one an author wrote for readers.
+ */
+function resolveDefault(prop: (typeof props)[number]): string | null {
+  const tagged = (prop as unknown as { tags?: { default?: unknown } }).tags?.default;
+  if (tagged != null) return String(tagged);
+  if (prop.defaultValue != null) return String(prop.defaultValue.value);
+  return null;
+}
+
+/**
+ * What to say about the props that come from React rather than from this repo — `ref` is the
+ * only one. React's own text for it is a paragraph about `ref.current` that holds for every ref
+ * in every React app, and it would repeat under every part of every page.
+ */
+const INHERITED_DESCRIPTIONS: Record<string, string> = {
+  ref: 'Forwarded to the element this part renders.',
+};
+
+function resolveDescription(prop: (typeof props)[number]): string[] {
+  const declaredIn = prop.parent?.fileName ?? prop.declarations?.[0]?.fileName ?? '';
+  return paragraphs(
+    declaredIn.includes('node_modules') ? INHERITED_DESCRIPTIONS[prop.name] : prop.description,
+  );
+}
+
+/**
+ * A doc comment is wrapped to the source file's line width, so a single newline inside it is a
+ * soft wrap rather than a break. Only a blank line starts a new paragraph.
+ */
+function paragraphs(description: string | undefined): string[] {
+  return (description ?? '')
+    .split(/\n\s*\n/)
+    .map((paragraph) => paragraph.replace(/\s*\n\s*/g, ' ').trim())
+    .filter(Boolean);
+}
+
+/**
+ * Splits a paragraph into plain runs and `backtick` spans, in order, so a doc comment's code
+ * references read as code here rather than as stray backticks.
+ */
+function inlineParts(paragraph: string): { text: string; code: boolean }[] {
+  return paragraph
+    .split(/(`[^`]+`)/g)
+    .filter(Boolean)
+    .map((part) =>
+      part.startsWith('`') && part.endsWith('`')
+        ? { text: part.slice(1, -1), code: true }
+        : { text: part, code: false },
+    );
+}
+---
+
+{
+  groups.map((group) => (
+    <div class="props-group">
+      {/* The part's own heading stands above the first group, so only the ones after it
+          are titled. */}
+      {group.title && <h4 class="props-group__title">{group.title}</h4>}
+      <dl class="props">
+        {group.props.map((prop) => {
+          const defaultValue = resolveDefault(prop);
+          const description = resolveDescription(prop);
+          return (
+            <div class="props__row">
+              <dt class="props__signature">
+                <code class="props__name">{prop.name}</code>
+                <code class="props__type">{resolveType(prop)}</code>
+                {defaultValue && <span class="props__meta">Default: {defaultValue}</span>}
+                {prop.required && <span class="props__meta props__meta--required">required</span>}
+              </dt>
+              {/* A prop with no doc comment still gets its `dd`, hidden — a `dt` on its own
+                  would leave the description list a name with no value. */}
+              <dd
+                class:list={[
+                  'props__description',
+                  { 'props__description--empty': !description.length },
+                ]}
+              >
+                {description.map((paragraph) => (
+                  <p>
+                    {inlineParts(paragraph).map((part) =>
+                      part.code ? <code>{part.text}</code> : part.text,
+                    )}
+                  </p>
+                ))}
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
+    </div>
+  ))
+}
+
+<style>
+  /* A heading of its own, for the groups that follow the first one. Smaller than the part
+     heading the whole list sits under, so it reads as a divider inside it rather than as a
+     section of the page. Written from `.props-group` to outweigh Starlight's `h4`. */
+  .props-group .props-group__title {
+    margin-block: 2rem 0;
+    color: #17181c;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .props-group .props {
+    margin-block-start: 1rem;
+  }
+
+  .props-group .props-group__title + .props {
+    margin-block-start: 0.5rem;
+  }
+
+  /* Every rule below is written from `.props` so that it outweighs the styling Starlight
+     gives `code`, `dt` and `dd` inside page content. Astro scopes a component's styles with
+     `:where()`, which adds no specificity of its own, so a lone class would lose. */
+
+  /* Rules rather than a card per prop: the list reads as one block, and a row is
+     as tall as its description needs. */
+  .props .props__row {
+    margin-block: 0;
+    padding-block: 0.75rem;
+    border-block-start: 1px solid #e5e7eb;
+  }
+
+  .props .props__row:last-child {
+    border-block-end: 1px solid #e5e7eb;
+  }
+
+  /* Name, type and the rest of the facts sit on one line and wrap together on
+     narrow screens, where a long union type would otherwise push them off. */
+  .props .props__signature {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-block: 0;
+    /* Only the name is bold here, not the whole `dt` the way prose lists have it. */
+    font-weight: 400;
+  }
+
+  .props .props__name,
+  .props .props__type {
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* The name is the row's title, so it carries colour rather than a chip of its own and
+     starts flush with the description under it. */
+  .props .props__name {
+    padding: 0;
+    background: none;
+    color: #4555d5;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .props .props__type {
+    /* A flex item refuses to get narrower than its content unless told to, and a union or
+       handler type is long enough to push the whole page sideways on a phone. */
+    min-width: 0;
+    overflow-wrap: anywhere;
+    padding: 0.125rem 0.375rem;
+    border-radius: 0.25rem;
+    background: #edeef3;
+    color: #353841;
+    font-size: 0.8125rem;
+  }
+
+  .props .props__meta {
+    padding-inline: 0.125rem;
+    color: #555962;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+    font-size: 0.8125rem;
+  }
+
+  .props .props__meta--required {
+    color: #8a0f3a;
+  }
+
+  .props .props__description {
+    margin-block-start: 0.5rem;
+    /* Flush under the name: the indent a prose description list gets would read as a
+       nested level. */
+    padding-inline-start: 0;
+    color: #353841;
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  /* A prop with no doc comment stops at its signature. */
+  .props .props__description--empty {
+    display: none;
+  }
+
+  .props .props__description p + p {
+    margin-block-start: 0.5rem;
+  }
+
+  .props .props__description code {
+    padding: 0.0625rem 0.25rem;
+    border-radius: 0.25rem;
+    background: #edeef3;
+    font-size: 0.875em;
+  }
+</style>

@@ -4,7 +4,8 @@ description: A component for toggling between related panels on the same page.
 ---
 
 import { GeneralDemo, VerticalDemo, DisabledDemo } from '../../../components/TabsShowcase';
-import PropsTable from '../../../components/PropsTable.astro';
+import PropsList from '../../../components/PropsList.astro';
+import TabsAnatomy from '../../../components/TabsAnatomy.astro';
 
 A component for toggling between related panels on the same page.
 
@@ -26,6 +27,8 @@ import { Tabs } from '@ontoui/react';
 ```
 
 ## Anatomy
+
+<TabsAnatomy />
 
 | Part         | Element    | Description                                     |
 | ------------ | ---------- | ----------------------------------------------- |
@@ -73,16 +76,16 @@ import { Tabs } from '@ontoui/react';
 
 ### `Tabs.Root`
 
-<PropsTable component="Tabs" name="Tabs.Root" />
+<PropsList component="Tabs" name="Tabs.Root" />
 
 ### `Tabs.List`
 
-<PropsTable component="Tabs" name="Tabs.List" />
+<PropsList component="Tabs" name="Tabs.List" />
 
 ### `Tabs.Tab`
 
-<PropsTable component="Tabs" name="Tabs.Tab" />
+<PropsList component="Tabs" name="Tabs.Tab" />
 
 ### `Tabs.Panel`
 
-<PropsTable component="Tabs" name="Tabs.Panel" />
+<PropsList component="Tabs" name="Tabs.Panel" />

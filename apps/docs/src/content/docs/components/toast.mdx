@@ -3,8 +3,9 @@ title: Toast
 description: A brief message displayed to give feedback about an action or event.
 ---
 
-import { GeneralDemo, ActionDemo } from '../../../components/ToastShowcase';
-import PropsTable from '../../../components/PropsTable.astro';
+import { GeneralDemo, IconDemo, ActionDemo } from '../../../components/ToastShowcase';
+import PropsList from '../../../components/PropsList.astro';
+import ToastAnatomy from '../../../components/ToastAnatomy.astro';
 
 A brief message displayed to give feedback about an action or event.
 
@@ -28,7 +29,7 @@ function MyToasts() {
             <Toast.Content>
               <Toast.Title>{toast.title}</Toast.Title>
               <Toast.Description>{toast.description}</Toast.Description>
-              <Toast.Close>✕</Toast.Close>
+              <Toast.Close />
             </Toast.Content>
           </Toast.Root>
         ))}
@@ -44,65 +45,143 @@ function MyToasts() {
 
 ## Anatomy
 
-The `Toast` compound component is made up of the following parts:
+<ToastAnatomy />
 
-| Part                | Description                                                                       |
-| ------------------- | --------------------------------------------------------------------------------- |
-| `Toast.Provider`    | Provides toast context. Wrap your app (or a subtree) with this once.              |
-| `Toast.Viewport`    | Fixed-position container that renders all active toasts via a portal.             |
-| `Toast.Root`        | Root element for an individual toast. Requires a `toast` object from the manager. |
-| `Toast.Content`     | Container for toast content. Handles overflow and stacking animations.            |
-| `Toast.Title`       | Heading that labels the toast.                                                    |
-| `Toast.Description` | Body text describing the event.                                                   |
-| `Toast.Close`       | Button that dismisses the toast.                                                  |
-| `Toast.Action`      | Optional action button inside the toast (e.g. "Undo").                            |
+| Part                | Element    | Description                                                         |
+| ------------------- | ---------- | ------------------------------------------------------------------- |
+| `Toast.Provider`    | —          | Holds the queue. Wrap your app, or a subtree of it, with this once. |
+| `Toast.Viewport`    | `<div>`    | Fixed-position container that renders the stack through a portal.   |
+| `Toast.Root`        | `<div>`    | One toast. Takes a `toast` object from the manager.                 |
+| `Toast.Content`     | `<div>`    | Lays the parts out and fades them as toasts fall behind the stack.  |
+| `Toast.Icon`        | `<span>`   | A decorative icon slot in the leading column.                       |
+| `Toast.Title`       | `<h2>`     | What happened, in a few words.                                      |
+| `Toast.Description` | `<p>`      | The detail beneath the title.                                       |
+| `Toast.Actions`     | `<div>`    | A row holding more than one action.                                 |
+| `Toast.Action`      | `<button>` | A button that responds to the event — "Undo", "Retry", "View".      |
+| `Toast.Close`       | `<button>` | Dismisses the toast.                                                |
 
-Use `Toast.useToastManager()` inside a `Toast.Provider` to get the `add`, `close`, and `update` methods.
+Everything a toast shows goes inside `Toast.Content`: it is the element that fades out when a
+toast drops behind the frontmost one, so a part left outside it stays visible over the stack.
+Within it, the parts are laid out by role rather than by the order they are written — the icon
+takes the leading column and the close button the trailing one wherever they appear, and the
+title, description and actions stack down the middle. That middle column is the only one that
+grows, so a long message wraps inside the box instead of running under the close button.
+
+Use `Toast.useToastManager()` inside a `Toast.Provider` to get `toasts` along with the `add`,
+`close`, `update` and `promise` methods.
 
 ## Examples
 
-### With action
+### Icon
 
-Use `Toast.Action` to give users a way to respond to the notification.
+Add a `Toast.Icon` to lead the message with an icon. Any icon works — an inline SVG or a
+component from your icon library. It is sized to 16px, so icons drawn on a 24×24 viewBox need no
+extra styling, and it centers on the first line of the message rather than floating above it.
+
+Which icon a toast shows is a decision about that toast, so it belongs with the rest of what you
+pass to `add()`. Reach for the built-in `type` when the toast is one of a handful of familiar
+kinds: it is forwarded to the root as `data-type`, and `success`, `warning`, `error` and `info`
+tone the icon to match. Anything else — a per-toast icon, an avatar, a logo — travels in `data`,
+which the manager passes through untouched.
+
+<IconDemo client:load />
+
+```tsx
+import { Toast } from '@ontoui/react';
+
+const icons = { success: CheckIcon, error: AlertIcon };
+
+add({ type: 'success', title: 'Deployed', description: 'cordial-otter is live on production.' });
+
+// In the render, pick the icon off the toast:
+{
+  toasts.map((toast) => {
+    const Icon = toast.type ? icons[toast.type] : undefined;
+    return (
+      <Toast.Root key={toast.id} toast={toast}>
+        <Toast.Content>
+          {Icon ? (
+            <Toast.Icon>
+              <Icon />
+            </Toast.Icon>
+          ) : null}
+          <Toast.Title>{toast.title}</Toast.Title>
+          <Toast.Description>{toast.description}</Toast.Description>
+          <Toast.Close />
+        </Toast.Content>
+      </Toast.Root>
+    );
+  });
+}
+```
+
+### Actions
+
+Use `Toast.Action` to give people a way to respond to what happened. A toast is on screen for a
+few seconds, so keep actions to one or two and make sure whatever they do is also reachable
+somewhere permanent — the timeout will run out before some people reach the button.
+
+Write a single action straight into the content. For more than one, wrap them in
+`Toast.Actions`, which lays them out in a row that wraps when the labels are long. Set
+`variant="primary"` on the one thing the toast is really asking for and leave the rest
+`secondary`, so the row has an order to read it in.
+
+An action does not dismiss the toast on its own — call `close(toast.id)` from `onClick` when it
+should.
 
 <ActionDemo client:load />
 
 ```tsx
 import { Toast } from '@ontoui/react';
 
-<Toast.Action onClick={() => close(toast.id)}>Undo</Toast.Action>;
+const { toasts, close } = Toast.useToastManager();
+
+<Toast.Actions>
+  <Toast.Action variant="primary" onClick={() => close(toast.id)}>
+    Undo
+  </Toast.Action>
+  <Toast.Action onClick={() => close(toast.id)}>View trash</Toast.Action>
+</Toast.Actions>;
 ```
 
 ## API Reference
 
 ### `Toast.Provider`
 
-<PropsTable component="Toast" name="Toast.Provider" />
+<PropsList component="Toast" name="Toast.Provider" />
 
 ### `Toast.Viewport`
 
-<PropsTable component="Toast" name="Toast.Viewport" />
+<PropsList component="Toast" name="Toast.Viewport" />
 
 ### `Toast.Root`
 
-<PropsTable component="Toast" name="Toast.Root" />
+<PropsList component="Toast" name="Toast.Root" />
 
 ### `Toast.Content`
 
-<PropsTable component="Toast" name="Toast.Content" />
+<PropsList component="Toast" name="Toast.Content" />
+
+### `Toast.Icon`
+
+<PropsList component="Toast" name="Toast.Icon" />
 
 ### `Toast.Title`
 
-<PropsTable component="Toast" name="Toast.Title" />
+<PropsList component="Toast" name="Toast.Title" />
 
 ### `Toast.Description`
 
-<PropsTable component="Toast" name="Toast.Description" />
+<PropsList component="Toast" name="Toast.Description" />
 
-### `Toast.Close`
+### `Toast.Actions`
 
-<PropsTable component="Toast" name="Toast.Close" />
+<PropsList component="Toast" name="Toast.Actions" />
 
 ### `Toast.Action`
 
-<PropsTable component="Toast" name="Toast.Action" />
+<PropsList component="Toast" name="Toast.Action" />
+
+### `Toast.Close`
+
+<PropsList component="Toast" name="Toast.Close" />

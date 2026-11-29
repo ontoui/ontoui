@@ -4,7 +4,8 @@ description: A compact label for a tag, category, or attribute.
 ---
 
 import { GeneralDemo, ColorsDemo, IconDemo, IconOnlyDemo } from '../../../components/ChipShowcase';
-import PropsTable from '../../../components/PropsTable.astro';
+import PropsList from '../../../components/PropsList.astro';
+import ChipAnatomy from '../../../components/ChipAnatomy.astro';
 
 A compact label for a tag, category, or attribute.
 
@@ -20,11 +21,13 @@ import { Chip } from '@ontoui/react';
 
 ## Anatomy
 
-| Part        | Element  | Description                                         |
-| ----------- | -------- | --------------------------------------------------- |
-| `Chip.Root` | `<span>` | The chip container. Carries the color and shape.    |
-| `Chip.Icon` | `<span>` | A decorative icon slot. Hidden from screen readers. |
-| `Chip.Text` | `<span>` | The chip label. Truncates with an ellipsis.         |
+<ChipAnatomy />
+
+| Part        | Element  | Description                                      |
+| ----------- | -------- | ------------------------------------------------ |
+| `Chip.Root` | `<span>` | The chip container. Carries the color and shape. |
+| `Chip.Icon` | `<span>` | A decorative icon slot.                          |
+| `Chip.Text` | `<span>` | The chip label. Truncates with an ellipsis.      |
 
 `Chip` is presentational — it renders inline text and has no interaction or state. Wrap it in a
 `Button.Root` or a link if you need it to be actionable.
@@ -33,8 +36,8 @@ import { Chip } from '@ontoui/react';
 
 ### Colors
 
-Use the `color` prop to convey status. Colors are decorative only — screen readers announce the
-label, not the tint, so keep the meaning in the text rather than in the color alone.
+Use the `color` prop to convey status. Colors are decorative only, so keep the meaning in the
+text rather than in the color alone.
 
 <ColorsDemo client:load />
 
@@ -83,16 +86,14 @@ import { Chip } from '@ontoui/react';
 
 ### Icon only
 
-Omit `Chip.Text` for an icon-only chip — it renders as a square. The icon is hidden from screen
-readers and a plain `<span>` has no role of its own, so such a chip is invisible to assistive
-technology unless you name it: pass both `role="img"` and `aria-label` on `Chip.Root`.
+Omit `Chip.Text` for an icon-only chip — it renders as a square.
 
 <IconOnlyDemo client:load />
 
 ```tsx
 import { Chip } from '@ontoui/react';
 
-<Chip.Root color="success" role="img" aria-label="Published">
+<Chip.Root color="success">
   <Chip.Icon>
     <CheckIcon />
   </Chip.Icon>
@@ -103,12 +104,12 @@ import { Chip } from '@ontoui/react';
 
 ### Chip.Root
 
-<PropsTable component="Chip" name="Chip.Root" />
+<PropsList component="Chip" name="Chip.Root" />
 
 ### Chip.Icon
 
-<PropsTable component="Chip" name="Chip.Icon" />
+<PropsList component="Chip" name="Chip.Icon" />
 
 ### Chip.Text
 
-<PropsTable component="Chip" name="Chip.Text" />
+<PropsList component="Chip" name="Chip.Text" />

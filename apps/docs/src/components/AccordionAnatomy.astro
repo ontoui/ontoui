@@ -1,0 +1,200 @@
+---
+/**
+ * The Accordion anatomy diagram: two items at the size they really render — the trigger's own
+ * padding, the 16px icon and chevron, the 8px gap between items, the panel's padding — with a
+ * short leader running in to each of the seven parts, so the names in the table below can be
+ * found on the component itself.
+ *
+ * Two items, the first open, because half the parts only exist when a panel is: `Accordion.Panel`
+ * and `Accordion.PanelContent` have nowhere to be pointed at on a closed item, and a closed item
+ * is what `Accordion.Item` looks like the rest of the time.
+ *
+ * `Accordion.Header` and `Accordion.Trigger` are the one pair the drawing cannot show in place:
+ * the header is an `<h3>` whose only child is the trigger, stretched to fill it, so the two
+ * occupy the very same rectangle and two regions drawn there would read as one double rule. They
+ * are named on the two items instead — the header on the open one, the trigger on the closed one.
+ * Both items have both, and pointing at a row on each says so more plainly than nesting would.
+ * The chevron is not named: it is drawn by `Accordion.Trigger` itself rather than passed in, and
+ * the table does not list it, so it is kept quiet enough not to read as a part.
+ *
+ * Seven parts, most of them inside another, is enough boxes that the drawing is laid out around
+ * the crowding: the root's region stands well clear of the cards, the rows and the panel are
+ * inset far enough inside them that no two lines read as one, and the names are spread over three
+ * sides — the root below, where a container's name can sit under everything it holds.
+ *
+ * Each annotation carries its own `--delay` (when it arrives in the reveal) and `--len` (how long
+ * its leader is, for the draw). The order is the order the parts nest in — the root, then an item,
+ * then the row, then what is inside the row, then the panel and its contents — so the drawing
+ * assembles itself from the outside in. That order is also what the markup needs: a region drawn
+ * later takes the pointer first, and every part here sits inside another one.
+ *
+ * The frame, the motion and the marks are in `AnatomyFigure.astro` and `styles/anatomy.css`.
+ */
+import AnatomyFigure from './AnatomyFigure.astro';
+---
+
+<AnatomyFigure
+  name="accordion"
+  viewBox="0 0 522 220"
+  desc={`Two stacked accordion items, the first open with its panel showing, the second closed.
+    Labels point to its seven parts: Accordion.Root around both items, Accordion.Item the second
+    item's card, Accordion.Header and Accordion.Trigger the row that opens a panel,
+    Accordion.Icon the icon at the start of that row, and Accordion.Panel with
+    Accordion.PanelContent the open item's contents.`}
+>
+  {/* The open item, and everything it draws of its own */}
+  <g class="anatomy__component">
+    <rect
+      x="148.5"
+      y="20.5"
+      width="179"
+      height="97"
+      rx="8"
+      fill="#ffffff"
+      stroke="#e5e7eb"></rect>
+
+    {/* A ring, standing in for whatever icon is slotted in. Round rather than the plus the button
+        diagram uses: a mark with a stroke across its middle would carry on the line of the leader
+        that arrives here, and read as one line through the icon rather than a leader stopping at
+        it. Held back from the heading's ink, the way the component holds its icon slot back. */}
+    <circle
+      cx="173"
+      cy="45"
+      r="5.5"
+      fill="none"
+      stroke="#131727"
+      stroke-opacity="0.55"
+      stroke-width="1.5"></circle>
+
+    <text
+      x="189"
+      y="49.5"
+      textLength="58"
+      lengthAdjust="spacing"
+      fill="#131727"
+      font-size="13"
+      font-weight="500">Overview</text
+    >
+
+    {/* The chevron, turned up: this is the open item */}
+    <path
+      d="M299 47l4-4 4 4"
+      fill="none"
+      stroke="#131727"
+      stroke-opacity="0.45"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
+
+    {/* The panel's contents, a step quieter than the heading above them */}
+    <text
+      x="165"
+      y="96"
+      textLength="132"
+      lengthAdjust="spacing"
+      fill="#131727"
+      fill-opacity="0.65"
+      font-size="14">Collapsible content.</text
+    >
+  </g>
+
+  {/* The closed item, arriving just behind the open one */}
+  <g class="anatomy__component" style="--delay: 70ms">
+    <rect
+      x="148.5"
+      y="126.5"
+      width="179"
+      height="49"
+      rx="8"
+      fill="#ffffff"
+      stroke="#e5e7eb"></rect>
+
+    <text
+      x="165"
+      y="155.5"
+      textLength="48"
+      lengthAdjust="spacing"
+      fill="#131727"
+      font-size="13"
+      font-weight="500">Details</text
+    >
+
+    {/* Down, the way it rests while the panel is shut */}
+    <path
+      d="M299 149l4 4 4-4"
+      fill="none"
+      stroke="#131727"
+      stroke-opacity="0.45"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
+  </g>
+
+  {/* The annotations, over the component so the leaders cross its outlines. Each one carries a
+      hit area covering its name and leader, so the whole annotation answers to the pointer and
+      not just the hairlines. */}
+
+  {/* Accordion.Root — a flex column with no edge of its own, so its region is the one thing the
+      drawing has to supply: the box the items sit in, well clear of them so the two never read as
+      a double line. Its name sits under everything it holds. It wraps the rest, which is why it
+      comes first — every region below is inside it and takes the pointer first. */}
+  <g class="anatomy__annot" style="--delay: 130ms; --len: 14">
+    <rect class="anatomy__hit" x="186" y="182" width="104" height="30"></rect>
+    <rect class="anatomy__part" x="139.5" y="11.5" width="197" height="173" rx="14"></rect>
+    <line class="anatomy__leader" x1="238" y1="198.5" x2="238" y2="184.5"></line>
+    <text class="anatomy__label" x="238" y="208" text-anchor="middle">Accordion.Root</text>
+  </g>
+
+  {/* Accordion.Item — a card with a border of its own, so the leader stops at that border and the
+      highlight is the border, traced over the item's own. */}
+  <g class="anatomy__annot" style="--delay: 180ms; --len: 19">
+    <rect class="anatomy__hit" x="25" y="143" width="127" height="18"></rect>
+    <rect class="anatomy__edge" x="148.5" y="126.5" width="179" height="49" rx="8"></rect>
+    <line class="anatomy__leader" x1="129.5" y1="151.5" x2="148.5" y2="151.5"></line>
+    <text class="anatomy__label" x="121.5" y="155" text-anchor="end">Accordion.Item</text>
+  </g>
+
+  {/* Accordion.Header — the open item's row, in through the right edge */}
+  <g class="anatomy__annot" style="--delay: 230ms; --len: 25">
+    <rect class="anatomy__hit" x="319" y="22" width="193" height="18"></rect>
+    <rect class="anatomy__part" x="154.5" y="26.5" width="167" height="37" rx="6"></rect>
+    <line class="anatomy__leader" x1="346.5" y1="30.5" x2="321.5" y2="30.5"></line>
+    <text class="anatomy__label" x="354.5" y="34">Accordion.Header</text>
+  </g>
+
+  {/* Accordion.Trigger — the same rectangle on the closed item, where nothing is nested inside it
+      but the region itself. After Accordion.Item, whose border it sits within. */}
+  <g class="anatomy__annot" style="--delay: 280ms; --len: 25">
+    <rect class="anatomy__hit" x="319" y="143" width="193" height="18"></rect>
+    <rect class="anatomy__part" x="154.5" y="132.5" width="167" height="37" rx="6"></rect>
+    <line class="anatomy__leader" x1="346.5" y1="151.5" x2="321.5" y2="151.5"></line>
+    <text class="anatomy__label" x="354.5" y="155">Accordion.Trigger</text>
+  </g>
+
+  {/* Accordion.Icon — in from the left, through the root, the card and the header, on to the icon
+      at the start of the row. After the header, so the icon takes the pointer inside it. */}
+  <g class="anatomy__annot" style="--delay: 330ms; --len: 33">
+    <rect class="anatomy__hit" x="25" y="37" width="140" height="18"></rect>
+    <rect class="anatomy__part" x="162.5" y="34.5" width="21" height="21" rx="5"></rect>
+    <line class="anatomy__leader" x1="129.5" y1="45.5" x2="162.5" y2="45.5"></line>
+    <text class="anatomy__label" x="121.5" y="49" text-anchor="end">Accordion.Icon</text>
+  </g>
+
+  {/* Accordion.Panel — the band below the row, the whole of what opens and closes. On the left,
+      so its name and its contents' name are not stacked on one side of a 48px band. */}
+  <g class="anatomy__annot" style="--delay: 380ms; --len: 25">
+    <rect class="anatomy__hit" x="19" y="82" width="138" height="18"></rect>
+    <rect class="anatomy__part" x="154.5" y="74.5" width="167" height="37" rx="6"></rect>
+    <line class="anatomy__leader" x1="129.5" y1="90.5" x2="154.5" y2="90.5"></line>
+    <text class="anatomy__label" x="121.5" y="94" text-anchor="end">Accordion.Panel</text>
+  </g>
+
+  {/* Accordion.PanelContent — the padded box inside the panel. After it, so the inner region
+      takes the pointer. */}
+  <g class="anatomy__annot" style="--delay: 430ms; --len: 34">
+    <rect class="anatomy__hit" x="310" y="87" width="202" height="18"></rect>
+    <rect class="anatomy__part" x="163.5" y="80.5" width="149" height="21" rx="4"></rect>
+    <line class="anatomy__leader" x1="346.5" y1="95.5" x2="312.5" y2="95.5"></line>
+    <text class="anatomy__label" x="354.5" y="99">Accordion.PanelContent</text>
+  </g>
+</AnatomyFigure>

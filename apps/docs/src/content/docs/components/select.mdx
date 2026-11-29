@@ -4,7 +4,8 @@ description: A form control for choosing a predefined value from a dropdown list
 ---
 
 import { GeneralDemo, DisabledDemo, GroupedDemo } from '../../../components/SelectShowcase';
-import PropsTable from '../../../components/PropsTable.astro';
+import PropsList from '../../../components/PropsList.astro';
+import SelectAnatomy from '../../../components/SelectAnatomy.astro';
 
 A form control for choosing a predefined value from a dropdown list.
 
@@ -26,10 +27,12 @@ import { Select } from '@ontoui/react';
 
 ## Anatomy
 
+<SelectAnatomy />
+
 | Part                | Description                                                        |
 | ------------------- | ------------------------------------------------------------------ |
 | `Select.Root`       | Groups all parts of the select.                                    |
-| `Select.Label`      | An accessible label associated with the trigger.                   |
+| `Select.Label`      | The label shown alongside the trigger.                             |
 | `Select.Trigger`    | A button that opens the select popup and shows the selected value. |
 | `Select.Popup`      | A container for the select items.                                  |
 | `Select.Item`       | An individual selectable option.                                   |
@@ -90,32 +93,32 @@ import { Select } from '@ontoui/react';
 
 ### `Select.Root`
 
-<PropsTable component="Select" name="Select.Root" />
+<PropsList component="Select" name="Select.Root" />
 
 ### `Select.Label`
 
-<PropsTable component="Select" name="Select.Label" />
+<PropsList component="Select" name="Select.Label" />
 
 ### `Select.Trigger`
 
-<PropsTable component="Select" name="Select.Trigger" />
+<PropsList component="Select" name="Select.Trigger" />
 
 ### `Select.Popup`
 
-<PropsTable component="Select" name="Select.Popup" />
+<PropsList component="Select" name="Select.Popup" />
 
 ### `Select.Item`
 
-<PropsTable component="Select" name="Select.Item" />
+<PropsList component="Select" name="Select.Item" />
 
 ### `Select.Group`
 
-<PropsTable component="Select" name="Select.Group" />
+<PropsList component="Select" name="Select.Group" />
 
 ### `Select.GroupLabel`
 
-<PropsTable component="Select" name="Select.GroupLabel" />
+<PropsList component="Select" name="Select.GroupLabel" />
 
 ### `Select.Separator`
 
-<PropsTable component="Select" name="Select.Separator" />
+<PropsList component="Select" name="Select.Separator" />

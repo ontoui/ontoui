@@ -54,7 +54,7 @@ export const IconDemo: FC = () => (
 export const IconOnlyDemo: FC = () => (
   <Demo>
     {variants.map((v) => (
-      <Button.Root key={v} variant={v} aria-label="Add item">
+      <Button.Root key={v} variant={v}>
         <Button.Icon>
           <PlusIcon />
         </Button.Icon>

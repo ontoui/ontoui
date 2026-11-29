@@ -6,7 +6,7 @@ description: Install OntoUI and add it to your React project.
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 OntoUI is a React component library built on top of [Base UI](https://base-ui.com).
-It provides accessible components styled with CSS Modules.
+It provides components styled with CSS Modules.
 
 ## Requirements
 
@@ -27,8 +27,11 @@ It provides accessible components styled with CSS Modules.
 Add this once in your app entry point (e.g. `main.tsx`, `layout.tsx`, or `_app.tsx`):
 
 ```ts
-import '@ontoui/react/styles';
+import '@ontoui/react/styles.css';
 ```
+
+That one file carries the styles for every component. Each part also takes a `className`, so
+you can restyle it with your own CSS.
 
 ## Use a component
 

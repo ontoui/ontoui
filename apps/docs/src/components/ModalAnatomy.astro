@@ -1,0 +1,199 @@
+---
+/**
+ * The Modal anatomy diagram: the trigger, and the panel that opens over the page, both at the
+ * size they really render — the 110×36 button, the panel 384 wide by 182 tall with its own 24px
+ * padding, an 18px title, a description that wraps onto a second line and a 36px close button —
+ * with a short leader running in to each of the six parts, so the names in the table below can be
+ * found on the component itself.
+ *
+ * Both are drawn because both are on screen at once: the trigger stays in the page while the panel
+ * floats over it. They are stacked and left-aligned here only so the names can reach them; in a
+ * real page the panel is centred in the viewport and has no alignment with the trigger at all.
+ *
+ * `Modal.Root` draws nothing — it is a context provider, with no element of its own — so its
+ * region is the one mark in the drawing that is not around something rendered. It stands for what
+ * Root coordinates, which is what the code sample above the diagram shows inside it: the trigger
+ * and the panel. In the document itself the panel is not even under Root, having gone through a
+ * portal to the end of `<body>`; the region is about the markup, not the DOM.
+ *
+ * The backdrop is not drawn. It covers the whole viewport, so at 1:1 beside a 384px panel it
+ * would either fill the canvas or be shown at a size it never has, and it is not a part the
+ * table names — `Modal.Panel` renders it.
+ *
+ * `Modal.Title` and `Modal.Description` are stacked 4px apart and both span the panel's content
+ * width, so they share two edges and nearly a third; they are marked only while pointed at, and
+ * what tells them apart until then is where their leaders land. The panel, the trigger and the
+ * close button draw shapes of their own, so their lines are laid on those.
+ *
+ * Every leader comes in from the left. The panel takes 384 of the 548 units the content column
+ * allows, which leaves one side for six names — they are stacked at the height of the part each
+ * one points at, and the root's name sits under everything it holds. The three leaders into the
+ * panel run longer than the rest because the 24px of padding they cross is inside the border.
+ *
+ * Each annotation carries its own `--delay` (when it arrives in the reveal) and `--len` (how long
+ * its leader is, for the draw). The order is the order the parts nest in — the root, then the
+ * trigger and the panel, then what is inside the panel — so the drawing assembles itself from the
+ * outside in, and a region drawn later takes the pointer first.
+ *
+ * The frame, the motion and the marks are in `AnatomyFigure.astro` and `styles/anatomy.css`.
+ */
+import AnatomyFigure from './AnatomyFigure.astro';
+---
+
+<AnatomyFigure
+  name="modal"
+  viewBox="0 0 548 316"
+  desc={`A button labelled "Open modal", and below it the dialog it opens: a card holding the
+    heading "Modal title", two lines of description and a Close button. Labels point to its six
+    parts: Modal.Root around both, Modal.Trigger the button, Modal.Panel the card, and
+    Modal.Title, Modal.Description and Modal.Close its contents.`}
+>
+  {/* The trigger, where it sits in the page. One neutral ramp throughout, so the primary
+      button's fill is drawn as the component's own surface and outline: the diagram is a map of
+      the parts, not a swatch of the component's color. */}
+  <g class="anatomy__component">
+    <rect
+      x="148.5"
+      y="19.5"
+      width="109"
+      height="35"
+      rx="10"
+      fill="#ffffff"
+      stroke="#e5e7eb"></rect>
+
+    <text
+      x="163"
+      y="42.5"
+      textLength="80"
+      lengthAdjust="spacing"
+      fill="#131727"
+      font-size="14"
+      font-weight="500">Open modal</text
+    >
+  </g>
+
+  {/* The panel, arriving just behind the trigger */}
+  <g class="anatomy__component" style="--delay: 70ms">
+    <rect
+      x="148.5"
+      y="85.5"
+      width="383"
+      height="181"
+      rx="8"
+      fill="#ffffff"
+      stroke="#e5e7eb"></rect>
+
+    <text
+      x="172"
+      y="124"
+      textLength="90"
+      lengthAdjust="spacing"
+      fill="#131727"
+      font-size="18"
+      font-weight="700">Modal title</text
+    >
+
+    {/* The description, at the width it wraps at: the panel's 336px of content is exactly where
+        this sentence breaks, and a second line is what makes the panel 182 tall. A step quieter
+        than the heading, the way the component sets it. */}
+    <text
+      x="172"
+      y="153.5"
+      textLength="318"
+      lengthAdjust="spacing"
+      fill="#131727"
+      fill-opacity="0.65"
+      font-size="16">This is a modal dialog. Press Escape or click</text
+    >
+    <text
+      x="172"
+      y="177.5"
+      textLength="154"
+      lengthAdjust="spacing"
+      fill="#131727"
+      fill-opacity="0.65"
+      font-size="16">the button to close it.</text
+    >
+
+    {/* The close button, secondary: a wash rather than an outline, which is enough to read as a
+        button and leaves the panel the only outline inside the panel. */}
+    <rect
+      x="172"
+      y="207"
+      width="67"
+      height="36"
+      rx="10"
+      fill="#131727"
+      fill-opacity="0.07"></rect>
+
+    <text
+      x="187"
+      y="230.5"
+      textLength="37"
+      lengthAdjust="spacing"
+      fill="#131727"
+      font-size="14"
+      font-weight="500">Close</text
+    >
+  </g>
+
+  {/* The annotations, over the component so the leaders cross its outlines. Each one carries a
+      hit area covering its name and leader, so the whole annotation answers to the pointer and
+      not just the hairlines. */}
+
+  {/* Modal.Root — no element of its own, so the region is the drawing's own: the box holding the
+      trigger and the panel, standing well clear of both so the two never read as one line. Its
+      name sits under everything it holds. It comes first: every region below is inside it and
+      takes the pointer first. */}
+  <g class="anatomy__annot" style="--delay: 130ms; --len: 15">
+    <rect class="anatomy__hit" x="300" y="272" width="80" height="32"></rect>
+    <rect class="anatomy__part" x="141.5" y="12.5" width="397" height="261" rx="14"></rect>
+    <line class="anatomy__leader" x1="340" y1="288.5" x2="340" y2="273.5"></line>
+    <text class="anatomy__label" x="340" y="298" text-anchor="middle">Modal.Root</text>
+  </g>
+
+  {/* Modal.Trigger — a button with an outline of its own, so the leader stops at that outline and
+      the highlight is the outline, traced over the component's own. */}
+  <g class="anatomy__annot" style="--delay: 190ms; --len: 14">
+    <rect class="anatomy__hit" x="36" y="29" width="114" height="18"></rect>
+    <rect class="anatomy__edge" x="148.5" y="19.5" width="109" height="35" rx="10"></rect>
+    <line class="anatomy__leader" x1="134.5" y1="37.5" x2="148.5" y2="37.5"></line>
+    <text class="anatomy__label" x="126.5" y="41" text-anchor="end">Modal.Trigger</text>
+  </g>
+
+  {/* Modal.Panel — the same again on the card. In at the one band of its left edge with nothing
+      behind it: between the description and the close button, clear of both their leaders. */}
+  <g class="anatomy__annot" style="--delay: 250ms; --len: 14">
+    <rect class="anatomy__hit" x="50" y="187" width="100" height="18"></rect>
+    <rect class="anatomy__edge" x="148.5" y="85.5" width="383" height="181" rx="8"></rect>
+    <line class="anatomy__leader" x1="134.5" y1="195.5" x2="148.5" y2="195.5"></line>
+    <text class="anatomy__label" x="126.5" y="199" text-anchor="end">Modal.Panel</text>
+  </g>
+
+  {/* Modal.Title — in through the panel's border and its padding, on to the heading's own block,
+      which spans the content width rather than the words. Held a couple of units clear of them
+      sideways, so the line never sits on a glyph, and left at the block's own height, which is
+      what keeps the 4px between this and the description below. */}
+  <g class="anatomy__annot" style="--delay: 310ms; --len: 35">
+    <rect class="anatomy__hit" x="50" y="108" width="121" height="18"></rect>
+    <rect class="anatomy__edge" x="169.5" y="102.5" width="341" height="28" rx="5"></rect>
+    <line class="anatomy__leader" x1="134.5" y1="116.5" x2="169.5" y2="116.5"></line>
+    <text class="anatomy__label" x="126.5" y="120" text-anchor="end">Modal.Title</text>
+  </g>
+
+  {/* Modal.Description — the block below it, both lines of it */}
+  <g class="anatomy__annot" style="--delay: 370ms; --len: 35">
+    <rect class="anatomy__hit" x="9" y="150" width="162" height="18"></rect>
+    <rect class="anatomy__edge" x="169.5" y="134.5" width="341" height="48" rx="5"></rect>
+    <line class="anatomy__leader" x1="134.5" y1="158.5" x2="169.5" y2="158.5"></line>
+    <text class="anatomy__label" x="126.5" y="162" text-anchor="end">Modal.Description</text>
+  </g>
+
+  {/* Modal.Close — a button again, so its line is laid just inside the wash it is drawn as */}
+  <g class="anatomy__annot" style="--delay: 430ms; --len: 38">
+    <rect class="anatomy__hit" x="50" y="217" width="124" height="18"></rect>
+    <rect class="anatomy__edge" x="172.5" y="207.5" width="66" height="35" rx="9.5"></rect>
+    <line class="anatomy__leader" x1="134.5" y1="225.5" x2="172.5" y2="225.5"></line>
+    <text class="anatomy__label" x="126.5" y="229" text-anchor="end">Modal.Close</text>
+  </g>
+</AnatomyFigure>

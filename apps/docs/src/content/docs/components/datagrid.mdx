@@ -1,16 +1,38 @@
 ---
 title: DataGrid
-description: A table component for displaying tabular data with sorting, striped rows, and row click support.
+description: A table component for displaying tabular data with sorting, row selection, resizable columns, reorderable and expandable rows, inline cell editing, striped rows, and row click support.
 ---
 
 import {
   GeneralDemo,
+  SortableDemo,
+  DefaultSortingDemo,
+  ControlledSortingDemo,
+  SelectableDemo,
+  ControlledSelectionDemo,
+  ResizableDemo,
+  ControlledColumnSizingDemo,
+  ReorderableDemo,
+  ControlledColumnOrderDemo,
+  ReorderableRowsDemo,
+  RowOrderAndSortingDemo,
+  ControlledRowOrderDemo,
+  ExpandableRowsDemo,
+  ExpandableSomeRowsDemo,
+  SingleExpandedDemo,
+  ControlledExpandedDemo,
+  EditableDemo,
+  EditorsDemo,
+  ValidationDemo,
+  CustomEditorDemo,
+  ControlledEditingDemo,
   StripedDemo,
   BorderedDemo,
+  StickyHeaderDemo,
   LoadingDemo,
   EmptyDemo,
 } from '../../../components/DataGridShowcase';
-import PropsTable from '../../../components/PropsTable.astro';
+import PropsList from '../../../components/PropsList.astro';
 
 A table component for displaying tabular data. Powered by [@tanstack/react-table](https://tanstack.com/table) under the hood.
 
@@ -40,6 +62,681 @@ const data: Person[] = [
 
 ## Examples
 
+### Sortable
+
+`sortable` turns every column header into a button that cycles its column through ascending,
+descending, and back to the order the data came in. The arrow beside the header shows which way
+the column is sorted, and the sorted column is tinted so the reason for the row order stays
+visible while reading across.
+
+Shift-click a second header to sort by it within the first; once more than one column is in the
+sort, each header is numbered with its place in it.
+
+<SortableDemo client:load />
+
+```tsx
+import { DataGrid } from '@ontoui/react';
+
+<DataGrid data={data} columns={columns} sortable />;
+```
+
+A single column opts out with `enableSorting: false` in its column definition:
+
+```tsx
+const columns: ColumnDef<Person, unknown>[] = [
+  { accessorKey: 'name', header: 'Name' },
+  { accessorKey: 'actions', header: 'Actions', enableSorting: false },
+];
+```
+
+### Starting sorted
+
+`defaultSorting` is the sort the grid opens with. It keeps its own sort state from there.
+
+<DefaultSortingDemo client:load />
+
+```tsx
+import { DataGrid } from '@ontoui/react';
+
+<DataGrid data={data} columns={columns} sortable defaultSorting={[{ id: 'tasks', desc: true }]} />;
+```
+
+### Controlled sorting
+
+Pass `sorting` along with `onSortingChange` to keep the sort in your own state — for reflecting it
+in the URL, sharing it with another control, or sending it to a server.
+
+<ControlledSortingDemo client:load />
+
+```tsx
+import { useState } from 'react';
+import { DataGrid } from '@ontoui/react';
+import type { SortingState } from '@tanstack/react-table';
+
+function People() {
+  const [sorting, setSorting] = useState<SortingState>([{ id: 'name', desc: false }]);
+
+  return (
+    <DataGrid
+      data={data}
+      columns={columns}
+      sortable
+      sorting={sorting}
+      onSortingChange={setSorting}
+    />
+  );
+}
+```
+
+When the rows are ordered somewhere else — by a database query, say — add `manualSorting`. The
+headers still report the sort and call `onSortingChange`, but the grid renders `data` in the order
+it was given instead of reordering it again.
+
+```tsx
+<DataGrid
+  data={rows}
+  columns={columns}
+  sortable
+  manualSorting
+  sorting={sorting}
+  onSortingChange={setSorting}
+/>
+```
+
+### Selectable rows
+
+`selectable` adds a leading column of checkboxes. The one in the header takes or clears every row,
+and shows as half-checked while only some are picked out. Shift-click a checkbox to reach every row
+between it and the last one toggled.
+
+Selection is held as a list of row ids. Pass `getRowId` to say what a row's id is — without it a
+row is only ever its position in `data`, so a refetch that reorders the rows moves the selection
+with the positions rather than with the rows.
+
+<SelectableDemo client:load />
+
+```tsx
+import { DataGrid } from '@ontoui/react';
+
+<DataGrid
+  data={data}
+  columns={columns}
+  selectable
+  getRowId={(person) => String(person.id)}
+  selectRowLabel={(row) => `Select ${row.original.name}`}
+/>;
+```
+
+Each checkbox needs a name of its own for screen readers. `selectRowLabel` gives it the row's, and
+`selectAllLabel` renames the header's; without them they read as "Select row" and "Select all
+rows".
+
+### Controlled selection
+
+Pass `selection` with `onSelectionChange` to hold the selected rows in your own state — for a
+bulk-action bar, say, or for sending the picked rows somewhere. The callback gets both the ids and
+the rows behind them, so neither has to be looked up again.
+
+<ControlledSelectionDemo client:load />
+
+```tsx
+import { useState } from 'react';
+import { DataGrid } from '@ontoui/react';
+
+function People() {
+  const [selection, setSelection] = useState<string[]>([]);
+
+  return (
+    <DataGrid
+      data={data}
+      columns={columns}
+      selectable
+      getRowId={(person) => String(person.id)}
+      selection={selection}
+      onSelectionChange={(ids, rows) => setSelection(ids)}
+    />
+  );
+}
+```
+
+### Resizable columns
+
+`resizable` puts a drag handle on the trailing edge of every column header. Drag it to set the
+column's width, or double-click it to put the column back to the width it was given.
+
+A resizable grid is laid out from its column widths rather than from its contents: it is as wide
+as its columns add up to, and scrolls sideways rather than stretching to fill its container. Give
+each column a `size` — and `minSize` and `maxSize` for the range a drag stays inside — in its
+column definition. Without one a column is 150px wide.
+
+Because of that, `style={{ width: 'fit-content', maxWidth: '100%' }}` usually suits a resizable
+grid better than a plain `width: 100%`: the frame hugs the columns while they fit inside it, and
+starts scrolling once they no longer do.
+
+<ResizableDemo client:load />
+
+```tsx
+import { DataGrid } from '@ontoui/react';
+
+const columns: ColumnDef<Person, unknown>[] = [
+  { accessorKey: 'name', header: 'Name', size: 220, minSize: 120 },
+  { accessorKey: 'tasks', header: 'Tasks', size: 120, minSize: 80, maxSize: 200 },
+  { accessorKey: 'status', header: 'Status', size: 160, minSize: 100, enableResizing: false },
+];
+
+<DataGrid
+  data={data}
+  columns={columns}
+  resizable
+  resizeColumnLabel={(header) => `Resize ${header.column.id}`}
+/>;
+```
+
+A handle is not only for dragging. Focus one and the arrow keys move the edge ten pixels at a
+time, fifty with <kbd>Shift</kbd> held, and <kbd>Home</kbd> puts the column back to its given
+width. Each handle needs a name of its own for screen readers — `resizeColumnLabel` gives it the
+column's; without it they all read as "Resize column".
+
+A single column opts out with `enableResizing: false` in its column definition.
+
+### Controlled column sizing
+
+Pass `columnSizing` with `onColumnSizingChange` to hold the widths in your own state — to keep
+them across visits, say. Widths are pixels, keyed by column id.
+
+`columnResizeMode="onEnd"` holds the columns still until the drag is released, and moves only the
+handle in the meantime. It is the cheaper of the two modes on a grid with a lot of rows in it; the
+default, `"onChange"`, has the columns follow the pointer.
+
+<ControlledColumnSizingDemo client:load />
+
+```tsx
+import { useState } from 'react';
+import { DataGrid } from '@ontoui/react';
+import type { ColumnSizingState } from '@tanstack/react-table';
+
+function People() {
+  const [columnSizing, setColumnSizing] = useState<ColumnSizingState>({ name: 240 });
+
+  return (
+    <DataGrid
+      data={data}
+      columns={columns}
+      resizable
+      columnResizeMode="onEnd"
+      columnSizing={columnSizing}
+      onColumnSizingChange={setColumnSizing}
+    />
+  );
+}
+```
+
+### Reorderable columns
+
+`reorderableColumns` lets a column be moved to a different place in the grid. Drag a header
+sideways and a line shows the edge the column will land against.
+
+Dragging is not a gesture a keyboard has, so every header also grows a grip in its leading edge,
+which appears when the header is hovered or the grip is tabbed to. The arrow keys move that
+column one place at a time, and <kbd>Home</kbd> and <kbd>End</kbd> send it to either end; each
+move is announced for screen readers. The grip sits in padding the header already had, so turning
+reordering on does not shift the headers off the cells beneath them.
+
+<ReorderableDemo client:load />
+
+```tsx
+import { DataGrid } from '@ontoui/react';
+
+<DataGrid
+  data={data}
+  columns={columns}
+  reorderableColumns
+  reorderColumnLabel={(header) => `Reorder ${header.column.id}`}
+/>;
+```
+
+Each grip needs a name of its own for screen readers — `reorderColumnLabel` gives it the column's;
+without it they all read as "Reorder column". Pointer dragging uses the browser's own drag and
+drop, which mice and trackpads have and touch does not; the grip's arrow keys work everywhere.
+
+### Controlled column order
+
+Pass `columnOrder` with `onColumnOrderChange` to hold the order in your own state — to save a
+reader's layout, say. The order is a list of column ids, and `defaultColumnOrder` starts a grid
+that keeps its own.
+
+<ControlledColumnOrderDemo client:load />
+
+```tsx
+import { useState } from 'react';
+import { DataGrid } from '@ontoui/react';
+
+function People() {
+  const [columnOrder, setColumnOrder] = useState<string[]>(['status', 'name', 'role', 'tasks']);
+
+  return (
+    <DataGrid
+      data={data}
+      columns={columns}
+      reorderableColumns
+      columnOrder={columnOrder}
+      onColumnOrderChange={setColumnOrder}
+    />
+  );
+}
+```
+
+### Reorderable rows
+
+`reorderableRows` adds a gutter of grips down the leading edge of the grid. Drag one and a line
+shows the edge the row will land against; the grip also takes the arrow keys to move its row one
+place at a time, with <kbd>Home</kbd> and <kbd>End</kbd> for either end. Each move is announced
+for screen readers.
+
+Row order is held as a list of row ids, so pass `getRowId` to say what a row's id is. Without it
+a row is only ever its position in `data`, and an order saved from one visit will not survive a
+refetch that returns the rows in a different sequence.
+
+<ReorderableRowsDemo client:load />
+
+```tsx
+import { DataGrid } from '@ontoui/react';
+
+<DataGrid
+  data={data}
+  columns={columns}
+  reorderableRows
+  getRowId={(person) => String(person.id)}
+  reorderRowLabel={(row) => `Reorder ${row.original.name}`}
+/>;
+```
+
+Each grip needs a name of its own for screen readers — `reorderRowLabel` gives it the row's;
+without it they all read as "Reorder row". As with columns, pointer dragging uses the browser's
+own drag and drop, which mice and trackpads have and touch does not; the grip's arrow keys work
+everywhere.
+
+Unlike a column header, a row is already something to click, to select and to read text out of,
+so only the grip starts a drag — the rest of the row keeps behaving as it did.
+
+### Rows and sorting
+
+A sort and a hand-set row order are two answers to the same question, and the sort wins: a row
+dragged into third place under a sort would be put straight back by it. So while any column is
+sorted the grips report themselves unavailable rather than taking a drag they cannot honour, and
+say why on hover.
+
+Both options can be on together. Clearing the sort — a third click on the header — hands the rows
+back in whatever order they were last arranged in.
+
+<RowOrderAndSortingDemo client:load />
+
+```tsx
+<DataGrid data={data} columns={columns} reorderableRows sortable getRowId={getRowId} />
+```
+
+### Controlled row order
+
+Pass `rowOrder` with `onRowOrderChange` to hold the order in your own state — to save it to a
+server, most often, since an order nobody keeps is one the reader sets again every visit. The
+callback gets both the ids and the rows behind them, so neither has to be looked up again.
+
+Rows the order says nothing about — ones that have arrived since it was set — keep the place
+`data` gave them and follow the ones it names.
+
+<ControlledRowOrderDemo client:load />
+
+```tsx
+import { useState } from 'react';
+import { DataGrid } from '@ontoui/react';
+
+function People() {
+  const [rowOrder, setRowOrder] = useState<string[]>([]);
+
+  return (
+    <DataGrid
+      data={data}
+      columns={columns}
+      reorderableRows
+      getRowId={(person) => String(person.id)}
+      rowOrder={rowOrder}
+      onRowOrderChange={(ids, rows) => setRowOrder(ids)}
+    />
+  );
+}
+```
+
+### Expandable rows
+
+Pass `renderExpanded` to give rows somewhere to open onto: whatever it returns is rendered in a
+panel of its own directly under the row, spanning the full width of the grid rather than sitting
+inside a column. That is the whole switch — there is no separate `expandable` prop, since a row
+cannot be opened onto nothing.
+
+The panel is an ordinary piece of React, so it can hold anything a cell cannot: a paragraph, a
+form, a chart, a second grid.
+
+<ExpandableRowsDemo client:load />
+
+```tsx
+import { DataGrid } from '@ontoui/react';
+
+<DataGrid
+  data={data}
+  columns={columns}
+  getRowId={(person) => String(person.id)}
+  renderExpanded={(row) => <PersonDetail person={row.original} />}
+  expandRowLabel={(row) => `Expand ${row.original.name}`}
+/>;
+```
+
+Which rows are open is held as a list of row ids, so pass `getRowId` to say what a row's id is.
+That is what lets a row stay open through a sort, through a drag into a new place, and through a
+refetch that returns the rows in a different sequence.
+
+Each chevron needs a name of its own for screen readers — `expandRowLabel` gives it the row's;
+without it they all read as "Expand row". The chevron carries `aria-expanded`, and points at its
+panel with `aria-controls` while the panel is there to point at.
+
+More than one row can be open at a time. Opening a row is not the same as clicking it, so the
+chevron keeps its click — and the key press behind it — to itself rather than letting either
+reach `onRowClick`.
+
+### Rows with nothing behind them
+
+Pass `getRowCanExpand` for a grid where only some rows have a panel. Rows it turns down keep their
+place in the gutter but show no chevron, so the columns still line up.
+
+<ExpandableSomeRowsDemo client:load />
+
+```tsx
+<DataGrid
+  data={data}
+  columns={columns}
+  getRowId={(person) => String(person.id)}
+  renderExpanded={(row) => <PersonDetail person={row.original} />}
+  getRowCanExpand={(row) => row.original.status === 'Active'}
+/>
+```
+
+### One row at a time
+
+Pass `expandMultiple={false}` to have opening a row shut whichever one was open before it. It
+suits a panel tall enough that two of them would push the rest of the grid off the screen.
+
+<SingleExpandedDemo client:load />
+
+```tsx
+<DataGrid
+  data={data}
+  columns={columns}
+  getRowId={(person) => String(person.id)}
+  renderExpanded={(row) => <PersonDetail person={row.original} />}
+  expandMultiple={false}
+/>
+```
+
+It governs what opening a row does, so a grid handed several open rows through `defaultExpanded`
+or `expanded` shows them all until someone opens the next one. That keeps it from quietly
+overruling a caller holding the state itself.
+
+### Controlled expansion
+
+Pass `expanded` with `onExpandedChange` to hold which rows are open in your own state — to open a
+row from elsewhere on the page, or to keep only one open at a time. The callback gets both the ids
+and the rows behind them, so neither has to be looked up again.
+
+<ControlledExpandedDemo client:load />
+
+```tsx
+import { useState } from 'react';
+import { DataGrid } from '@ontoui/react';
+
+function People() {
+  const [expanded, setExpanded] = useState<string[]>([]);
+
+  return (
+    <DataGrid
+      data={data}
+      columns={columns}
+      getRowId={(person) => String(person.id)}
+      expanded={expanded}
+      onExpandedChange={(ids, rows) => setExpanded(ids)}
+      renderExpanded={(row) => <PersonDetail person={row.original} />}
+    />
+  );
+}
+```
+
+### Editable cells
+
+A column opts its cells into editing through `meta.editable` — TanStack's own slot for whatever a
+table's host needs to hang off a column, so the columns you pass stay plain `ColumnDef`s. There is
+no grid-level switch: a column saying so is what puts editing in.
+
+The grid never writes to `data`. It reports what was edited and to what, and the rows stay yours.
+
+<EditableDemo client:load />
+
+```tsx
+import { useState } from 'react';
+import { DataGrid } from '@ontoui/react';
+
+const columns: ColumnDef<Person, unknown>[] = [
+  { accessorKey: 'name', header: 'Name', meta: { editable: true } },
+  { accessorKey: 'role', header: 'Role' },
+  { accessorKey: 'tasks', header: 'Tasks', meta: { editable: true } },
+];
+
+function People() {
+  const [data, setData] = useState(people);
+
+  return (
+    <DataGrid
+      data={data}
+      columns={columns}
+      getRowId={(person) => String(person.id)}
+      onCellValueChange={({ rowId, columnId, value }) =>
+        setData((rows) =>
+          rows.map((row) => (String(row.id) === rowId ? { ...row, [columnId]: value } : row)),
+        )
+      }
+    />
+  );
+}
+```
+
+Give the grid a `getRowId`. Which cell is open is held as a row id and a column id, so the editor
+stays with its row through a sort, a drag into a new place, and a refetch that reorders `data`.
+Without one a row is only ever its position in the array, the same caveat selection has.
+
+An editable cell is a tab stop of its own — that is the whole of the focus model, so a grid with
+one editable column adds one stop per row and nothing else changes. The cell under the pointer is
+tinted, so which cells open is visible before anything is clicked; clicking one picks it out and
+rings it without opening it, so the pointer can land on a cell without committing anyone to
+changing it. The cell carries a hint for screen readers, since nothing about it otherwise says it
+can be opened; `editCellHint` rewords it.
+
+| Action                                           | What it does                                                    |
+| ------------------------------------------------ | --------------------------------------------------------------- |
+| Hover                                            | Tints the cell, to say it is one of the ones that opens         |
+| Click                                            | Picks the cell out and rings it                                 |
+| Double-click                                     | Opens the cell                                                  |
+| <kbd>Enter</kbd> or <kbd>F2</kbd>                | Opens the picked-out cell, keeping its value                    |
+| Any character                                    | Opens it with that character in place of the value              |
+| <kbd>Enter</kbd>                                 | Commits and puts the ring back on the cell                      |
+| <kbd>Esc</kbd>                                   | Drops the draft and puts the ring back on the cell              |
+| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Commits and moves to the next editable cell, without opening it |
+
+Clicking away commits too. Only one cell edits at a time: opening another commits the one that is
+open, or leaves it open where its draft has been turned down.
+
+An editable cell keeps <kbd>Enter</kbd>, <kbd>Esc</kbd>, <kbd>Tab</kbd> and <kbd>Space</kbd> to
+itself, so none of them reaches `onRowClick`. A plain click still does — which means a
+double-click on a cell fires `onRowClick` twice before the editor opens, if the grid has both.
+
+`onCellValueChange` fires on commit, and only when the value actually changed. It hands back one
+object — `row`, `rowId`, `columnId`, `value` and `previousValue` — so nothing has to be looked up
+again. `value` is `unknown`, since it spans every column; narrow it on `columnId`.
+
+For a grid where only some of an editable column's cells can be opened — a total that is worked
+out rather than typed in, a row that is locked — pass `getCellCanEdit`. It refines the column's
+`editable` and cannot turn a cell on that the column leaves off.
+
+```tsx
+<DataGrid
+  data={data}
+  columns={columns}
+  getCellCanEdit={(cell) => cell.row.original.status === 'Active'}
+  onCellValueChange={apply}
+/>
+```
+
+### Editors
+
+`meta.editor` says which editor opens. Without it a cell opens onto a text field.
+
+<EditorsDemo client:load />
+
+```tsx
+const columns: ColumnDef<Person, unknown>[] = [
+  { accessorKey: 'name', header: 'Name', meta: { editable: true } },
+  {
+    accessorKey: 'role',
+    header: 'Role',
+    meta: {
+      editable: true,
+      editor: {
+        type: 'select',
+        options: [
+          { value: 'Engineer', label: 'Engineer' },
+          { value: 'Designer', label: 'Designer' },
+        ],
+      },
+    },
+  },
+  {
+    accessorKey: 'tasks',
+    header: 'Tasks',
+    meta: { editable: true, editor: { type: 'number', min: 0, max: 99 } },
+  },
+];
+```
+
+The number editor takes `min`, `max`, `step` and `format` — `Intl.NumberFormat` options — and
+hands back a number, or `null` once the field is cleared. The arrow keys step the value rather
+than reaching the grid.
+
+The select editor opens its list the moment the cell does, and a pick commits on the spot: there
+is nothing else to do in a select. The first <kbd>Esc</kbd> shuts the list, the second ends the
+edit.
+
+Either way the editor is named after its column header for screen readers, so a cell that has no
+name of its own still announces which column it belongs to.
+
+### Validation
+
+`meta.validate` returns a message to turn a draft down, or `undefined` to let it through. It runs
+on commit and is synchronous. While a draft is refused the editor stays open holding the message,
+and <kbd>Enter</kbd> and <kbd>Tab</kbd> do nothing; <kbd>Esc</kbd> and clicking away drop it.
+
+<ValidationDemo client:load />
+
+```tsx
+const columns: ColumnDef<Person, unknown>[] = [
+  {
+    accessorKey: 'name',
+    header: 'Name',
+    meta: {
+      editable: true,
+      validate: (value) =>
+        typeof value === 'string' && value.trim() === '' ? 'Name is required' : undefined,
+    },
+  },
+];
+```
+
+`columns` is typed `ColumnDef<Person, unknown>[]`, so `value` arrives as `unknown` and is narrowed
+above. `createColumnHelper` from `@tanstack/react-table` types it per column if you would rather
+not.
+
+### Custom editor
+
+Pass a component as `meta.editor` for anything the three built-in editors do not cover. It is a
+component rather than a render function so it can hold state and use hooks of its own.
+
+<CustomEditorDemo client:load />
+
+```tsx
+import type { DataGridEditorProps } from '@ontoui/react';
+
+function TasksSlider({ value, onChange, commit }: DataGridEditorProps<Person, unknown>) {
+  return (
+    <input
+      type="range"
+      min={0}
+      max={40}
+      autoFocus
+      value={typeof value === 'number' ? value : 0}
+      onChange={(event) => onChange(Number(event.target.value))}
+      onKeyUp={(event) => event.key === 'Enter' && commit()}
+    />
+  );
+}
+
+const columns: ColumnDef<Person, unknown>[] = [
+  { accessorKey: 'tasks', header: 'Tasks', meta: { editable: true, editor: TasksSlider } },
+];
+```
+
+It is handed the draft as `value` with `onChange` to move it along, `commit` and `cancel` to end
+the session — `commit(next)` with a value, or `commit()` with whatever the draft currently is —
+`error` for the message `validate` returned, `typed` for the character that opened the cell, and
+the `row`, `column` and `cell` it belongs to. The grid focuses the first focusable element inside
+the cell on open, so an editor that wants focus somewhere else takes it itself.
+
+`commit` still goes through `validate`, so a custom editor gets the same refusals as a built-in
+one.
+
+### Controlled editing
+
+Pass `editing` with `onEditingChange` to hold which cell is open in your own state — to open one
+from elsewhere on the page, or to keep the grid from opening one at all. It is a `{ rowId,
+columnId }`, or `null` for none.
+
+<ControlledEditingDemo client:load />
+
+```tsx
+import { useState } from 'react';
+import { DataGrid } from '@ontoui/react';
+import type { DataGridCellPosition } from '@ontoui/react';
+
+function People() {
+  const [editing, setEditing] = useState<DataGridCellPosition | null>(null);
+
+  return (
+    <>
+      <Button.Root onClick={() => setEditing({ rowId: '1', columnId: 'name' })}>
+        Edit the first name
+      </Button.Root>
+      <DataGrid
+        data={data}
+        columns={columns}
+        getRowId={(person) => String(person.id)}
+        editing={editing}
+        onEditingChange={setEditing}
+        onCellValueChange={apply}
+      />
+    </>
+  );
+}
+```
+
+Setting it to `null`, or to another cell, from outside drops the draft without reporting it — the
+caller never saw that draft. A position naming a cell that is gone, or one no column lets be
+edited, shows no editor. `defaultEditing` opens a cell on mount for a grid that keeps its own
+editing state.
+
 ### Striped
 
 Alternates background color on odd rows for easier scanning.
@@ -62,6 +759,19 @@ Adds vertical borders between columns.
 import { DataGrid } from '@ontoui/react';
 
 <DataGrid data={data} columns={columns} bordered />;
+```
+
+### Sticky header
+
+Pins the header to the top of the grid while the rows scroll under it. Give the grid a height for
+the rows to scroll within.
+
+<StickyHeaderDemo client:load />
+
+```tsx
+import { DataGrid } from '@ontoui/react';
+
+<DataGrid data={data} columns={columns} stickyHeader style={{ maxHeight: 180 }} />;
 ```
 
 ### Loading
@@ -90,4 +800,35 @@ import { DataGrid } from '@ontoui/react';
 
 ## API Reference
 
-<PropsTable component="DataGrid" />
+<PropsList component="DataGrid" />
+
+### Column meta
+
+Editing config lives on a column definition's `meta`, typed by a module augmentation the package
+ships — so `meta: { editable: true }` type-checks in a plain `ColumnDef` with nothing imported.
+`DataGridColumnMeta` is exported for anyone who would rather be explicit.
+
+| Property   | Type                                  | Description                                                                            |
+| ---------- | ------------------------------------- | -------------------------------------------------------------------------------------- |
+| `editable` | `boolean`                             | Lets the column's cells be edited in place.                                            |
+| `editor`   | `DataGridEditor`                      | Which editor opens. A text field without it.                                           |
+| `validate` | `(value, row) => string \| undefined` | Returns a message to turn a draft down; the editor stays open showing it. Synchronous. |
+
+`DataGridEditor` is one of `{ type: 'text' }`, `{ type: 'number', min?, max?, step?, format? }`,
+`{ type: 'select', options }`, or a component taking `DataGridEditorProps`.
+
+### Editor props
+
+What a custom editor is handed.
+
+| Property   | Type                       | Description                                                                                 |
+| ---------- | -------------------------- | ------------------------------------------------------------------------------------------- |
+| `value`    | `TValue`                   | The draft. Starts as the cell's value, or as `typed`, and follows `onChange`.               |
+| `onChange` | `(value: TValue) => void`  | Moves the draft along.                                                                      |
+| `commit`   | `(value?: TValue) => void` | Ends the edit with `value`, or with the draft without it — unless `validate` turns it down. |
+| `cancel`   | `() => void`               | Ends the edit and drops the draft.                                                          |
+| `error`    | `string \| undefined`      | The message `validate` returned for the current draft.                                      |
+| `typed`    | `string \| undefined`      | The printable key that opened the editor.                                                   |
+| `row`      | `Row<TData>`               | The row being edited.                                                                       |
+| `column`   | `Column<TData, TValue>`    | The column being edited.                                                                    |
+| `cell`     | `Cell<TData, TValue>`      | The cell being edited.                                                                      |

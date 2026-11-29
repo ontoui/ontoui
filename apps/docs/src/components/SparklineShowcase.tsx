@@ -6,13 +6,13 @@ import { Demo } from './Demo';
 const sentence: CSSProperties = {
   fontSize: '15px',
   lineHeight: 1.7,
-  color: '#374151',
+  color: '#131727',
   maxWidth: '46ch',
 };
 
 const hint: CSSProperties = {
   fontSize: '13px',
-  color: '#6b7280',
+  color: '#6d7180',
 };
 
 const card: CSSProperties = {
@@ -27,13 +27,13 @@ const card: CSSProperties = {
 
 const cardLabel: CSSProperties = {
   fontSize: '13px',
-  color: '#6b7280',
+  color: '#6d7180',
 };
 
 const cardValue: CSSProperties = {
   fontSize: '24px',
   fontWeight: 600,
-  color: '#111827',
+  color: '#131727',
   fontVariantNumeric: 'tabular-nums',
 };
 
@@ -62,15 +62,15 @@ export const GeneralDemo: FC = () => (
 
 export const MarksDemo: FC = () => (
   <Demo gap={24}>
-    <Sparkline.Root data={requests} width={120} height={32} aria-label="Line">
+    <Sparkline.Root data={requests} width={120} height={32}>
       <Sparkline.Line />
     </Sparkline.Root>
-    <Sparkline.Root data={requests} width={120} height={32} aria-label="Area and line">
+    <Sparkline.Root data={requests} width={120} height={32}>
       <Sparkline.Area />
       <Sparkline.Line />
       <Sparkline.Spot />
     </Sparkline.Root>
-    <Sparkline.Root data={deploys} width={120} height={32} aria-label="Bars">
+    <Sparkline.Root data={deploys} width={120} height={32}>
       <Sparkline.Bars />
     </Sparkline.Root>
   </Demo>
@@ -93,7 +93,7 @@ export const CardDemo: FC = () => (
     <div style={card}>
       <span style={cardLabel}>Requests / week</span>
       <span style={cardValue}>52k</span>
-      <Sparkline.Root data={requests} width={148} height={36} aria-hidden>
+      <Sparkline.Root data={requests} width={148} height={36}>
         <Sparkline.Area />
         <Sparkline.Line />
         <Sparkline.Spot />
@@ -102,7 +102,7 @@ export const CardDemo: FC = () => (
     <div style={card}>
       <span style={cardLabel}>p95 latency</span>
       <span style={cardValue}>118 ms</span>
-      <Sparkline.Root data={latency} width={148} height={36} color="success" aria-hidden>
+      <Sparkline.Root data={latency} width={148} height={36} color="success">
         <Sparkline.Area />
         <Sparkline.Line />
         <Sparkline.Spot />

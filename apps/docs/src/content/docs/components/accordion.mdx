@@ -3,8 +3,14 @@ title: Accordion
 description: A set of collapsible panels with headings.
 ---
 
-import { GeneralDemo, MultipleDemo, DisabledDemo } from '../../../components/AccordionShowcase';
-import PropsTable from '../../../components/PropsTable.astro';
+import {
+  GeneralDemo,
+  IconDemo,
+  MultipleDemo,
+  DisabledDemo,
+} from '../../../components/AccordionShowcase';
+import PropsList from '../../../components/PropsList.astro';
+import AccordionAnatomy from '../../../components/AccordionAnatomy.astro';
 
 A set of collapsible panels with headings.
 
@@ -27,16 +33,45 @@ import { Accordion } from '@ontoui/react';
 
 ## Anatomy
 
+<AccordionAnatomy />
+
 | Part                     | Element    | Description                                             |
 | ------------------------ | ---------- | ------------------------------------------------------- |
 | `Accordion.Root`         | `<div>`    | Groups all accordion items.                             |
 | `Accordion.Item`         | `<div>`    | Groups a header with its corresponding panel.           |
 | `Accordion.Header`       | `<h3>`     | A heading that labels the corresponding panel.          |
 | `Accordion.Trigger`      | `<button>` | A button that opens and closes the corresponding panel. |
+| `Accordion.Icon`         | `<span>`   | A decorative icon slot inside the trigger.              |
 | `Accordion.Panel`        | `<div>`    | A collapsible panel with the accordion item contents.   |
 | `Accordion.PanelContent` | `<div>`    | Padded wrapper for the panel contents.                  |
 
 ## Examples
+
+### Icon
+
+Add an `Accordion.Icon` inside the trigger to place an icon next to the label. It renders wherever
+you put it, so it leads or trails the label depending on where you write it. Any icon works — an
+inline SVG or a component from your icon library.
+
+<IconDemo client:load />
+
+```tsx
+import { Accordion } from '@ontoui/react';
+
+<Accordion.Item value="shipping">
+  <Accordion.Header>
+    <Accordion.Trigger>
+      <Accordion.Icon>
+        <BoxIcon />
+      </Accordion.Icon>
+      Shipping
+    </Accordion.Trigger>
+  </Accordion.Header>
+  <Accordion.Panel>
+    <Accordion.PanelContent>Orders ship within two business days.</Accordion.PanelContent>
+  </Accordion.Panel>
+</Accordion.Item>;
+```
 
 ### Multiple panels open
 
@@ -82,24 +117,28 @@ import { Accordion } from '@ontoui/react';
 
 ### `Accordion.Root`
 
-<PropsTable component="Accordion" name="Accordion.Root" />
+<PropsList component="Accordion" name="Accordion.Root" />
 
 ### `Accordion.Item`
 
-<PropsTable component="Accordion" name="Accordion.Item" />
+<PropsList component="Accordion" name="Accordion.Item" />
 
 ### `Accordion.Header`
 
-<PropsTable component="Accordion" name="Accordion.Header" />
+<PropsList component="Accordion" name="Accordion.Header" />
 
 ### `Accordion.Trigger`
 
-<PropsTable component="Accordion" name="Accordion.Trigger" />
+<PropsList component="Accordion" name="Accordion.Trigger" />
+
+### `Accordion.Icon`
+
+<PropsList component="Accordion" name="Accordion.Icon" />
 
 ### `Accordion.Panel`
 
-<PropsTable component="Accordion" name="Accordion.Panel" />
+<PropsList component="Accordion" name="Accordion.Panel" />
 
 ### `Accordion.PanelContent`
 
-<PropsTable component="Accordion" name="Accordion.PanelContent" />
+<PropsList component="Accordion" name="Accordion.PanelContent" />

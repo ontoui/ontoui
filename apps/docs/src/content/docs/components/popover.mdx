@@ -1,12 +1,13 @@
 ---
 title: Popover
-description: An accessible popup anchored to a trigger button.
+description: A popup anchored to a trigger button.
 ---
 
 import { GeneralDemo, SideDemo } from '../../../components/PopoverShowcase';
-import PropsTable from '../../../components/PropsTable.astro';
+import PropsList from '../../../components/PropsList.astro';
+import PopoverAnatomy from '../../../components/PopoverAnatomy.astro';
 
-An accessible popup anchored to a trigger button.
+A popup anchored to a trigger button.
 
 <GeneralDemo client:load />
 
@@ -24,6 +25,8 @@ import { Popover } from '@ontoui/react';
 ```
 
 ## Anatomy
+
+<PopoverAnatomy />
 
 The `Popover` compound component is made up of the following parts:
 
@@ -60,24 +63,24 @@ import { Popover } from '@ontoui/react';
 
 ### `Popover.Root`
 
-<PropsTable component="Popover" name="Popover.Root" />
+<PropsList component="Popover" name="Popover.Root" />
 
 ### `Popover.Trigger`
 
-<PropsTable component="Popover" name="Popover.Trigger" />
+<PropsList component="Popover" name="Popover.Trigger" />
 
 ### `Popover.Popup`
 
-<PropsTable component="Popover" name="Popover.Popup" />
+<PropsList component="Popover" name="Popover.Popup" />
 
 ### `Popover.Title`
 
-<PropsTable component="Popover" name="Popover.Title" />
+<PropsList component="Popover" name="Popover.Title" />
 
 ### `Popover.Description`
 
-<PropsTable component="Popover" name="Popover.Description" />
+<PropsList component="Popover" name="Popover.Description" />
 
 ### `Popover.Close`
 
-<PropsTable component="Popover" name="Popover.Close" />
+<PropsList component="Popover" name="Popover.Close" />

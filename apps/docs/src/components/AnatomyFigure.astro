@@ -1,0 +1,65 @@
+---
+/**
+ * The frame every anatomy diagram is drawn in: the canvas, the description a screen reader gets
+ * instead of the drawing, and the one piece of script the reveal needs. A diagram hands this the
+ * `viewBox` it was drawn against and the drawing itself as children.
+ *
+ * Drawn at 1:1 — the viewBox height caps the rendered height, so a drawing keeps its own size and
+ * centres in whatever width the page gives it. Narrower than the drawing, it scales down as usual.
+ *
+ * What the marks inside look like is in `src/styles/anatomy.css`: global, because the drawing is
+ * written by the diagram that passes it in and Astro scopes it there, not here.
+ */
+interface Props {
+  /** The component the diagram is of, lowercased — `button`, `accordion`. Names the description. */
+  name: string;
+  viewBox: string;
+  /** The drawing in words, for a reader who cannot see it. */
+  desc: string;
+}
+
+const { name, viewBox, desc } = Astro.props;
+
+const descId = `${name}-anatomy-desc`;
+/* The height the drawing was laid out at, plus the padding around it. */
+const height = Number(viewBox.trim().split(/[\s,]+/)[3]);
+---
+
+<svg
+  class="anatomy"
+  viewBox={viewBox}
+  role="img"
+  aria-labelledby={descId}
+  style={`max-height: calc(${height}px + 4rem)`}
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <desc id={descId}>{desc}</desc>
+  <slot />
+</svg>
+
+{/* Inline, and next to the drawing it sets up: it has to run before the first paint, or the
+    finished diagram would flash and then hide itself to animate. Nothing is hidden until this
+    marks a drawing as animating, so without JavaScript — or with reduced motion asked for — the
+    diagram is simply there, assembled. Written to take every diagram on the page that it has not
+    already claimed, so more than one on a page costs nothing. */}
+<script is:inline>
+  (() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    for (const svg of document.querySelectorAll('svg.anatomy:not([data-animate])')) {
+      svg.dataset.animate = '';
+
+      new IntersectionObserver(
+        (entries, observer) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.dataset.revealed = '';
+            observer.unobserve(entry.target);
+          }
+        },
+        // Enough of the diagram in view that the reader is looking at it, not passing it.
+        { threshold: 0.4 }
+      ).observe(svg);
+    }
+  })();
+</script>

@@ -9,7 +9,7 @@ import {
   SizeDemo,
   ColorDemo,
 } from '../../../components/CircularProgressShowcase';
-import PropsTable from '../../../components/PropsTable.astro';
+import PropsList from '../../../components/PropsList.astro';
 
 The same task status as [Progress](/components/progress/), drawn as a ring. It takes a fixed
 square instead of a full-width row, which is what makes it the shape for a button, a card
@@ -31,13 +31,13 @@ import { CircularProgress } from '@ontoui/react';
 
 ## Anatomy
 
-| Part                         | Description                                                                      |
-| ---------------------------- | -------------------------------------------------------------------------------- |
-| `CircularProgress.Root`      | `<div role="progressbar">` — holds the value and the geometry, and announces it. |
-| `CircularProgress.Track`     | `<svg>` — the rail, and the canvas the indicator is drawn into.                  |
-| `CircularProgress.Indicator` | `<circle>` — the arc. Must sit inside the track.                                 |
-| `CircularProgress.Value`     | `<span>` — the value as text, centred in the ring.                               |
-| `CircularProgress.Label`     | `<span>` — names the task. Becomes the ring's accessible name.                   |
+| Part                         | Description                                                     |
+| ---------------------------- | --------------------------------------------------------------- |
+| `CircularProgress.Root`      | `<div>` — holds the value and the geometry.                     |
+| `CircularProgress.Track`     | `<svg>` — the rail, and the canvas the indicator is drawn into. |
+| `CircularProgress.Indicator` | `<circle>` — the arc. Must sit inside the track.                |
+| `CircularProgress.Value`     | `<span>` — the value as text, centred in the ring.              |
+| `CircularProgress.Label`     | `<span>` — names the task.                                      |
 
 The value is centred over the ring and the label sits beneath it, whatever order the parts are
 written in — the two share a grid cell with the ring rather than being positioned against it.
@@ -70,8 +70,8 @@ where `840 MB of 1,024 MB` does not — that belongs in a label beside the ring.
 
 ## Indeterminate
 
-`value={null}` says the task is running and its progress is unknown: the ring drops
-`aria-valuenow`, announces itself as indeterminate, and spins.
+`value={null}` says the task is running and its progress is unknown: the ring spins instead of
+showing an arc.
 
 <IndeterminateDemo client:load />
 
@@ -121,37 +121,31 @@ import { CircularProgress } from '@ontoui/react';
 <CircularProgress.Root value={88} color="warning">
 ```
 
-Color is decorative — a screen reader hears the same value at any tint. Keep the meaning in the
-label rather than in the color alone.
+Color is decorative. Keep the meaning in the label rather than in the color alone.
 
-## Accessibility
+## Motion
 
-- **`CircularProgress.Label` names the ring.** Without it, give `CircularProgress.Root` an
-  `aria-label` — this matters most for the spinner, which otherwise announces only that
-  something unnamed is in progress.
-- **The ring itself is `aria-hidden`.** It is a drawing of the value the root already announces.
-- **`CircularProgress.Value` is hidden from screen readers** for the same reason.
-- **Motion is reduced, not removed.** Under `prefers-reduced-motion: reduce` the spinner stops
-  turning and a quarter arc pulses in place — a still, empty ring would read as stalled.
+Motion is reduced, not removed. Under `prefers-reduced-motion: reduce` the spinner stops
+turning and a quarter arc pulses in place — a still, empty ring would read as stalled.
 
 ## API Reference
 
 ### `CircularProgress.Root`
 
-<PropsTable component="CircularProgress" name="CircularProgress.Root" />
+<PropsList component="CircularProgress" name="CircularProgress.Root" />
 
 ### `CircularProgress.Track`
 
-<PropsTable component="CircularProgress" name="CircularProgress.Track" />
+<PropsList component="CircularProgress" name="CircularProgress.Track" />
 
 ### `CircularProgress.Indicator`
 
-<PropsTable component="CircularProgress" name="CircularProgress.Indicator" />
+<PropsList component="CircularProgress" name="CircularProgress.Indicator" />
 
 ### `CircularProgress.Value`
 
-<PropsTable component="CircularProgress" name="CircularProgress.Value" />
+<PropsList component="CircularProgress" name="CircularProgress.Value" />
 
 ### `CircularProgress.Label`
 
-<PropsTable component="CircularProgress" name="CircularProgress.Label" />
+<PropsList component="CircularProgress" name="CircularProgress.Label" />

@@ -4,7 +4,8 @@ description: A dialog that opens on top of the entire page.
 ---
 
 import { GeneralDemo } from '../../../components/ModalShowcase';
-import PropsTable from '../../../components/PropsTable.astro';
+import PropsList from '../../../components/PropsList.astro';
+import ModalAnatomy from '../../../components/ModalAnatomy.astro';
 
 A modal dialog that renders on top of the page with a backdrop.
 
@@ -25,6 +26,8 @@ import { Modal } from '@ontoui/react';
 
 ## Anatomy
 
+<ModalAnatomy />
+
 The `Modal` compound component is made up of the following parts:
 
 | Part                | Description                                                                          |
@@ -40,24 +43,24 @@ The `Modal` compound component is made up of the following parts:
 
 ### `Modal.Root`
 
-<PropsTable component="Modal" name="Modal.Root" />
+<PropsList component="Modal" name="Modal.Root" />
 
 ### `Modal.Trigger`
 
-<PropsTable component="Modal" name="Modal.Trigger" />
+<PropsList component="Modal" name="Modal.Trigger" />
 
 ### `Modal.Panel`
 
-<PropsTable component="Modal" name="Modal.Panel" />
+<PropsList component="Modal" name="Modal.Panel" />
 
 ### `Modal.Title`
 
-<PropsTable component="Modal" name="Modal.Title" />
+<PropsList component="Modal" name="Modal.Title" />
 
 ### `Modal.Description`
 
-<PropsTable component="Modal" name="Modal.Description" />
+<PropsList component="Modal" name="Modal.Description" />
 
 ### `Modal.Close`
 
-<PropsTable component="Modal" name="Modal.Close" />
+<PropsList component="Modal" name="Modal.Close" />

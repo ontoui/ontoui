@@ -11,7 +11,8 @@ import {
   InvalidDemo,
   DisabledDemo,
 } from '../../../components/NumberFieldShowcase';
-import PropsTable from '../../../components/PropsTable.astro';
+import PropsList from '../../../components/PropsList.astro';
+import NumberFieldAnatomy from '../../../components/NumberFieldAnatomy.astro';
 
 A labeled numeric input with stepper buttons, formatting, and validation.
 
@@ -36,6 +37,8 @@ The input holds a number, not a string: `value`, `defaultValue`, and `onValueCha
 
 ## Anatomy
 
+<NumberFieldAnatomy />
+
 | Part                      | Description                                               |
 | ------------------------- | --------------------------------------------------------- |
 | `NumberField.Root`        | Container that groups all parts and holds the value       |
@@ -48,9 +51,8 @@ The input holds a number, not a string: `value`, `defaultValue`, and `onValueCha
 | `NumberField.Description` | Optional helper text displayed below the group            |
 | `NumberField.Error`       | Error message shown when the field is invalid             |
 
-`NumberField.Decrement` and `NumberField.Increment` are labelled "Decrease" and "Increase" and are
-kept out of the tab order — they duplicate what the arrow keys already do. Pass `aria-label` to
-translate them, and children to replace the default icons.
+`NumberField.Decrement` and `NumberField.Increment` are kept out of the tab order — they duplicate
+what the arrow keys already do. Pass children to replace the default icons.
 
 ## Examples
 
@@ -125,7 +127,7 @@ the real cursor, so the component draws a replacement one; Safari keeps its nati
 the pointer-lock notification shifts the layout there.
 
 Scrubbing is a pointer-only affordance. The arrow keys and the stepper buttons remain the
-accessible path to the same values, so never make a scrub area the only way to reach one.
+keyboard path to the same values, so never make a scrub area the only way to reach one.
 
 ### Invalid
 
@@ -178,36 +180,36 @@ import { NumberField } from '@ontoui/react';
 
 ### `NumberField.Root`
 
-<PropsTable component="NumberField" name="NumberField.Root" />
+<PropsList component="NumberField" name="NumberField.Root" />
 
 ### `NumberField.Label`
 
-<PropsTable component="NumberField" name="NumberField.Label" />
+<PropsList component="NumberField" name="NumberField.Label" />
 
 ### `NumberField.Group`
 
-<PropsTable component="NumberField" name="NumberField.Group" />
+<PropsList component="NumberField" name="NumberField.Group" />
 
 ### `NumberField.Decrement`
 
-<PropsTable component="NumberField" name="NumberField.Decrement" />
+<PropsList component="NumberField" name="NumberField.Decrement" />
 
 ### `NumberField.Input`
 
-<PropsTable component="NumberField" name="NumberField.Input" />
+<PropsList component="NumberField" name="NumberField.Input" />
 
 ### `NumberField.Increment`
 
-<PropsTable component="NumberField" name="NumberField.Increment" />
+<PropsList component="NumberField" name="NumberField.Increment" />
 
 ### `NumberField.ScrubArea`
 
-<PropsTable component="NumberField" name="NumberField.ScrubArea" />
+<PropsList component="NumberField" name="NumberField.ScrubArea" />
 
 ### `NumberField.Description`
 
-<PropsTable component="NumberField" name="NumberField.Description" />
+<PropsList component="NumberField" name="NumberField.Description" />
 
 ### `NumberField.Error`
 
-<PropsTable component="NumberField" name="NumberField.Error" />
+<PropsList component="NumberField" name="NumberField.Error" />

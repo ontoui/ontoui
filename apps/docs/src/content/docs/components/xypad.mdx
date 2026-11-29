@@ -4,7 +4,7 @@ description: A two-dimensional slider for setting a pair of values with one gest
 ---
 
 import { GeneralDemo, ShadowDemo, SnapDemo, DisabledDemo } from '../../../components/XYPadShowcase';
-import PropsTable from '../../../components/PropsTable.astro';
+import PropsList from '../../../components/PropsList.astro';
 
 A two-dimensional slider for setting a pair of values with one gesture — a focal point, a
 shadow offset, a filter pad.
@@ -29,7 +29,7 @@ import { XYPad } from '@ontoui/react';
 | Part            | Element    | Description                                                        |
 | --------------- | ---------- | ------------------------------------------------------------------ |
 | `XYPad.Root`    | `<div>`    | Groups all parts and holds the pad state.                          |
-| `XYPad.Label`   | `<div>`    | An accessible label associated with both axes.                     |
+| `XYPad.Label`   | `<div>`    | The label shown above the pad.                                     |
 | `XYPad.Value`   | `<output>` | Displays the current point as text.                                |
 | `XYPad.Control` | `<div>`    | The square, interactive surface. Sizes itself from its width.      |
 | `XYPad.Grid`    | `<div>`    | Optional decorative grid lines drawn across the surface.           |
@@ -50,8 +50,7 @@ by setting a width on `XYPad.Root`.
 EQ pad. Set `yDirection="down"` for values that map straight to a screen offset, such as a
 shadow, where `maxY` belongs at the bottom.
 
-`XYPad.Value` takes a render prop to format the point, and `XYPad.Thumb` takes `xLabel` and
-`yLabel` to name the axes for screen readers.
+`XYPad.Value` takes a render prop to format the point.
 
 <ShadowDemo client:load />
 
@@ -137,8 +136,8 @@ no form value.
 ## Keyboard
 
 `XYPad.Thumb` renders one range input per axis, so the pad has two tab stops and each value is
-announced and adjustable on its own. Both inputs answer to all four arrow keys — otherwise half
-the plane would be out of reach from whichever axis held focus.
+adjustable on its own. Both inputs answer to all four arrow keys — otherwise half the plane
+would be out of reach from whichever axis held focus.
 
 | Key                       | Action                                           |
 | ------------------------- | ------------------------------------------------ |
@@ -152,37 +151,28 @@ Arrow keys move the thumb in the direction pressed, so <kbd>↑</kbd> decreases 
 `yDirection` is `down`. Page Up and Page Down step the value itself and are unaffected by the
 direction.
 
-## Accessibility
-
-- **Always render `XYPad.Label`** — it names both axes. Each input's accessible name is the
-  pad label followed by its axis name, so a labelled pad announces "Shadow offset, Horizontal".
-- **Rename the axes** with `xLabel` and `yLabel` on `XYPad.Thumb` when "Horizontal" and
-  "Vertical" don't describe what the pad controls, or to translate them.
-- `XYPad.Grid` is decorative and hidden from assistive tech. Nothing about the value depends on
-  it, so a pad without one behaves identically.
-
 ## API Reference
 
 ### `XYPad.Root`
 
-<PropsTable component="XYPad" name="XYPad.Root" />
+<PropsList component="XYPad" name="XYPad.Root" />
 
 ### `XYPad.Label`
 
-<PropsTable component="XYPad" name="XYPad.Label" />
+<PropsList component="XYPad" name="XYPad.Label" />
 
 ### `XYPad.Value`
 
-<PropsTable component="XYPad" name="XYPad.Value" />
+<PropsList component="XYPad" name="XYPad.Value" />
 
 ### `XYPad.Control`
 
-<PropsTable component="XYPad" name="XYPad.Control" />
+<PropsList component="XYPad" name="XYPad.Control" />
 
 ### `XYPad.Grid`
 
-<PropsTable component="XYPad" name="XYPad.Grid" />
+<PropsList component="XYPad" name="XYPad.Grid" />
 
 ### `XYPad.Thumb`
 
-<PropsTable component="XYPad" name="XYPad.Thumb" />
+<PropsList component="XYPad" name="XYPad.Thumb" />

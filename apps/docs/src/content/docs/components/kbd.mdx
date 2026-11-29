@@ -11,7 +11,7 @@ import {
   InlineDemo,
   CustomKeyDemo,
 } from '../../../components/KbdShowcase';
-import PropsTable from '../../../components/PropsTable.astro';
+import PropsList from '../../../components/PropsList.astro';
 
 A visual representation of a keyboard key or shortcut.
 
@@ -27,16 +27,15 @@ import { Kbd } from '@ontoui/react';
 ```
 
 `name="mod"` is the portable primary modifier — it draws `⌘` on Apple platforms and `Ctrl`
-everywhere else, and announces itself in words to screen readers. Keys with nothing to translate,
-like `K`, are passed as children.
+everywhere else. Keys with nothing to translate, like `K`, are passed as children.
 
 ## Anatomy
 
-| Part            | Element  | Description                                                   |
-| --------------- | -------- | ------------------------------------------------------------- |
-| `Kbd.Root`      | `<kbd>`  | The shortcut container. Lays the keys out in a row.           |
-| `Kbd.Key`       | `<kbd>`  | A single key cap.                                             |
-| `Kbd.Separator` | `<span>` | A decorative joiner between keys. Hidden from screen readers. |
+| Part            | Element  | Description                                         |
+| --------------- | -------- | --------------------------------------------------- |
+| `Kbd.Root`      | `<kbd>`  | The shortcut container. Lays the keys out in a row. |
+| `Kbd.Key`       | `<kbd>`  | A single key cap.                                   |
+| `Kbd.Separator` | `<span>` | A decorative joiner between keys.                   |
 
 Nesting `Kbd.Key` inside `Kbd.Root` is the HTML-native way to mark up a key combination — the outer
 `<kbd>` is the shortcut, each inner `<kbd>` is one key of it.
@@ -48,9 +47,9 @@ handler yourself and keep the two in sync.
 
 ### Named keys
 
-Pass `name` for any key whose legend depends on the platform, or whose symbol reads badly out loud.
-Each name resolves to the right glyph and carries its spoken label with it, so `⌘⇧P` announces as
-"Command Shift P" rather than as a run of unnamed symbols.
+Pass `name` for any key whose legend depends on the platform. Each name resolves to the glyph for
+the platform the page is rendered on, so one shortcut reads as `⌘⇧P` on a Mac and `Ctrl Shift P`
+on Windows.
 
 <NamedKeysDemo client:load />
 
@@ -132,8 +131,7 @@ In a client-only app there is no flash — the first render already reads the re
 
 Keys sit next to each other with no separator by default. Add `Kbd.Separator` between them when the
 combination needs a joiner — `+` for keys pressed together, or a word like `then` for keys pressed
-in sequence. Separators are decorative and hidden from screen readers, so they never interrupt the
-spoken shortcut.
+in sequence.
 
 <SeparatorDemo client:load />
 
@@ -173,19 +171,17 @@ import { Kbd } from '@ontoui/react';
 </p>;
 ```
 
-### Naming an unlisted key
+### Unlisted keys
 
-Named keys label themselves, and plain letters read correctly on their own. A symbol that is neither
-— `` ` ``, `/`, `[` — has no spoken form, and `<kbd>` carries no ARIA role, so `aria-label` on it
-alone is not reliably exposed. Give the whole shortcut `role="img"` and `aria-label` instead; the
-pair makes it a single labelled object and supersedes the names of the keys inside it.
+`name` covers the keys whose legend changes across platforms. Everything else — letters, digits,
+and symbols such as `` ` ``, `/` and `[` — is passed as children and rendered as written.
 
 <CustomKeyDemo client:load />
 
 ```tsx
 import { Kbd } from '@ontoui/react';
 
-<Kbd.Root role="img" aria-label="Control Backtick">
+<Kbd.Root>
   <Kbd.Key name="ctrl" />
   <Kbd.Key>`</Kbd.Key>
 </Kbd.Root>;
@@ -195,12 +191,12 @@ import { Kbd } from '@ontoui/react';
 
 ### Kbd.Root
 
-<PropsTable component="Kbd" name="Kbd.Root" />
+<PropsList component="Kbd" name="Kbd.Root" />
 
 ### Kbd.Key
 
-<PropsTable component="Kbd" name="Kbd.Key" />
+<PropsList component="Kbd" name="Kbd.Key" />
 
 ### Kbd.Separator
 
-<PropsTable component="Kbd" name="Kbd.Separator" />
+<PropsList component="Kbd" name="Kbd.Separator" />

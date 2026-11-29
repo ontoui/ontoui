@@ -1,0 +1,178 @@
+/* ─── Anatomy diagrams ─── */
+
+/*
+ * The schematic in a component's Anatomy section: the component drawn at the size it really
+ * renders, with a short leader running in to each part it is built from, so the names in the
+ * table beside it can be found on the component itself.
+ *
+ * Global rather than scoped to a diagram: every diagram is drawn from the same marks, and each
+ * one passes its drawing to `AnatomyFigure.astro` as children — which Astro scopes to the
+ * diagram that wrote it, not to the wrapper it is handed to. One stylesheet is the only place
+ * the marks can be described once.
+ */
+
+.anatomy {
+  display: block;
+  width: 100%;
+  margin-block: 1.5rem;
+  padding: 2rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background: #f9fafb;
+  box-sizing: border-box;
+  /* Inherited by everything in the drawing, so the names take an arrow rather than a text
+     cursor: it is a diagram of a component, and nothing in it is text to select or a control to
+     click. The components themselves are `cursor: default` for the same reason. */
+  cursor: default;
+}
+
+/* A part of the component, outlined a couple of pixels clear of the part itself so the dashes
+   never sit on the glyphs. Dashed so it reads as an annotation over the component rather than
+   as an edge the component has of its own. Filled with nothing visible, but filled: that is
+   what makes the region answer to the pointer. */
+.anatomy__part {
+  fill: transparent;
+  stroke: #d2d4db;
+  stroke-dasharray: 3 3;
+  transition:
+    stroke 0.2s ease,
+    stroke-opacity 0.2s ease,
+    fill 0.2s ease;
+}
+
+.anatomy__leader {
+  stroke: #d2d4db;
+  transition:
+    stroke 0.2s ease,
+    stroke-opacity 0.2s ease;
+}
+
+.anatomy__label {
+  fill: #9ea2af;
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  transition: fill 0.2s ease;
+}
+
+/* A part marked out only while it is pointed at, for the two cases where a region dashed in all
+   the time would cost more than it gives.
+
+   One is a part the component already draws the shape of — the button itself, an accordion item,
+   a chip. The line is laid on that shape, so the component keeps one edge instead of two. A shape
+   too thin to take a line along it — a 4px rail, a 6px bar — is ringed a couple of pixels out
+   instead, where the line is on the canvas and can be seen.
+
+   The other is a part with no room around it: rows stacked a few pixels apart, a fill that shares
+   three of its container's edges, an icon and a label 4px from each other. Two regions drawn there
+   at once read as one doubled rule — but only ever one of these is on screen, so the edges they
+   share cost nothing. What tells them apart until then is where their leaders land. */
+.anatomy__edge {
+  fill: transparent;
+  stroke: #131727;
+  stroke-opacity: 0;
+  transition: stroke-opacity 0.2s ease;
+}
+
+/* A name and its leader are a few hairlines and some small text — too little to point at. This
+   is the rest of the target, invisible and unpainted. */
+.anatomy__hit {
+  fill: none;
+  pointer-events: all;
+}
+
+/* ─── Pointing at a part ─── */
+
+.anatomy__annot {
+  transition: opacity 0.22s ease;
+}
+
+/* A step back, not a disappearance: the other names are what the one being read is being told
+   apart from, and a diagram with most of it faded out reads as broken rather than as quiet.
+   What separates them is the highlight below — the part being pointed at comes forward far
+   enough that the others only have to give way a little. */
+.anatomy:has(.anatomy__annot:hover) .anatomy__annot:not(:hover) {
+  opacity: 0.55;
+}
+
+/* Forward: the name at full ink, and its leader and region drawn in the same ink held back to a
+   fraction, so the annotation darkens as one thing without leaving the neutral ramp. */
+.anatomy__annot:hover .anatomy__label {
+  fill: #131727;
+}
+
+.anatomy__annot:hover .anatomy__leader {
+  stroke: #131727;
+  stroke-opacity: 0.5;
+}
+
+.anatomy__annot:hover .anatomy__part {
+  stroke: #131727;
+  stroke-opacity: 0.55;
+  fill: rgba(19, 23, 39, 0.05);
+}
+
+.anatomy__annot:hover .anatomy__edge {
+  stroke-opacity: 0.55;
+}
+
+/* ─── Assembling on arrival ─── */
+
+/* Only under [data-animate], which the script adds: whatever it hides, it also animates back.
+   The reveal animates the marks inside each annotation while the dim above sets opacity on the
+   annotation itself — a group's opacity multiplies with its children's, so the two compose
+   rather than one winning, which a filled animation on the same element would. */
+.anatomy[data-animate] .anatomy__component,
+.anatomy[data-animate] .anatomy__part,
+.anatomy[data-animate] .anatomy__label {
+  opacity: 0;
+}
+
+.anatomy[data-animate] .anatomy__leader {
+  stroke-dasharray: var(--len);
+  stroke-dashoffset: var(--len);
+}
+
+.anatomy[data-revealed] .anatomy__component {
+  animation: anatomy-rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms) both;
+}
+
+.anatomy[data-revealed] .anatomy__part {
+  animation: anatomy-fade 0.4s ease var(--delay) both;
+}
+
+/* The leader draws from its name inwards — the dash pattern starts at the line's first point,
+   which is the end the name is on. */
+.anatomy[data-revealed] .anatomy__leader {
+  animation: anatomy-draw 0.45s cubic-bezier(0.16, 1, 0.3, 1) var(--delay) both;
+}
+
+.anatomy[data-revealed] .anatomy__label {
+  animation: anatomy-rise 0.45s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--delay) + 80ms) both;
+}
+
+@keyframes anatomy-rise {
+  from {
+    opacity: 0;
+    /* User units, so the same 4px however the drawing happens to be scaled. */
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes anatomy-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes anatomy-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}

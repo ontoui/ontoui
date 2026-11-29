@@ -1,0 +1,228 @@
+---
+/**
+ * The Toast anatomy diagram: one toast at the size it really renders — 320 wide, the three
+ * columns its content is laid out in, a 16px icon slot, a title and a description on 20px lines,
+ * a row of actions 10px under them and a 20px close button — with a short leader running in to
+ * each part, so the names in the table below can be found on the component itself.
+ *
+ * One toast carrying everything at once: an icon, a message, two actions and the close button.
+ * No example shows all of them together, but the layout is written to take them in any
+ * combination — the icon leads, the close trails, and the title, description and actions stack
+ * down the middle column — and a drawing that showed them a couple at a time would need three
+ * toasts to name nine parts.
+ *
+ * `Toast.Provider` is the one name here that is not drawn. It renders no element — the table's
+ * own Element column says as much — and what it holds is the queue and the subtree allowed to
+ * raise toasts, neither of which is on the canvas.
+ *
+ * `Toast.Viewport` and `Toast.Root` are the same rectangle: the viewport is 20rem wide and as
+ * tall as the frontmost toast, which is the toast. The viewport is therefore drawn as a region
+ * ringed clear of the card rather than on it — a line laid on the card would be the card's own
+ * outline, which is `Toast.Root`'s. `Toast.Content` is a third box on nearly the same rectangle,
+ * the card less its border, so what is drawn for it is the box its parts are laid out in: the
+ * content less its padding, which is the part of it that can be told apart from the other two.
+ *
+ * Inside it the parts sit a couple of pixels from each other — the title and the description are
+ * 2px apart and share both their sides — so their regions are marked only while pointed at, and
+ * what tells them apart until then is where their leaders land. The card and the two action
+ * buttons draw shapes of their own, so their lines are laid on those.
+ *
+ * The names run down the left at the height of the row each one points at; the title and the
+ * close button, which are the top row, are named from above; and the action, the root and the
+ * viewport are named from below, the outermost lowest.
+ *
+ * Each annotation carries its own `--delay` (when it arrives in the reveal) and `--len` (how long
+ * its leader is, for the draw). The order is the order the parts nest in, so the drawing
+ * assembles itself from the outside in, and a region drawn later takes the pointer first.
+ *
+ * The frame, the motion and the marks are in `AnatomyFigure.astro` and `styles/anatomy.css`.
+ */
+import AnatomyFigure from './AnatomyFigure.astro';
+---
+
+<AnatomyFigure
+  name="toast"
+  viewBox="0 0 496 212"
+  desc={`A toast card: an icon, the heading "File deleted" with a line of description under it,
+    an Undo and a View trash button below that, and a close cross in the top right. Labels point
+    to its parts: Toast.Viewport around the card, Toast.Root the card, Toast.Content the box its
+    parts are laid out in, and Toast.Icon, Toast.Title, Toast.Description, Toast.Actions,
+    Toast.Action and Toast.Close inside it.`}
+>
+  {/* The toast: the card and everything it draws of its own */}
+  <g class="anatomy__component">
+    <rect
+      x="150.5"
+      y="40.5"
+      width="319"
+      height="107"
+      rx="10"
+      fill="#ffffff"
+      stroke="#e5e7eb"></rect>
+
+    {/* A ring, standing in for whatever icon is slotted in. Round rather than a mark with a
+        stroke across its middle, which would carry on the line of the leader arriving here and
+        read as one line through the icon rather than a leader stopping at it. */}
+    <circle
+      cx="173"
+      cy="63"
+      r="5.5"
+      fill="none"
+      stroke="#131727"
+      stroke-opacity="0.55"
+      stroke-width="1.5"></circle>
+
+    <text
+      x="189"
+      y="68.5"
+      textLength="78"
+      lengthAdjust="spacing"
+      fill="#131727"
+      font-size="14"
+      font-weight="600">File deleted</text
+    >
+
+    <text
+      x="189"
+      y="90.5"
+      textLength="160"
+      lengthAdjust="spacing"
+      fill="#131727"
+      fill-opacity="0.65"
+      font-size="14">report.pdf is in the trash.</text
+    >
+
+    {/* Two actions, the first of them the primary one: a wash for the button that carries the
+        accent, an outline for the one that does not. */}
+    <rect
+      x="189"
+      y="107"
+      width="55"
+      height="28"
+      rx="8"
+      fill="#131727"
+      fill-opacity="0.07"></rect>
+
+    <text
+      x="200"
+      y="126"
+      textLength="33"
+      lengthAdjust="spacing"
+      fill="#131727"
+      font-size="13"
+      font-weight="500">Undo</text
+    >
+
+    <rect
+      x="252.5"
+      y="107.5"
+      width="86"
+      height="27"
+      rx="8"
+      fill="#ffffff"
+      stroke="#e5e7eb"></rect>
+
+    <text
+      x="263"
+      y="126"
+      textLength="65"
+      lengthAdjust="spacing"
+      fill="#131727"
+      font-size="13"
+      font-weight="500">View trash</text
+    >
+
+    {/* The cross the close button draws when nothing is passed to it */}
+    <path
+      d="M445.5 59.5l7 7M452.5 59.5l-7 7"
+      fill="none"
+      stroke="#131727"
+      stroke-opacity="0.55"
+      stroke-width="1.5"
+      stroke-linecap="round"></path>
+  </g>
+
+  {/* The annotations, over the component so the leaders cross its outlines. Each one carries a
+      hit area covering its name and leader, so the whole annotation answers to the pointer and
+      not just the hairlines. */}
+
+  {/* Toast.Viewport — the fixed box in the corner of the screen the stack is rendered into. It
+      is exactly the card's rectangle, so it is ringed clear of it instead, and its name sits
+      under everything it holds. It comes first: every region below is inside it. */}
+  <g class="anatomy__annot" style="--delay: 130ms; --len: 36">
+    <rect class="anatomy__hit" x="260" y="153" width="100" height="50"></rect>
+    <rect class="anatomy__part" x="143.5" y="33.5" width="333" height="121" rx="14"></rect>
+    <line class="anatomy__leader" x1="310" y1="190.5" x2="310" y2="154.5"></line>
+    <text class="anatomy__label" x="310" y="200" text-anchor="middle">Toast.Viewport</text>
+  </g>
+
+  {/* Toast.Root — one toast: a card with a border of its own, so the leader stops at that border
+      and the highlight is the border, traced over the component's own. */}
+  <g class="anatomy__annot" style="--delay: 180ms; --len: 22">
+    <rect class="anatomy__hit" x="364" y="146" width="72" height="36"></rect>
+    <rect class="anatomy__edge" x="150.5" y="40.5" width="319" height="107" rx="10"></rect>
+    <line class="anatomy__leader" x1="400" y1="169" x2="400" y2="147.5"></line>
+    <text class="anatomy__label" x="400" y="178.5" text-anchor="middle">Toast.Root</text>
+  </g>
+
+  {/* Toast.Content — the card less its border, which is the card again, so what is drawn is the
+      box its parts are laid out in: everything inside the content's own padding. In at the one
+      height where that box's left edge stands alone — between the description and the actions. */}
+  <g class="anatomy__annot" style="--delay: 230ms; --len: 31">
+    <rect class="anatomy__hit" x="35" y="96" width="132" height="18"></rect>
+    <rect class="anatomy__edge" x="164.5" y="52.5" width="290" height="82" rx="5"></rect>
+    <line class="anatomy__leader" x1="133.5" y1="104.5" x2="164.5" y2="104.5"></line>
+    <text class="anatomy__label" x="125.5" y="108" text-anchor="end">Toast.Content</text>
+  </g>
+
+  {/* Toast.Icon — the leading column, 16px wide and squared off on the title's line */}
+  <g class="anatomy__annot" style="--delay: 280ms; --len: 29">
+    <rect class="anatomy__hit" x="56" y="49" width="109" height="18"></rect>
+    <rect class="anatomy__edge" x="162.5" y="50.5" width="21" height="25" rx="5"></rect>
+    <line class="anatomy__leader" x1="133.5" y1="57.5" x2="162.5" y2="57.5"></line>
+    <text class="anatomy__label" x="125.5" y="61" text-anchor="end">Toast.Icon</text>
+  </g>
+
+  {/* Toast.Title — the first row of the middle column, named from above: the description sits
+      2px under it, so the one side that reaches it alone is the top. */}
+  <g class="anatomy__annot" style="--delay: 330ms; --len: 29">
+    <rect class="anatomy__hit" x="268" y="6" width="79" height="48"></rect>
+    <rect class="anatomy__edge" x="186.5" y="52.5" width="242" height="20" rx="5"></rect>
+    <line class="anatomy__leader" x1="307.5" y1="24" x2="307.5" y2="52.5"></line>
+    <text class="anatomy__label" x="307.5" y="16" text-anchor="middle">Toast.Title</text>
+  </g>
+
+  {/* Toast.Description — the row under it, in from the left across the icon's column, which is
+      the title's row only and empty at this height */}
+  <g class="anatomy__annot" style="--delay: 380ms; --len: 53">
+    <rect class="anatomy__hit" x="8" y="76" width="181" height="18"></rect>
+    <rect class="anatomy__edge" x="186.5" y="74.5" width="242" height="20" rx="5"></rect>
+    <line class="anatomy__leader" x1="133.5" y1="84.5" x2="186.5" y2="84.5"></line>
+    <text class="anatomy__label" x="125.5" y="88" text-anchor="end">Toast.Description</text>
+  </g>
+
+  {/* Toast.Actions — the row that holds them, the width of the middle column whatever is in it */}
+  <g class="anatomy__annot" style="--delay: 430ms; --len: 53">
+    <rect class="anatomy__hit" x="35" y="116" width="154" height="18"></rect>
+    <rect class="anatomy__edge" x="186.5" y="106.5" width="242" height="28" rx="5"></rect>
+    <line class="anatomy__leader" x1="133.5" y1="124.5" x2="186.5" y2="124.5"></line>
+    <text class="anatomy__label" x="125.5" y="128" text-anchor="end">Toast.Actions</text>
+  </g>
+
+  {/* Toast.Action — one button in that row, named from below, where it can be pointed at without
+      the row it sits in being pointed at first. After the row, so it takes the pointer inside it. */}
+  <g class="anatomy__annot" style="--delay: 480ms; --len: 35">
+    <rect class="anatomy__hit" x="174" y="133" width="85" height="48"></rect>
+    <rect class="anatomy__edge" x="189.5" y="107.5" width="54" height="27" rx="7.5"></rect>
+    <line class="anatomy__leader" x1="216.5" y1="169" x2="216.5" y2="134.5"></line>
+    <text class="anatomy__label" x="216.5" y="178.5" text-anchor="middle">Toast.Action</text>
+  </g>
+
+  {/* Toast.Close — the trailing column, from above like the title it shares a row with */}
+  <g class="anatomy__annot" style="--delay: 530ms; --len: 27">
+    <rect class="anatomy__hit" x="410" y="6" width="78" height="46"></rect>
+    <rect class="anatomy__edge" x="436.5" y="50.5" width="25" height="25" rx="5"></rect>
+    <line class="anatomy__leader" x1="449" y1="24" x2="449" y2="50.5"></line>
+    <text class="anatomy__label" x="449" y="16" text-anchor="middle">Toast.Close</text>
+  </g>
+</AnatomyFigure>

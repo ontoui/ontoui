@@ -18,7 +18,7 @@ const resizable: CSSProperties = {
 
 const hint: CSSProperties = {
   fontSize: '13px',
-  color: '#6b7280',
+  color: '#6d7180',
 };
 
 const PATH = '/Users/ada/Documents/annual-reports/2026/q3-revenue-report-final.pdf';

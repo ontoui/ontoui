@@ -1,0 +1,114 @@
+---
+/**
+ * The RadioGroup anatomy diagram: three options at the size they really render — the 18px button,
+ * the 8px between it and its text, the 8px between one option and the next — with a short leader
+ * running in to each of the two parts, so the names in the table below can be found on the
+ * component itself.
+ *
+ * Two parts is all there is, and neither is nested in a way that crowds the other, so both are
+ * marked out plainly: a box around the group, which draws nothing of its own, and the outline of
+ * one button, traced on the ring it already draws.
+ *
+ * The text beside each button is not named, because the library does not supply it: a `Radio` is
+ * the button alone, and the `<label>` that holds it next to its text is written by whoever uses
+ * it. Nor is the dot inside the checked one — `Radio` draws it rather than taking it as a child,
+ * and the table does not list it. The button named is the second, an unchecked one, so the name
+ * reads as the part rather than as the state the first one is in.
+ *
+ * Each annotation carries its own `--delay` (when it arrives in the reveal) and `--len` (how long
+ * its leader is, for the draw). The frame, the motion and the marks are in `AnatomyFigure.astro`
+ * and `styles/anatomy.css`.
+ */
+import AnatomyFigure from './AnatomyFigure.astro';
+---
+
+<AnatomyFigure
+  name="radiogroup"
+  viewBox="0 0 279 165"
+  desc={`Three radio options stacked — SSD, HDD and NVMe — with the first one selected. Labels point
+    to its two parts: RadioGroup around all three, and Radio the button of the second option.`}
+>
+  {/* The first option, selected: the ring in the same ink as the dot it holds */}
+  <g class="anatomy__component">
+    <circle
+      cx="96"
+      cy="46.5"
+      r="8.25"
+      fill="#ffffff"
+      stroke="#131727"
+      stroke-opacity="0.5"
+      stroke-width="1.5"></circle>
+
+    <circle cx="96" cy="46.5" r="4" fill="#131727" fill-opacity="0.5"></circle>
+
+    <text
+      x="113"
+      y="51.5"
+      textLength="34"
+      lengthAdjust="spacing"
+      fill="#131727"
+      font-size="16">SSD</text
+    >
+  </g>
+
+  {/* The second, arriving just behind it */}
+  <g class="anatomy__component" style="--delay: 60ms">
+    <circle
+      cx="96"
+      cy="82.5"
+      r="8.25"
+      fill="#ffffff"
+      stroke="#e5e7eb"
+      stroke-width="1.5"></circle>
+
+    <text
+      x="113"
+      y="87.5"
+      textLength="35"
+      lengthAdjust="spacing"
+      fill="#131727"
+      font-size="16">HDD</text
+    >
+  </g>
+
+  {/* And the third */}
+  <g class="anatomy__component" style="--delay: 120ms">
+    <circle
+      cx="96"
+      cy="118.5"
+      r="8.25"
+      fill="#ffffff"
+      stroke="#e5e7eb"
+      stroke-width="1.5"></circle>
+
+    <text
+      x="113"
+      y="123.5"
+      textLength="45"
+      lengthAdjust="spacing"
+      fill="#131727"
+      font-size="16">NVMe</text
+    >
+  </g>
+
+  {/* The annotations. Each one carries a hit area covering its name and leader, so the whole
+      annotation answers to the pointer and not just the hairlines. */}
+
+  {/* RadioGroup — a flex column that draws nothing, so its region is the box the diagram supplies,
+      well clear of the options. It wraps the buttons, which is why it comes first. */}
+  <g class="anatomy__annot" style="--delay: 140ms; --len: 14">
+    <rect class="anatomy__hit" x="180" y="110" width="79" height="18"></rect>
+    <rect class="anatomy__part" x="76.5" y="22.5" width="92" height="120" rx="14"></rect>
+    <line class="anatomy__leader" x1="182.5" y1="118.5" x2="168.5" y2="118.5"></line>
+    <text class="anatomy__label" x="190.5" y="122">RadioGroup</text>
+  </g>
+
+  {/* Radio — in through the group's region, on to the edge of the button itself, which is a ring
+      the component already draws and so needs no box of its own. */}
+  <g class="anatomy__annot" style="--delay: 220ms; --len: 24">
+    <rect class="anatomy__hit" x="20" y="74" width="70" height="18"></rect>
+    <circle class="anatomy__edge" cx="96" cy="82.5" r="8.25"></circle>
+    <line class="anatomy__leader" x1="63" y1="82.5" x2="87" y2="82.5"></line>
+    <text class="anatomy__label" x="55" y="86" text-anchor="end">Radio</text>
+  </g>
+</AnatomyFigure>

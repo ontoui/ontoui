@@ -10,7 +10,7 @@ export const GeneralDemo: FC = () => (
       <Slider.Control>
         <Slider.Track>
           <Slider.Indicator />
-          <Slider.Thumb aria-label="Volume" />
+          <Slider.Thumb />
         </Slider.Track>
       </Slider.Control>
     </Slider.Root>
@@ -24,8 +24,8 @@ export const RangeDemo: FC = () => (
       <Slider.Control>
         <Slider.Track>
           <Slider.Indicator />
-          <Slider.Thumb index={0} aria-label="Minimum price" />
-          <Slider.Thumb index={1} aria-label="Maximum price" />
+          <Slider.Thumb index={0} />
+          <Slider.Thumb index={1} />
         </Slider.Track>
       </Slider.Control>
     </Slider.Root>
@@ -40,7 +40,7 @@ export const VerticalDemo: FC = () => (
       <Slider.Control>
         <Slider.Track>
           <Slider.Indicator />
-          <Slider.Thumb aria-label="Volume" />
+          <Slider.Thumb />
         </Slider.Track>
       </Slider.Control>
     </Slider.Root>
@@ -55,7 +55,7 @@ export const DisabledDemo: FC = () => (
       <Slider.Control>
         <Slider.Track>
           <Slider.Indicator />
-          <Slider.Thumb aria-label="Brightness" />
+          <Slider.Thumb />
         </Slider.Track>
       </Slider.Control>
     </Slider.Root>

@@ -59,7 +59,7 @@ export const IconDemo: FC = () => (
 
 export const IconOnlyDemo: FC = () => (
   <Demo>
-    <Chip.Root color="success" role="img" aria-label="Published">
+    <Chip.Root color="success">
       <Chip.Icon>
         <CheckIcon />
       </Chip.Icon>
