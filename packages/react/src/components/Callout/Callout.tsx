@@ -9,8 +9,6 @@ export interface CalloutRootProps {
   id?: string;
   className?: string;
   color?: CalloutColor;
-  /** Use `status` or `alert` when the callout appears in response to a user action. */
-  role?: string;
 }
 
 const Root = React.forwardRef<HTMLDivElement, CalloutRootProps>(function Root(
@@ -41,7 +39,7 @@ const Icon = React.forwardRef<HTMLSpanElement, CalloutIconProps>(function Icon(
   const cls = [styles['Callout-Icon'], className].filter(Boolean).join(' ');
 
   return (
-    <span ref={ref} className={cls} aria-hidden="true" {...rest}>
+    <span ref={ref} className={cls} {...rest}>
       {children}
     </span>
   );

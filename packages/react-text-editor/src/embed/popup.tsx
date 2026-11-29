@@ -6,10 +6,6 @@ import styles from './popup.module.css';
 
 /** Per-provider labelling for the shared embed popup. */
 export interface EmbedPopupConfig {
-  /** `aria-label` for the dialog, e.g. "Add YouTube video". */
-  dialogLabel: string;
-  /** `aria-label` for the URL field, e.g. "YouTube URL". */
-  inputLabel: string;
   /** Placeholder text for the URL field. */
   inputPlaceholder: string;
   /** Class hook for the popup card, e.g. "pm-youtube-popup". */
@@ -55,8 +51,6 @@ export function EmbedPopup({ config, anchor, onEmbed, onClose }: EmbedPopupProps
       <div
         ref={ref}
         className={cx(config.className, styles.card)}
-        role="dialog"
-        aria-label={config.dialogLabel}
         style={style}
         onKeyDown={onKeyDown}
       >
@@ -67,7 +61,6 @@ export function EmbedPopup({ config, anchor, onEmbed, onClose }: EmbedPopupProps
             value={url}
             onChange={(event) => setUrl(event.target.value)}
             placeholder={config.inputPlaceholder}
-            aria-label={config.inputLabel}
             className={styles.input}
           />
           <button type="submit" disabled={!trimmed} className={styles.embedButton}>

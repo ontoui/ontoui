@@ -37,9 +37,7 @@ export function AddEmbedBlock({
   };
   return (
     <div
-      role="button"
       tabIndex={0}
-      aria-label={config.label}
       className={cx(
         `${config.className}-placeholder`,
         styles.block,
@@ -49,7 +47,7 @@ export function AddEmbedBlock({
       onClick={onOpen}
       onKeyDown={activate}
     >
-      <Icon size={18} aria-hidden className={styles.icon} />
+      <Icon size={18} className={styles.icon} />
       <span>{config.label}</span>
     </div>
   );

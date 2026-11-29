@@ -9,8 +9,8 @@ afterEach(cleanup);
 
 /** Click the toolbar's "Text color" trigger and wait for its menu to open. */
 async function openColorMenu() {
-  fireEvent.click(await screen.findByRole('button', { name: 'Text color' }));
-  await screen.findByRole('menuitemradio', { name: 'Default' });
+  fireEvent.click(await screen.findByTitle('Text color'));
+  await screen.findByTitle('Default');
 }
 
 describe('floating toolbar — text color', () => {
@@ -20,7 +20,7 @@ describe('floating toolbar — text color', () => {
 
     focusAndSelect(ref.current!.view, 1, 6);
 
-    await screen.findByRole('button', { name: 'Text color' });
+    await screen.findByTitle('Text color');
   });
 
   it('opens a menu with text + background swatches', async () => {
@@ -31,9 +31,9 @@ describe('floating toolbar — text color', () => {
     await openColorMenu();
 
     // Foreground colors plus the matching "… background" highlights.
-    expect(screen.getByRole('menuitemradio', { name: 'Red' })).toBeTruthy();
-    expect(screen.getByRole('menuitemradio', { name: 'Red background' })).toBeTruthy();
-    expect(screen.getByRole('menuitemradio', { name: 'Default background' })).toBeTruthy();
+    expect(screen.getByTitle('Red')).toBeTruthy();
+    expect(screen.getByTitle('Red background')).toBeTruthy();
+    expect(screen.getByTitle('Default background')).toBeTruthy();
   });
 
   it('applies a foreground color to the selection', async () => {
@@ -42,7 +42,7 @@ describe('floating toolbar — text color', () => {
     focusAndSelect(ref.current!.view, 1, 6);
 
     await openColorMenu();
-    fireEvent.click(screen.getByRole('menuitemradio', { name: 'Red' }));
+    fireEvent.click(screen.getByTitle('Red'));
 
     expect(ref.current!.getHTML()).toBe(
       '<p><span style="color: rgb(212, 76, 71);">hello</span></p>',
@@ -55,7 +55,7 @@ describe('floating toolbar — text color', () => {
     focusAndSelect(ref.current!.view, 1, 6);
 
     await openColorMenu();
-    fireEvent.click(screen.getByRole('menuitemradio', { name: 'Yellow background' }));
+    fireEvent.click(screen.getByTitle('Yellow background'));
 
     expect(ref.current!.getHTML()).toBe(
       '<p><span style="background-color: rgb(251, 243, 219);">hello</span></p>',
@@ -68,10 +68,10 @@ describe('floating toolbar — text color', () => {
     focusAndSelect(ref.current!.view, 1, 6);
 
     await openColorMenu();
-    fireEvent.click(screen.getByRole('menuitemradio', { name: 'Red' }));
+    fireEvent.click(screen.getByTitle('Red'));
 
-    fireEvent.click(await screen.findByRole('button', { name: 'Text color' }));
-    fireEvent.click(await screen.findByRole('menuitemradio', { name: 'Blue background' }));
+    fireEvent.click(await screen.findByTitle('Text color'));
+    fireEvent.click(await screen.findByTitle('Blue background'));
 
     // Both marks survive the round trip through the schema.
     const html = ref.current!.getHTML();
@@ -85,9 +85,9 @@ describe('floating toolbar — text color', () => {
     focusAndSelect(ref.current!.view, 1, 6);
 
     await openColorMenu();
-    fireEvent.click(screen.getByRole('menuitemradio', { name: 'Red' }));
-    fireEvent.click(await screen.findByRole('button', { name: 'Text color' }));
-    fireEvent.click(await screen.findByRole('menuitemradio', { name: 'Green' }));
+    fireEvent.click(screen.getByTitle('Red'));
+    fireEvent.click(await screen.findByTitle('Text color'));
+    fireEvent.click(await screen.findByTitle('Green'));
 
     expect(ref.current!.getHTML()).toBe(
       '<p><span style="color: rgb(68, 131, 97);">hello</span></p>',
@@ -105,11 +105,9 @@ describe('floating toolbar — text color', () => {
     focusAndSelect(ref.current!.view, 1, 6);
 
     await openColorMenu();
-    expect(screen.getByRole('menuitemradio', { name: 'Red' }).getAttribute('aria-checked')).toBe(
-      'true',
-    );
+    expect(screen.getByTitle('Red').className).toContain('pm-color-menu__row--active');
 
-    fireEvent.click(screen.getByRole('menuitemradio', { name: 'Default' }));
+    fireEvent.click(screen.getByTitle('Default'));
     expect(ref.current!.getHTML()).toBe('<p>hello</p>');
   });
 
@@ -121,8 +119,8 @@ describe('floating toolbar — text color', () => {
     await openColorMenu();
     fireEvent.mouseDown(document.body);
 
-    expect(screen.queryByRole('menuitemradio', { name: 'Red' })).toBeNull();
+    expect(screen.queryByTitle('Red')).toBeNull();
     // The toolbar (and thus the selection it reflects) is still there.
-    expect(screen.getByRole('button', { name: 'Text color' })).toBeTruthy();
+    expect(screen.getByTitle('Text color')).toBeTruthy();
   });
 });

@@ -80,7 +80,6 @@ const Indicator = React.forwardRef<HTMLSpanElement, CheckboxIndicatorProps>(func
           height="10"
           viewBox="0 0 10 10"
           fill="none"
-          aria-hidden="true"
         >
           <path
             d="M1.5 5L3.5 7.5L8.5 2.5"

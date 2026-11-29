@@ -27,15 +27,15 @@ describe('Button', () => {
     expect(button).toContainElement(screen.getByTestId('icon'));
   });
 
-  it('names an icon-only button from aria-label', () => {
+  it('renders an icon-only button', () => {
     render(
-      <Button.Root aria-label="Add item">
+      <Button.Root>
         <Button.Icon>
-          <svg />
+          <svg data-testid="icon" />
         </Button.Icon>
       </Button.Root>,
     );
-    expect(screen.getByRole('button', { name: 'Add item' })).toBeInTheDocument();
+    expect(screen.getByRole('button')).toContainElement(screen.getByTestId('icon'));
   });
 
   it('keeps the icon out of the accessible name', () => {

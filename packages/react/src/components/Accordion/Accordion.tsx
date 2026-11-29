@@ -74,7 +74,7 @@ const Trigger = React.forwardRef<HTMLButtonElement, AccordionTriggerProps>(funct
   return (
     <BaseAccordion.Trigger ref={ref} className={cls} {...rest}>
       {children}
-      <span className={styles['Accordion-TriggerIcon']} aria-hidden="true" />
+      <span className={styles['Accordion-TriggerIcon']} />
     </BaseAccordion.Trigger>
   );
 });

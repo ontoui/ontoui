@@ -32,9 +32,9 @@ describe('image', () => {
     expect(found).toBe(true);
 
     // ...and the popup opens straight away, no extra click needed.
-    const upload = await screen.findByRole('tab', { name: 'Upload' });
+    const upload = await screen.findByRole('button', { name: 'Upload' });
     expect((upload as HTMLButtonElement).disabled).toBe(true);
-    expect(screen.getByRole('tab', { name: 'Link' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Link' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Embed image' })).toBeTruthy();
   });
 
@@ -43,7 +43,7 @@ describe('image', () => {
     render(<Editor ref={ref} defaultContent="<p></p>" />);
     await pickImage(ref);
 
-    fireEvent.change(await screen.findByLabelText('Image URL'), {
+    fireEvent.change(await screen.findByPlaceholderText('Paste the image link…'), {
       target: { value: 'https://example.com/cat.png' },
     });
     fireEvent.click(screen.getByRole('button', { name: 'Embed image' }));

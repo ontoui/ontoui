@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { NodeSelection, TextSelection } from 'prosemirror-state';
 import { createRef } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -15,9 +15,9 @@ describe('floating toolbar', () => {
 
     focusAndSelect(ref.current!.view, 1, 6);
 
-    await screen.findByRole('button', { name: 'Bold' });
+    await screen.findByTitle(/^Bold/);
     for (const name of ['Italic', 'Underline', 'Strikethrough']) {
-      expect(screen.getByRole('button', { name })).toBeTruthy();
+      expect(screen.getByTitle(new RegExp(`^${name}`))).toBeTruthy();
     }
   });
 
@@ -37,14 +37,14 @@ describe('floating toolbar', () => {
     });
 
     // Still dragging — no toolbar yet, even though the selection is non-empty.
-    expect(screen.queryByRole('button', { name: 'Bold' })).toBeNull();
+    expect(screen.queryByTitle(/^Bold/)).toBeNull();
 
     // Releasing the button finalizes the selection and reveals the toolbar.
     act(() => {
       fireEvent.mouseUp(window);
     });
 
-    await screen.findByRole('button', { name: 'Bold' });
+    await screen.findByTitle(/^Bold/);
   });
 
   it('does not appear when the selection is empty', () => {
@@ -55,7 +55,7 @@ describe('floating toolbar', () => {
       fireEvent.focus(ref.current!.view!.dom);
     });
 
-    expect(screen.queryByRole('button', { name: 'Bold' })).toBeNull();
+    expect(screen.queryByTitle(/^Bold/)).toBeNull();
   });
 
   it('does not appear when a divider node is selected', () => {
@@ -69,7 +69,7 @@ describe('floating toolbar', () => {
       view.dispatch(view.state.tr.setSelection(NodeSelection.create(view.state.doc, 0)));
     });
 
-    expect(screen.queryByRole('button', { name: 'Bold' })).toBeNull();
+    expect(screen.queryByTitle(/^Bold/)).toBeNull();
   });
 
   it('does not appear when a whole text block is node-selected', () => {
@@ -84,7 +84,7 @@ describe('floating toolbar', () => {
       view.dispatch(view.state.tr.setSelection(NodeSelection.create(view.state.doc, 0)));
     });
 
-    expect(screen.queryByRole('button', { name: 'Bold' })).toBeNull();
+    expect(screen.queryByTitle(/^Bold/)).toBeNull();
   });
 
   it('toggles underline over the selection', async () => {
@@ -93,21 +93,19 @@ describe('floating toolbar', () => {
 
     focusAndSelect(ref.current!.view, 1, 6);
 
-    fireEvent.click(await screen.findByRole('button', { name: 'Underline' }));
+    fireEvent.click(await screen.findByTitle(/^Underline/));
     expect(ref.current!.getHTML()).toBe('<p><u>hello</u></p>');
   });
 
-  it('reflects active marks with aria-pressed', async () => {
+  it('reflects active marks with an active class', async () => {
     const ref = createRef<EditorHandle>();
     render(<Editor ref={ref} defaultContent="<p><strong>hello</strong></p>" />);
 
     focusAndSelect(ref.current!.view, 1, 6);
 
-    const bold = await screen.findByRole('button', { name: 'Bold' });
-    expect(bold.getAttribute('aria-pressed')).toBe('true');
-    expect(screen.getByRole('button', { name: 'Italic' }).getAttribute('aria-pressed')).toBe(
-      'false',
-    );
+    const bold = await screen.findByTitle(/^Bold/);
+    expect(bold.className).toContain('pm-toolbar__button--active');
+    expect(screen.getByTitle(/^Italic/).className).not.toContain('pm-toolbar__button--active');
   });
 
   it('shows a Link button on a text selection', async () => {
@@ -116,7 +114,7 @@ describe('floating toolbar', () => {
 
     focusAndSelect(ref.current!.view, 1, 6);
 
-    await screen.findByRole('button', { name: 'Link' });
+    await screen.findByTitle('Link');
   });
 
   it('applies a link to the selection via the popup', async () => {
@@ -125,9 +123,9 @@ describe('floating toolbar', () => {
 
     focusAndSelect(ref.current!.view, 1, 6);
 
-    fireEvent.click(await screen.findByRole('button', { name: 'Link' }));
+    fireEvent.click(await screen.findByTitle('Link'));
 
-    const input = await screen.findByLabelText('Link URL');
+    const input = await screen.findByPlaceholderText('Paste or type a link…');
     fireEvent.change(input, { target: { value: 'https://example.com' } });
     fireEvent.click(screen.getByRole('button', { name: 'Apply' }));
 
@@ -139,16 +137,16 @@ describe('floating toolbar', () => {
     render(<Editor ref={ref} defaultContent="<p>hello</p>" />);
 
     focusAndSelect(ref.current!.view, 1, 6);
-    fireEvent.click(await screen.findByRole('button', { name: 'Link' }));
-    fireEvent.change(await screen.findByLabelText('Link URL'), {
+    fireEvent.click(await screen.findByTitle('Link'));
+    fireEvent.change(await screen.findByPlaceholderText('Paste or type a link…'), {
       target: { value: 'https://example.com' },
     });
     fireEvent.click(screen.getByRole('button', { name: 'Apply' }));
 
     // The toolbar stays put over the selection, reflecting the new link.
-    const link = await screen.findByRole('button', { name: 'Link' });
-    expect(link.getAttribute('aria-pressed')).toBe('true');
-    expect(screen.queryByLabelText('Link URL')).toBeNull();
+    const link = await screen.findByTitle('Link');
+    expect(link.className).toContain('pm-toolbar__button--active');
+    expect(screen.queryByPlaceholderText('Paste or type a link…')).toBeNull();
   });
 
   it('accepts a link without a protocol', async () => {
@@ -157,9 +155,9 @@ describe('floating toolbar', () => {
 
     focusAndSelect(ref.current!.view, 1, 6);
 
-    fireEvent.click(await screen.findByRole('button', { name: 'Link' }));
+    fireEvent.click(await screen.findByTitle('Link'));
 
-    const input = await screen.findByLabelText('Link URL');
+    const input = await screen.findByPlaceholderText('Paste or type a link…');
     fireEvent.change(input, { target: { value: 'example.com' } });
     fireEvent.click(screen.getByRole('button', { name: 'Apply' }));
 
@@ -171,7 +169,7 @@ describe('floating toolbar', () => {
     render(<Editor ref={ref} defaultContent="<p>hello</p>" />);
 
     focusAndSelect(ref.current!.view, 1, 6);
-    fireEvent.click(await screen.findByRole('button', { name: 'Link' }));
+    fireEvent.click(await screen.findByTitle('Link'));
 
     // Opening the popup moves focus to its URL field, blurring the editor; the
     // toolbar must stay put so both show at once.
@@ -179,8 +177,8 @@ describe('floating toolbar', () => {
       fireEvent.blur(ref.current!.view!.dom);
     });
 
-    expect(await screen.findByLabelText('Link URL')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Bold' })).toBeTruthy();
+    expect(await screen.findByPlaceholderText('Paste or type a link…')).toBeTruthy();
+    expect(screen.getByTitle(/^Bold/)).toBeTruthy();
   });
 
   it('marks the Link button active and removes an existing link', async () => {
@@ -189,8 +187,8 @@ describe('floating toolbar', () => {
 
     focusAndSelect(ref.current!.view, 1, 6);
 
-    const link = await screen.findByRole('button', { name: 'Link' });
-    expect(link.getAttribute('aria-pressed')).toBe('true');
+    const link = await screen.findByTitle('Link');
+    expect(link.className).toContain('pm-toolbar__button--active');
 
     fireEvent.click(link);
     fireEvent.click(await screen.findByRole('button', { name: 'Remove' }));
@@ -217,7 +215,11 @@ describe('floating toolbar', () => {
       fireEvent.mouseOver(ref.current!.view!.dom.querySelector('a')!);
     });
 
-    const tooltip = await screen.findByRole('tooltip');
+    const tooltip = await waitFor(() => {
+      const found = document.querySelector('.pm-link-tooltip');
+      expect(found).not.toBeNull();
+      return found!;
+    });
     expect(tooltip.textContent).toContain('https://example.com');
     expect(screen.getByRole('button', { name: 'Edit' })).toBeTruthy();
   });
@@ -231,7 +233,7 @@ describe('floating toolbar', () => {
     });
     fireEvent.click(await screen.findByRole('button', { name: 'Edit' }));
 
-    const input = (await screen.findByLabelText('Link URL')) as HTMLInputElement;
+    const input = (await screen.findByPlaceholderText('Paste or type a link…')) as HTMLInputElement;
     expect(input.value).toBe('https://example.com');
     fireEvent.change(input, { target: { value: 'https://changed.com' } });
     fireEvent.click(screen.getByRole('button', { name: 'Apply' }));
@@ -245,6 +247,6 @@ describe('floating toolbar', () => {
 
     focusAndSelect(ref.current!.view, 1, 6);
 
-    expect(screen.queryByRole('button', { name: 'Bold' })).toBeNull();
+    expect(screen.queryByTitle(/^Bold/)).toBeNull();
   });
 });

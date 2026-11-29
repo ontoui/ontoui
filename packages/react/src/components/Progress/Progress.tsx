@@ -40,8 +40,6 @@ export interface ProgressRootProps {
    * @default the runtime locale
    */
   locale?: Intl.LocalesArgument;
-  /** The announced value, when the formatted number alone does not describe it. */
-  getAriaValueText?: (formattedValue: string | null, value: number | null) => string;
   /**
    * The tint of the filled part of the bar.
    * @default 'default'

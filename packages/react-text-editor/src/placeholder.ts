@@ -46,7 +46,6 @@ function renderHint(text: string) {
   return () => {
     const span = document.createElement('span');
     span.textContent = text;
-    span.setAttribute('aria-hidden', 'true');
     span.style.cssText =
       'float: left; height: 0; color: #aaa; pointer-events: none; user-select: none; white-space: nowrap;';
     return span;

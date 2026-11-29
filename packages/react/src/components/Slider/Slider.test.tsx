@@ -15,7 +15,7 @@ function BasicSlider({
       <Slider.Control>
         <Slider.Track>
           <Slider.Indicator />
-          <Slider.Thumb aria-label="Volume" />
+          <Slider.Thumb />
         </Slider.Track>
       </Slider.Control>
     </Slider.Root>
@@ -44,7 +44,7 @@ describe('Slider', () => {
         <Slider.Control>
           <Slider.Track>
             <Slider.Indicator />
-            <Slider.Thumb aria-label="test" />
+            <Slider.Thumb />
           </Slider.Track>
         </Slider.Control>
       </Slider.Root>,
@@ -61,7 +61,7 @@ describe('Slider', () => {
         <Slider.Control>
           <Slider.Track>
             <Slider.Indicator />
-            <Slider.Thumb aria-label="test" />
+            <Slider.Thumb />
           </Slider.Track>
         </Slider.Control>
       </Slider.Root>,
@@ -75,7 +75,7 @@ describe('Slider', () => {
         <Slider.Control data-testid="control">
           <Slider.Track>
             <Slider.Indicator />
-            <Slider.Thumb aria-label="test" />
+            <Slider.Thumb />
           </Slider.Track>
         </Slider.Control>
       </Slider.Root>,
@@ -89,7 +89,7 @@ describe('Slider', () => {
         <Slider.Control>
           <Slider.Track data-testid="track">
             <Slider.Indicator />
-            <Slider.Thumb aria-label="test" />
+            <Slider.Thumb />
           </Slider.Track>
         </Slider.Control>
       </Slider.Root>,
@@ -120,7 +120,7 @@ describe('Slider', () => {
         <Slider.Control>
           <Slider.Track>
             <Slider.Indicator />
-            <Slider.Thumb aria-label="test" />
+            <Slider.Thumb />
           </Slider.Track>
         </Slider.Control>
       </Slider.Root>,

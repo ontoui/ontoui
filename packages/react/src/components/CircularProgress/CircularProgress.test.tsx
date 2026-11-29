@@ -29,17 +29,9 @@ function railOf(): SVGCircleElement {
 }
 
 describe('CircularProgress', () => {
-  it('renders a progressbar carrying the value and its bounds', () => {
+  it('renders the ring and its label', () => {
     renderRing();
-    const ring = screen.getByRole('progressbar');
-    expect(ring).toHaveAttribute('aria-valuenow', '50');
-    expect(ring).toHaveAttribute('aria-valuemin', '0');
-    expect(ring).toHaveAttribute('aria-valuemax', '100');
-  });
-
-  it('names the ring with its label', () => {
-    renderRing();
-    expect(screen.getByRole('progressbar')).toHaveAccessibleName('Uploading');
+    expect(screen.getByText('Uploading')).toBeInTheDocument();
   });
 
   it('applies custom className alongside its own', () => {
@@ -134,11 +126,6 @@ describe('CircularProgress', () => {
   });
 
   describe('indeterminate', () => {
-    it('leaves aria-valuenow off, which is what says the value is unknown', () => {
-      renderRing({ value: null });
-      expect(screen.getByRole('progressbar')).not.toHaveAttribute('aria-valuenow');
-    });
-
     it('leaves the arc undrawn, so the stylesheet animates it', () => {
       renderRing({ value: null });
       const indicator = screen.getByTestId('indicator');
@@ -165,11 +152,6 @@ describe('CircularProgress', () => {
       </CircularProgress.Root>,
     );
     expect(screen.getByTestId('value')).toHaveTextContent('3 of 5 (3)');
-  });
-
-  it('hides the ring from screen readers, which already hear the root', () => {
-    renderRing();
-    expect(screen.getByTestId('track')).toHaveAttribute('aria-hidden', 'true');
   });
 
   it('tells you which part was rendered outside the root', () => {

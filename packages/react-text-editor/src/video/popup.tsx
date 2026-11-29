@@ -41,16 +41,12 @@ export function VideoPopup({ anchor, onEmbed, onClose }: VideoPopupProps) {
       <div
         ref={ref}
         className={cx('pm-video-popup', styles.card)}
-        role="dialog"
-        aria-label="Add video"
         style={style}
         onKeyDown={onKeyDown}
       >
-        <div role="tablist" aria-label="Video source" className={styles.tabs}>
+        <div className={styles.tabs}>
           <button
             type="button"
-            role="tab"
-            aria-selected={false}
             disabled
             title="Uploads aren't available yet"
             className={styles.tab}
@@ -59,8 +55,6 @@ export function VideoPopup({ anchor, onEmbed, onClose }: VideoPopupProps) {
           </button>
           <button
             type="button"
-            role="tab"
-            aria-selected={tab === 'link'}
             onClick={() => setTab('link')}
             className={cx(styles.tab, tab === 'link' && styles.active)}
           >
@@ -76,7 +70,6 @@ export function VideoPopup({ anchor, onEmbed, onClose }: VideoPopupProps) {
               value={url}
               onChange={(event) => setUrl(event.target.value)}
               placeholder="Paste the video link…"
-              aria-label="Video URL"
               className={styles.input}
             />
             <button type="submit" disabled={!trimmed} className={styles.embedButton}>

@@ -120,15 +120,10 @@ Trigger.displayName = 'CommandMenu.Trigger';
 export interface CommandMenuPanelProps {
   children?: React.ReactNode;
   className?: string;
-  /**
-   * The accessible name of the dialog.
-   * @default 'Command menu'
-   */
-  'aria-label'?: string;
 }
 
 const Panel = React.forwardRef<HTMLDivElement, CommandMenuPanelProps>(function Panel(
-  { children, className, 'aria-label': ariaLabel = 'Command menu', ...rest },
+  { children, className, ...rest },
   ref,
 ) {
   const { items, value, defaultValue, onValueChange } = useCommandMenuContext('Panel');
@@ -138,7 +133,6 @@ const Panel = React.forwardRef<HTMLDivElement, CommandMenuPanelProps>(function P
       <Dialog.Backdrop className={styles['CommandMenu-Backdrop']} />
       <Dialog.Popup
         ref={ref}
-        aria-label={ariaLabel}
         className={[styles.CommandMenu, className].filter(Boolean).join(' ')}
         {...rest}
       >
@@ -175,7 +169,6 @@ const Input = React.forwardRef<HTMLInputElement, CommandMenuInputProps>(function
         height="16"
         viewBox="0 0 16 16"
         fill="none"
-        aria-hidden="true"
       >
         <circle cx="7" cy="7" r="4.5" stroke="currentColor" strokeWidth="1.5" />
         <path d="M10.5 10.5L14 14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />

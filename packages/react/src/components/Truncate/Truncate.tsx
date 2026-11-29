@@ -59,7 +59,6 @@ interface TruncateContextValue {
   truncated: boolean;
   fullText: string;
   hasTooltip: boolean;
-  textId: string;
   setOverflowing: (overflowing: boolean) => void;
   setFullText: (text: string) => void;
   registerTooltip: () => () => void;
@@ -125,7 +124,6 @@ const Root = React.forwardRef<HTMLSpanElement, TruncateRootProps>(function Root(
   const [overflowing, setOverflowing] = React.useState(false);
   const [fullText, setFullText] = React.useState('');
   const [tooltipCount, setTooltipCount] = React.useState(0);
-  const textId = React.useId();
 
   // Only `clamp` hides whole lines, so it is the only mode with something to expand into.
   const expanded = mode === 'clamp' && (expandedProp ?? uncontrolledExpanded);
@@ -156,7 +154,6 @@ const Root = React.forwardRef<HTMLSpanElement, TruncateRootProps>(function Root(
     truncated,
     fullText,
     hasTooltip,
-    textId,
     setOverflowing,
     setFullText,
     registerTooltip,
@@ -195,17 +192,8 @@ const Text = React.forwardRef<HTMLSpanElement, TruncateTextProps>(function Text(
   { children, className, style, ...rest },
   ref,
 ) {
-  const {
-    mode,
-    lines,
-    endChars,
-    expanded,
-    truncated,
-    hasTooltip,
-    textId,
-    setOverflowing,
-    setFullText,
-  } = useTruncateContext('Text');
+  const { mode, lines, endChars, expanded, truncated, hasTooltip, setOverflowing, setFullText } =
+    useTruncateContext('Text');
 
   const textRef = React.useRef<HTMLSpanElement | null>(null);
   const startRef = React.useRef<HTMLSpanElement | null>(null);
@@ -277,7 +265,6 @@ const Text = React.forwardRef<HTMLSpanElement, TruncateTextProps>(function Text(
     <BaseTooltip.Trigger
       ref={setRefs}
       render={<span />}
-      id={textId}
       className={cx(styles['Truncate-Text'], styles[`Truncate-Text_mode_${mode}`], className)}
       // Reaching the full text by keyboard only makes sense while some of it is hidden.
       tabIndex={truncated && hasTooltip ? 0 : undefined}
@@ -289,8 +276,8 @@ const Text = React.forwardRef<HTMLSpanElement, TruncateTextProps>(function Text(
     >
       {mode === 'middle' ? (
         <>
-          {/* Both halves are in the DOM, so the text a screen reader announces and the
-              text a selection copies are the whole value, ellipsis or not. */}
+          {/* Both halves stay in the DOM, so a selection copies the whole value,
+              ellipsis or not. */}
           <span ref={startRef} className={styles['Truncate-Start']}>
             {start}
           </span>
@@ -361,7 +348,7 @@ const Toggle = React.forwardRef<HTMLButtonElement, TruncateToggleProps>(function
   { children, className, ...rest },
   ref,
 ) {
-  const { mode, expanded, overflowing, textId, toggle } = useTruncateContext('Toggle');
+  const { mode, expanded, overflowing, toggle } = useTruncateContext('Toggle');
 
   // Only a clamp holds lines back, and only an overflowing one has anything to reveal.
   if (mode !== 'clamp' || !overflowing) {
@@ -373,8 +360,6 @@ const Toggle = React.forwardRef<HTMLButtonElement, TruncateToggleProps>(function
       ref={ref}
       type="button"
       className={cx(styles['Truncate-Toggle'], className)}
-      aria-expanded={expanded}
-      aria-controls={textId}
       onClick={toggle}
       {...rest}
     >

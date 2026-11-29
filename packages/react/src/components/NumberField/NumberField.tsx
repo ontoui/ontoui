@@ -176,8 +176,6 @@ export interface NumberFieldDecrementProps {
   /** Overrides the default minus icon. */
   children?: React.ReactNode;
   className?: string;
-  /** Defaults to `"Decrease"`. Set it to translate the button. */
-  'aria-label'?: string;
 }
 
 const Decrement = React.forwardRef<HTMLButtonElement, NumberFieldDecrementProps>(function Decrement(
@@ -189,7 +187,7 @@ const Decrement = React.forwardRef<HTMLButtonElement, NumberFieldDecrementProps>
   return (
     <BaseNumberField.Decrement ref={ref} className={cls} {...rest}>
       {children ?? (
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
           <path d="M2.5 6h7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
       )}
@@ -202,8 +200,6 @@ export interface NumberFieldIncrementProps {
   /** Overrides the default plus icon. */
   children?: React.ReactNode;
   className?: string;
-  /** Defaults to `"Increase"`. Set it to translate the button. */
-  'aria-label'?: string;
 }
 
 const Increment = React.forwardRef<HTMLButtonElement, NumberFieldIncrementProps>(function Increment(
@@ -215,7 +211,7 @@ const Increment = React.forwardRef<HTMLButtonElement, NumberFieldIncrementProps>
   return (
     <BaseNumberField.Increment ref={ref} className={cls} {...rest}>
       {children ?? (
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
           <path
             d="M6 2.5v7M2.5 6h7"
             stroke="currentColor"
@@ -259,7 +255,7 @@ const ScrubArea = React.forwardRef<HTMLSpanElement, NumberFieldScrubAreaProps>(f
     <BaseNumberField.ScrubArea ref={ref} className={cls} direction={direction} {...rest}>
       {children}
       <BaseNumberField.ScrubAreaCursor className={styles['NumberField-ScrubAreaCursor']}>
-        <svg width="26" height="14" viewBox="0 0 26 14" fill="none" aria-hidden="true">
+        <svg width="26" height="14" viewBox="0 0 26 14" fill="none">
           <path
             d="M1 7L6.5 2.5V5.5H19.5V2.5L25 7L19.5 11.5V8.5H6.5V11.5L1 7Z"
             fill="currentColor"

@@ -41,16 +41,12 @@ export function FilePopup({ anchor, onAttach, onClose }: FilePopupProps) {
       <div
         ref={ref}
         className={cx('pm-file-popup', styles.card)}
-        role="dialog"
-        aria-label="Add file"
         style={style}
         onKeyDown={onKeyDown}
       >
-        <div role="tablist" aria-label="File source" className={styles.tabs}>
+        <div className={styles.tabs}>
           <button
             type="button"
-            role="tab"
-            aria-selected={false}
             disabled
             title="Uploads aren't available yet"
             className={styles.tab}
@@ -59,8 +55,6 @@ export function FilePopup({ anchor, onAttach, onClose }: FilePopupProps) {
           </button>
           <button
             type="button"
-            role="tab"
-            aria-selected={tab === 'link'}
             onClick={() => setTab('link')}
             className={cx(styles.tab, tab === 'link' && styles.active)}
           >
@@ -76,7 +70,6 @@ export function FilePopup({ anchor, onAttach, onClose }: FilePopupProps) {
               value={url}
               onChange={(event) => setUrl(event.target.value)}
               placeholder="Paste the file link…"
-              aria-label="File URL"
               className={styles.input}
             />
             <button type="submit" disabled={!trimmed} className={styles.attachButton}>

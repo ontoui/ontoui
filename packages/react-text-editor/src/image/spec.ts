@@ -30,7 +30,7 @@ const alignButtons: ReadonlyArray<{
 const iconMarkup = new Map(
   alignButtons.map(({ align, icon }) => [
     align,
-    renderToStaticMarkup(createElement(icon, { size: 16, 'aria-hidden': true })),
+    renderToStaticMarkup(createElement(icon, { size: 16 })),
   ]),
 );
 
@@ -45,7 +45,6 @@ function createImageOverlay(): HTMLDivElement {
     button.type = 'button';
     button.setAttribute('imagealign', align);
     button.title = label;
-    button.setAttribute('aria-label', label);
     button.innerHTML = iconMarkup.get(align) ?? '';
     overlay.appendChild(button);
   }

@@ -9,9 +9,6 @@ export interface ChipRootProps {
   id?: string;
   className?: string;
   color?: ChipColor;
-  /** Accessible name. Pair with `role="img"` when the chip has no `Chip.Text`. */
-  'aria-label'?: string;
-  role?: string;
 }
 
 const Root = React.forwardRef<HTMLSpanElement, ChipRootProps>(function Root(
@@ -40,7 +37,7 @@ const Icon = React.forwardRef<HTMLSpanElement, ChipIconProps>(function Icon(
   const cls = [styles['Chip-Icon'], className].filter(Boolean).join(' ');
 
   return (
-    <span ref={ref} className={cls} aria-hidden="true" {...rest}>
+    <span ref={ref} className={cls} {...rest}>
       {children}
     </span>
   );

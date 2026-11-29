@@ -141,7 +141,6 @@ Indicator.displayName = 'Slider.Indicator';
 export interface SliderThumbProps {
   className?: string;
   index?: number;
-  'aria-label'?: string;
   disabled?: boolean;
   tabIndex?: number;
 }

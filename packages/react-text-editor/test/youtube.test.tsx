@@ -33,10 +33,10 @@ describe('youtube', () => {
 
     // ...and the popup opens straight away with just the link field — no source
     // tabs, unlike the video popup.
-    expect(await screen.findByLabelText('YouTube URL')).toBeTruthy();
+    expect(await screen.findByPlaceholderText('Paste a YouTube link…')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Embed video' })).toBeTruthy();
-    expect(screen.queryByRole('tablist')).toBeNull();
-    expect(screen.queryByRole('tab')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Upload' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Link' })).toBeNull();
   });
 
   it('embeds a YouTube video, normalizing a watch URL to an embed URL', async () => {
@@ -44,7 +44,7 @@ describe('youtube', () => {
     render(<Editor ref={ref} defaultContent="<p></p>" />);
     await pickYouTube(ref);
 
-    fireEvent.change(await screen.findByLabelText('YouTube URL'), {
+    fireEvent.change(await screen.findByPlaceholderText('Paste a YouTube link…'), {
       target: { value: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' },
     });
     fireEvent.click(screen.getByRole('button', { name: 'Embed video' }));

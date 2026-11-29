@@ -34,89 +34,82 @@ export type KbdKeyName =
   | 'pageup'
   | 'pagedown';
 
-interface KeyLegend {
-  /** What a sighted user sees. */
-  glyph: string;
-  /** What a screen reader announces, since most of the glyphs above read as nonsense. */
-  label: string;
-}
-
-const KEYS: Record<KbdKeyName, Record<ResolvedPlatform, KeyLegend>> = {
+const KEYS: Record<KbdKeyName, Record<ResolvedPlatform, string>> = {
   mod: {
-    apple: { glyph: '⌘', label: 'Command' },
-    other: { glyph: 'Ctrl', label: 'Control' },
+    apple: '⌘',
+    other: 'Ctrl',
   },
   meta: {
-    apple: { glyph: '⌘', label: 'Command' },
-    other: { glyph: 'Win', label: 'Windows' },
+    apple: '⌘',
+    other: 'Win',
   },
   ctrl: {
-    apple: { glyph: '⌃', label: 'Control' },
-    other: { glyph: 'Ctrl', label: 'Control' },
+    apple: '⌃',
+    other: 'Ctrl',
   },
   alt: {
-    apple: { glyph: '⌥', label: 'Option' },
-    other: { glyph: 'Alt', label: 'Alt' },
+    apple: '⌥',
+    other: 'Alt',
   },
   shift: {
-    apple: { glyph: '⇧', label: 'Shift' },
-    other: { glyph: 'Shift', label: 'Shift' },
+    apple: '⇧',
+    other: 'Shift',
   },
   enter: {
-    apple: { glyph: '⏎', label: 'Enter' },
-    other: { glyph: 'Enter', label: 'Enter' },
+    apple: '⏎',
+    other: 'Enter',
   },
   escape: {
-    apple: { glyph: 'Esc', label: 'Escape' },
-    other: { glyph: 'Esc', label: 'Escape' },
+    apple: 'Esc',
+    other: 'Esc',
   },
   tab: {
-    apple: { glyph: '⇥', label: 'Tab' },
-    other: { glyph: 'Tab', label: 'Tab' },
+    apple: '⇥',
+    other: 'Tab',
   },
   backspace: {
-    apple: { glyph: '⌫', label: 'Backspace' },
-    other: { glyph: 'Backspace', label: 'Backspace' },
+    apple: '⌫',
+    other: 'Backspace',
   },
   delete: {
-    apple: { glyph: '⌦', label: 'Delete' },
-    other: { glyph: 'Del', label: 'Delete' },
+    apple: '⌦',
+    other: 'Del',
   },
   space: {
-    apple: { glyph: 'Space', label: 'Space' },
-    other: { glyph: 'Space', label: 'Space' },
+    apple: 'Space',
+    other: 'Space',
   },
   up: {
-    apple: { glyph: '↑', label: 'Up Arrow' },
-    other: { glyph: '↑', label: 'Up Arrow' },
+    apple: '↑',
+    other: '↑',
   },
   down: {
-    apple: { glyph: '↓', label: 'Down Arrow' },
-    other: { glyph: '↓', label: 'Down Arrow' },
+    apple: '↓',
+    other: '↓',
   },
   left: {
-    apple: { glyph: '←', label: 'Left Arrow' },
-    other: { glyph: '←', label: 'Left Arrow' },
+    apple: '←',
+    other: '←',
   },
   right: {
-    apple: { glyph: '→', label: 'Right Arrow' },
-    other: { glyph: '→', label: 'Right Arrow' },
+    apple: '→',
+    other: '→',
   },
   home: {
-    apple: { glyph: '↖', label: 'Home' },
-    other: { glyph: 'Home', label: 'Home' },
+    apple: '↖',
+    other: 'Home',
   },
   end: {
-    apple: { glyph: '↘', label: 'End' },
-    other: { glyph: 'End', label: 'End' },
+    apple: '↘',
+    other: 'End',
   },
   pageup: {
-    apple: { glyph: '⇞', label: 'Page Up' },
-    other: { glyph: 'PgUp', label: 'Page Up' },
+    apple: '⇞',
+    other: 'PgUp',
   },
   pagedown: {
-    apple: { glyph: '⇟', label: 'Page Down' },
-    other: { glyph: 'PgDn', label: 'Page Down' },
+    apple: '⇟',
+    other: 'PgDn',
   },
 };
 
@@ -165,9 +158,6 @@ export interface KbdRootProps {
    * @default 'auto'
    */
   platform?: KbdPlatform;
-  /** Accessible name for the whole combination. Overrides the names of the nested keys. */
-  'aria-label'?: string;
-  role?: string;
 }
 
 const Root = React.forwardRef<HTMLElement, KbdRootProps>(function Root(
@@ -191,8 +181,8 @@ export interface KbdKeyProps {
   children?: React.ReactNode;
   className?: string;
   /**
-   * Render a known key by name, picking the glyph for the current platform and
-   * announcing it in words. Use `children` instead for plain keys such as `K`.
+   * Render a known key by name, picking the glyph for the current platform.
+   * Use `children` instead for plain keys such as `K`.
    */
   name?: KbdKeyName;
   /**
@@ -210,23 +200,9 @@ const Key = React.forwardRef<HTMLElement, KbdKeyProps>(function Key(
   const cls = [styles['Kbd-Key'], className].filter(Boolean).join(' ');
   const legend = name ? KEYS[name][resolved] : undefined;
 
-  // Without a name there is nothing to translate — render the content as given so
-  // plain keys stay a single text node.
-  if (!legend) {
-    return (
-      <kbd ref={ref} className={cls} {...rest}>
-        {children}
-      </kbd>
-    );
-  }
-
   return (
     <kbd ref={ref} className={cls} {...rest}>
-      <span aria-hidden="true">{children ?? legend.glyph}</span>
-      {/* `<kbd>` has no ARIA role, so aria-label on it is unreliable; visually
-          hidden text is. The trailing space keeps adjacent keys from being
-          announced as one run-together word. */}
-      <span className={styles['Kbd-Label']}>{`${legend.label} `}</span>
+      {children ?? legend}
     </kbd>
   );
 });
@@ -244,7 +220,7 @@ const Separator = React.forwardRef<HTMLSpanElement, KbdSeparatorProps>(function 
   const cls = [styles['Kbd-Separator'], className].filter(Boolean).join(' ');
 
   return (
-    <span ref={ref} className={cls} aria-hidden="true" {...rest}>
+    <span ref={ref} className={cls} {...rest}>
       {children}
     </span>
   );

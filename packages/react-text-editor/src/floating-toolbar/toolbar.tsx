@@ -68,8 +68,6 @@ export function FloatingToolbar({
   return (
     <div
       className={cx('pm-toolbar', styles.toolbar)}
-      role="toolbar"
-      aria-label="Text formatting"
       style={{ left: position.left, top: position.top }}
       // Keep the editor selection intact while clicking the toolbar.
       onMouseDown={(event) => event.preventDefault()}
@@ -80,8 +78,6 @@ export function FloatingToolbar({
           <button
             key={item.name}
             type="button"
-            aria-label={item.name}
-            aria-pressed={isActive}
             title={`${item.name} (${item.shortcut})`}
             className={cx(
               'pm-toolbar__button',
@@ -98,8 +94,6 @@ export function FloatingToolbar({
 
       <button
         type="button"
-        aria-label="Link"
-        aria-pressed={linkActive}
         title="Link"
         className={cx(
           'pm-toolbar__button',
@@ -112,14 +106,11 @@ export function FloatingToolbar({
         <LinkIcon />
       </button>
 
-      <span aria-hidden className={cx('pm-toolbar__divider', styles.divider)} />
+      <span className={cx('pm-toolbar__divider', styles.divider)} />
 
       <div ref={colorRef} className={styles.colorWrap}>
         <button
           type="button"
-          aria-label="Text color"
-          aria-haspopup="menu"
-          aria-expanded={colorOpen}
           title="Text color"
           className={cx(
             'pm-toolbar__button pm-toolbar__color',
@@ -131,7 +122,6 @@ export function FloatingToolbar({
           onClick={() => setColorOpen((open) => !open)}
         >
           <span
-            aria-hidden
             className={styles.colorPreview}
             style={{
               color: textColor ?? 'inherit',
@@ -161,7 +151,6 @@ export function FloatingToolbar({
 function LinkIcon() {
   return (
     <svg
-      aria-hidden
       width="16"
       height="16"
       viewBox="0 0 24 24"

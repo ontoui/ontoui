@@ -57,7 +57,7 @@ describe('Chip', () => {
     expect(screen.getByTestId('chip')).toHaveAttribute('id', 'status');
   });
 
-  it('renders an icon hidden from screen readers', () => {
+  it('renders an icon part', () => {
     render(
       <Chip.Root>
         <Chip.Icon data-testid="icon">
@@ -68,18 +68,6 @@ describe('Chip', () => {
     );
     const icon = screen.getByTestId('icon');
     expect(icon).toHaveClass('Chip-Icon');
-    expect(icon).toHaveAttribute('aria-hidden', 'true');
-  });
-
-  it('names an icon-only chip through role and aria-label', () => {
-    render(
-      <Chip.Root role="img" aria-label="Published">
-        <Chip.Icon>
-          <svg />
-        </Chip.Icon>
-      </Chip.Root>,
-    );
-    expect(screen.getByRole('img', { name: 'Published' })).toBeInTheDocument();
   });
 
   it('forwards refs', () => {

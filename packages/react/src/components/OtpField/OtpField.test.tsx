@@ -6,10 +6,10 @@ describe('OtpField', () => {
     it('renders children', () => {
       render(
         <OtpField.Root length={4} data-testid="root">
-          <OtpField.Input aria-label="Character 1 of 4" />
-          <OtpField.Input aria-label="Character 2 of 4" />
-          <OtpField.Input aria-label="Character 3 of 4" />
-          <OtpField.Input aria-label="Character 4 of 4" />
+          <OtpField.Input />
+          <OtpField.Input />
+          <OtpField.Input />
+          <OtpField.Input />
         </OtpField.Root>,
       );
       expect(screen.getByTestId('root')).toBeInTheDocument();
@@ -80,13 +80,13 @@ describe('OtpField', () => {
     it('renders a separator', () => {
       render(
         <OtpField.Root length={6}>
-          <OtpField.Input aria-label="Character 1 of 6" />
-          <OtpField.Input aria-label="Character 2 of 6" />
-          <OtpField.Input aria-label="Character 3 of 6" />
+          <OtpField.Input />
+          <OtpField.Input />
+          <OtpField.Input />
           <OtpField.Separator data-testid="sep" />
-          <OtpField.Input aria-label="Character 4 of 6" />
-          <OtpField.Input aria-label="Character 5 of 6" />
-          <OtpField.Input aria-label="Character 6 of 6" />
+          <OtpField.Input />
+          <OtpField.Input />
+          <OtpField.Input />
         </OtpField.Root>,
       );
       expect(screen.getByTestId('sep')).toBeInTheDocument();
@@ -95,9 +95,9 @@ describe('OtpField', () => {
     it('applies correct CSS class', () => {
       render(
         <OtpField.Root length={2}>
-          <OtpField.Input aria-label="Character 1 of 2" />
+          <OtpField.Input />
           <OtpField.Separator data-testid="sep" />
-          <OtpField.Input aria-label="Character 2 of 2" />
+          <OtpField.Input />
         </OtpField.Root>,
       );
       expect(screen.getByTestId('sep')).toHaveClass('OtpField-Separator');
@@ -106,9 +106,9 @@ describe('OtpField', () => {
     it('applies custom className', () => {
       render(
         <OtpField.Root length={2}>
-          <OtpField.Input aria-label="Character 1 of 2" />
+          <OtpField.Input />
           <OtpField.Separator data-testid="sep" className="custom-sep" />
-          <OtpField.Input aria-label="Character 2 of 2" />
+          <OtpField.Input />
         </OtpField.Root>,
       );
       expect(screen.getByTestId('sep')).toHaveClass('OtpField-Separator', 'custom-sep');

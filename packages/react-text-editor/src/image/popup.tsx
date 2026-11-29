@@ -38,16 +38,12 @@ export function ImagePopup({ anchor, onEmbed, onClose }: ImagePopupProps) {
       <div
         ref={ref}
         className={cx('pm-image-popup', styles.card)}
-        role="dialog"
-        aria-label="Add image"
         style={style}
         onKeyDown={onKeyDown}
       >
-        <div role="tablist" aria-label="Image source" className={styles.tabs}>
+        <div className={styles.tabs}>
           <button
             type="button"
-            role="tab"
-            aria-selected={false}
             disabled
             title="Uploads aren't available yet"
             className={styles.tab}
@@ -56,8 +52,6 @@ export function ImagePopup({ anchor, onEmbed, onClose }: ImagePopupProps) {
           </button>
           <button
             type="button"
-            role="tab"
-            aria-selected={tab === 'link'}
             onClick={() => setTab('link')}
             className={cx(styles.tab, tab === 'link' && styles.active)}
           >
@@ -73,7 +67,6 @@ export function ImagePopup({ anchor, onEmbed, onClose }: ImagePopupProps) {
               value={url}
               onChange={(event) => setUrl(event.target.value)}
               placeholder="Paste the image link…"
-              aria-label="Image URL"
               className={styles.input}
             />
             <button type="submit" disabled={!trimmed} className={styles.embedButton}>

@@ -30,10 +30,10 @@ describe('vimeo', () => {
     expect(found).toBe(true);
 
     // The popup opens straight away with just the link field — no source tabs.
-    expect(await screen.findByLabelText('Vimeo URL')).toBeTruthy();
+    expect(await screen.findByPlaceholderText('Paste a Vimeo link…')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Embed video' })).toBeTruthy();
-    expect(screen.queryByRole('tablist')).toBeNull();
-    expect(screen.queryByRole('tab')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Upload' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Link' })).toBeNull();
   });
 
   it('embeds a Vimeo video, normalizing a share URL to a player URL', async () => {
@@ -41,7 +41,7 @@ describe('vimeo', () => {
     render(<Editor ref={ref} defaultContent="<p></p>" />);
     await pickVimeo(ref);
 
-    fireEvent.change(await screen.findByLabelText('Vimeo URL'), {
+    fireEvent.change(await screen.findByPlaceholderText('Paste a Vimeo link…'), {
       target: { value: 'https://vimeo.com/76979871' },
     });
     fireEvent.click(screen.getByRole('button', { name: 'Embed video' }));

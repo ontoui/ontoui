@@ -26,9 +26,7 @@ export function DateChip({
   };
   return (
     <span
-      role="button"
       tabIndex={0}
-      aria-label="Change date"
       className={cx(
         'pm-date-chip',
         styles.chip,
@@ -38,7 +36,7 @@ export function DateChip({
       onClick={onOpen}
       onKeyDown={activate}
     >
-      <Calendar size={13} aria-hidden className={styles.icon} />
+      <Calendar size={13} className={styles.icon} />
       {formatDate(value)}
     </span>
   );

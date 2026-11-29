@@ -15,8 +15,6 @@ export interface ButtonRootProps {
   /** What the button does inside a form. Defaults to `button`, which submits nothing. */
   type?: ButtonType;
   disabled?: boolean;
-  /** Accessible name. Required when the button has no `Button.Text`. */
-  'aria-label'?: string;
   onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
   onFocus?: (event: React.FocusEvent<HTMLButtonElement>) => void;
   onBlur?: (event: React.FocusEvent<HTMLButtonElement>) => void;
@@ -50,7 +48,7 @@ const Icon = React.forwardRef<HTMLSpanElement, ButtonIconProps>(function Icon(
   const cls = [styles['Button-Icon'], className].filter(Boolean).join(' ');
 
   return (
-    <span ref={ref} className={cls} aria-hidden="true" {...rest}>
+    <span ref={ref} className={cls} {...rest}>
       {children}
     </span>
   );

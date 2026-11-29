@@ -8,7 +8,14 @@ import { Sparkline } from './Sparkline';
  */
 function renderSparkline(props: Partial<React.ComponentProps<typeof Sparkline.Root>> = {}) {
   return render(
-    <Sparkline.Root data={[0, 10, 5]} width={100} height={20} padding={0} {...props}>
+    <Sparkline.Root
+      data-testid="root"
+      data={[0, 10, 5]}
+      width={100}
+      height={20}
+      padding={0}
+      {...props}
+    >
       <Sparkline.Baseline data-testid="baseline" />
       <Sparkline.Area data-testid="area" />
       <Sparkline.Line data-testid="line" />
@@ -22,7 +29,14 @@ function renderBars(
   barsProps: Partial<React.ComponentProps<typeof Sparkline.Bars>> = {},
 ) {
   return render(
-    <Sparkline.Root data={[1, 2, 3, 4]} width={100} height={20} padding={0} {...props}>
+    <Sparkline.Root
+      data-testid="root"
+      data={[1, 2, 3, 4]}
+      width={100}
+      height={20}
+      padding={0}
+      {...props}
+    >
       <Sparkline.Bars data-testid="bars" {...barsProps} />
     </Sparkline.Root>,
   );
@@ -33,16 +47,9 @@ function bars(): SVGRectElement[] {
 }
 
 describe('Sparkline', () => {
-  it('renders an image with the series as its accessible name', () => {
-    renderSparkline();
-    expect(screen.getByRole('img')).toHaveAccessibleName(
-      'Sparkline: 3 points, from 0 to 5, trending up (low 0, high 10)',
-    );
-  });
-
   it('draws into a box of the given size', () => {
     renderSparkline({ width: 64, height: 16 });
-    const root = screen.getByRole('img');
+    const root = screen.getByTestId('root');
     expect(root).toHaveAttribute('viewBox', '0 0 64 16');
     expect(root).toHaveAttribute('width', '64');
     expect(root).toHaveAttribute('height', '16');
@@ -50,17 +57,17 @@ describe('Sparkline', () => {
 
   it('applies custom className alongside its own', () => {
     renderSparkline({ className: 'custom' });
-    expect(screen.getByRole('img')).toHaveClass('Sparkline', 'custom');
+    expect(screen.getByTestId('root')).toHaveClass('Sparkline', 'custom');
   });
 
   it('applies the color class', () => {
     renderSparkline({ color: 'danger' });
-    expect(screen.getByRole('img')).toHaveClass('Sparkline_color_danger');
+    expect(screen.getByTestId('root')).toHaveClass('Sparkline_color_danger');
   });
 
   it('defaults to the neutral color', () => {
     renderSparkline();
-    expect(screen.getByRole('img')).toHaveClass('Sparkline_color_default');
+    expect(screen.getByTestId('root')).toHaveClass('Sparkline_color_default');
   });
 
   it('throws when a part is rendered outside the root', () => {
@@ -69,67 +76,6 @@ describe('Sparkline', () => {
       'Sparkline.Line must be rendered inside Sparkline.Root.',
     );
     error.mockRestore();
-  });
-
-  describe('accessible name', () => {
-    it('names the direction the series moved in', () => {
-      renderSparkline({ data: [10, 3, 4] });
-      expect(screen.getByRole('img')).toHaveAccessibleName(
-        'Sparkline: 3 points, from 10 to 4, trending down (low 3, high 10)',
-      );
-    });
-
-    it('calls a series that ends where it started flat', () => {
-      renderSparkline({ data: [5, 1, 5] });
-      expect(screen.getByRole('img')).toHaveAccessibleName(
-        'Sparkline: 3 points, from 5 to 5, flat (low 1, high 5)',
-      );
-    });
-
-    it('reads a single reading as the value itself', () => {
-      renderSparkline({ data: [7] });
-      expect(screen.getByRole('img')).toHaveAccessibleName('Sparkline: one point, 7');
-    });
-
-    it('says so when there is nothing to plot', () => {
-      renderSparkline({ data: [] });
-      expect(screen.getByRole('img')).toHaveAccessibleName('Sparkline: no data');
-    });
-
-    it('counts only the points that are plottable', () => {
-      renderSparkline({ data: [1, null, 3] });
-      expect(screen.getByRole('img')).toHaveAccessibleName(
-        'Sparkline: 2 points, from 1 to 3, trending up (low 1, high 3)',
-      );
-    });
-
-    it('formats the numbers with the given Intl options', () => {
-      renderSparkline({
-        data: [1200, 3400],
-        locale: 'en-US',
-        format: { style: 'currency', currency: 'USD', maximumFractionDigits: 0 },
-      });
-      expect(screen.getByRole('img')).toHaveAccessibleName(
-        'Sparkline: 2 points, from $1,200 to $3,400, trending up (low $1,200, high $3,400)',
-      );
-    });
-
-    it('hands the summary to a custom wording', () => {
-      renderSparkline({
-        getAriaLabel: (summary) =>
-          `${summary.count} weeks, ${summary.direction}, last ${summary.format(summary.last!)}`,
-      });
-      expect(screen.getByRole('img')).toHaveAccessibleName('3 weeks, up, last 5');
-    });
-
-    it('gives way to an aria-label passed directly', () => {
-      render(
-        <Sparkline.Root data={[1, 2]} aria-label="Revenue, last 7 days">
-          <Sparkline.Line />
-        </Sparkline.Root>,
-      );
-      expect(screen.getByRole('img')).toHaveAccessibleName('Revenue, last 7 days');
-    });
   });
 
   describe('line', () => {

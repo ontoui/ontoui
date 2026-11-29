@@ -87,7 +87,6 @@ class BlockHandleView implements PluginView {
     this.handle.className = 'pm-block-handle';
     this.handle.setAttribute('draggable', 'true');
     this.handle.setAttribute('contenteditable', 'false');
-    this.handle.setAttribute('aria-label', 'Drag to move; click for actions');
     this.handle.style.cssText =
       `position:absolute;top:0;left:0;width:${HANDLE_WIDTH}px;height:${HANDLE_HEIGHT}px;` +
       'display:flex;align-items:center;justify-content:center;border-radius:6px;' +
@@ -261,9 +260,8 @@ class BlockHandleView implements PluginView {
   ): HTMLButtonElement {
     const button = document.createElement('button');
     button.type = 'button';
-    // The icon is aria-hidden so the button's accessible name stays the label.
     button.innerHTML =
-      `<span aria-hidden="true" style="display:flex;flex-shrink:0;opacity:0.75">${icon}</span>` +
+      `<span style="display:flex;flex-shrink:0;opacity:0.75">${icon}</span>` +
       `<span>${label}</span>`;
     button.style.cssText = MENU_ITEM_CSS + `color:${danger ? '#c0392b' : '#222'};`;
     // Pointerdown (not click) so the action fires before focus/selection moves,

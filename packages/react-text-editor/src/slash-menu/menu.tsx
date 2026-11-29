@@ -24,7 +24,6 @@ export function SlashMenu({ items, activeIndex, anchor, onHover, onSelect }: Sla
     <div
       ref={ref}
       className={cx('pm-slash-menu', styles.menu)}
-      role="listbox"
       style={style}
       // Keep the editor selection intact while clicking the menu.
       onMouseDown={(event) => event.preventDefault()}
@@ -36,15 +35,9 @@ export function SlashMenu({ items, activeIndex, anchor, onHover, onSelect }: Sla
         const Icon = item.icon;
         return (
           <Fragment key={item.title}>
-            {startsGroup && (
-              <div className={cx('pm-slash-group', styles.group)} role="presentation">
-                {item.group}
-              </div>
-            )}
+            {startsGroup && <div className={cx('pm-slash-group', styles.group)}>{item.group}</div>}
             <button
               type="button"
-              role="option"
-              aria-selected={active}
               className={cx(
                 'pm-slash-item',
                 styles.item,
@@ -54,7 +47,7 @@ export function SlashMenu({ items, activeIndex, anchor, onHover, onSelect }: Sla
               onMouseEnter={() => onHover(i)}
               onClick={() => onSelect(i)}
             >
-              <Icon className={cx('pm-slash-item-icon', styles.icon)} size={18} aria-hidden />
+              <Icon className={cx('pm-slash-item-icon', styles.icon)} size={18} />
               <span className={styles.text}>
                 <span className={styles.title}>{item.title}</span>
                 <span className={styles.description}>{item.description}</span>

@@ -8,6 +8,4 @@ export type {
   SparklineBaselineProps,
   SparklineColor,
   SparklineSpotPoint,
-  SparklineDirection,
-  SparklineSummary,
 } from './Sparkline';

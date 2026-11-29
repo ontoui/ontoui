@@ -16,9 +16,7 @@ export function AddFileBlock({ selected, onOpen }: { selected: boolean; onOpen: 
   };
   return (
     <div
-      role="button"
       tabIndex={0}
-      aria-label="Add file"
       className={cx(
         'pm-file-placeholder',
         styles.block,
@@ -28,7 +26,7 @@ export function AddFileBlock({ selected, onOpen }: { selected: boolean; onOpen: 
       onClick={onOpen}
       onKeyDown={activate}
     >
-      <FileIcon size={18} aria-hidden className={styles.icon} />
+      <FileIcon size={18} className={styles.icon} />
       <span>Add file</span>
     </div>
   );

@@ -30,7 +30,6 @@ export function LinkTooltip({
   return (
     <div
       className={cx('pm-link-tooltip', styles.tooltip)}
-      role="tooltip"
       style={{ left: position.left, top: position.top }}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}

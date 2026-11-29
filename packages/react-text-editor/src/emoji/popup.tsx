@@ -27,8 +27,6 @@ export function EmojiPopup({ position, onSelect, onClose }: EmojiPopupProps) {
       <div className={styles.backdrop} onMouseDown={onClose} />
       <div
         className={cx('pm-emoji-popup', styles.card)}
-        role="dialog"
-        aria-label="Pick an emoji"
         style={{ left: position.left, top: position.top }}
         onKeyDown={(event) => {
           if (event.key === 'Escape') onClose();

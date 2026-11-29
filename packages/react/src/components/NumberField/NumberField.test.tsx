@@ -143,7 +143,7 @@ describe('NumberField', () => {
   });
 
   describe('NumberField.Increment / NumberField.Decrement', () => {
-    it('have accessible names by default', () => {
+    it('are labelled Increase and Decrease by default', () => {
       renderField();
       expect(screen.getByRole('button', { name: 'Increase' })).toBeInTheDocument();
       expect(screen.getByRole('button', { name: 'Decrease' })).toBeInTheDocument();
@@ -197,17 +197,6 @@ describe('NumberField', () => {
       );
       expect(screen.getByRole('button', { name: 'Increase' })).toHaveTextContent('more');
       expect(screen.getByRole('button', { name: 'Decrease' })).toHaveTextContent('less');
-    });
-
-    it('accepts an aria-label override', () => {
-      render(
-        <NumberField.Root>
-          <NumberField.Group>
-            <NumberField.Increment aria-label="Augmenter" />
-          </NumberField.Group>
-        </NumberField.Root>,
-      );
-      expect(screen.getByRole('button', { name: 'Augmenter' })).toBeInTheDocument();
     });
   });
 

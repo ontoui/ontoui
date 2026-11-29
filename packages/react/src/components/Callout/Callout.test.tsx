@@ -57,16 +57,7 @@ describe('Callout', () => {
     expect(screen.getByTestId('callout')).toHaveAttribute('id', 'save-status');
   });
 
-  it('applies role', () => {
-    render(
-      <Callout.Root role="status">
-        <Callout.Text>Saved</Callout.Text>
-      </Callout.Root>,
-    );
-    expect(screen.getByRole('status')).toHaveTextContent('Saved');
-  });
-
-  it('renders an icon hidden from screen readers', () => {
+  it('renders an icon part', () => {
     render(
       <Callout.Root>
         <Callout.Icon data-testid="icon">
@@ -77,7 +68,6 @@ describe('Callout', () => {
     );
     const icon = screen.getByTestId('icon');
     expect(icon).toHaveClass('Callout-Icon');
-    expect(icon).toHaveAttribute('aria-hidden', 'true');
   });
 
   it('renders the text part', () => {

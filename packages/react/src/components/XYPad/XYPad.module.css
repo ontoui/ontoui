@@ -107,10 +107,8 @@
   background-color: #f3f4f6;
 }
 
-/* The two range inputs and the axis names they are labelled by: reachable by keyboard and
-   read by screen readers, never seen. */
-.XYPad-Input,
-.XYPad-AxisLabel {
+/* The two range inputs: reachable by keyboard, never seen. */
+.XYPad-Input {
   position: absolute;
   width: 1px;
   height: 1px;

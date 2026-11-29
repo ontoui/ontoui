@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { createRef } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -46,13 +46,13 @@ describe('emoji', () => {
     fireEvent.click(await screen.findByText('Emoji'));
 
     // The picker popup opens at the caret.
-    expect(await screen.findByRole('dialog', { name: 'Pick an emoji' })).toBeTruthy();
+    await waitFor(() => expect(document.querySelector('.pm-emoji-popup')).not.toBeNull());
 
     // Choosing an emoji drops its native character inline and closes the popup.
     fireEvent.click(screen.getByText('grinning'));
 
     expect(ref.current!.getHTML()).toBe('<p>😀</p>');
-    expect(screen.queryByRole('dialog', { name: 'Pick an emoji' })).toBeNull();
+    expect(document.querySelector('.pm-emoji-popup')).toBeNull();
     // The caret lands just after the inserted emoji so typing continues.
     expect(view.state.selection.empty).toBe(true);
   });
@@ -66,13 +66,13 @@ describe('emoji', () => {
       view.dispatch(view.state.tr.insertText('/'));
     });
     fireEvent.click(await screen.findByText('Emoji'));
-    await screen.findByRole('dialog', { name: 'Pick an emoji' });
+    await waitFor(() => expect(document.querySelector('.pm-emoji-popup')).not.toBeNull());
 
     act(() => {
       fireEvent.keyDown(view.dom, { key: 'Escape' });
     });
 
-    expect(screen.queryByRole('dialog', { name: 'Pick an emoji' })).toBeNull();
+    expect(document.querySelector('.pm-emoji-popup')).toBeNull();
     expect(ref.current!.getHTML()).toBe('<p></p>');
   });
 });

@@ -21,41 +21,29 @@ export interface ColorMenuProps {
  */
 export function ColorMenu({ textColor, backgroundColor, onPick }: ColorMenuProps) {
   return (
-    <div className={cx('pm-color-menu', styles.menu)} role="menu" aria-label="Text color">
-      <div className={cx('pm-color-menu__heading', styles.heading)} role="presentation">
-        Color
-      </div>
+    <div className={cx('pm-color-menu', styles.menu)}>
+      <div className={cx('pm-color-menu__heading', styles.heading)}>Color</div>
       {TEXT_COLORS.map((option) => (
         <ColorRow
           key={option.name}
           label={option.value ? option.name : 'Default'}
           active={sameColor(option.value, textColor)}
           swatch={
-            <span
-              aria-hidden
-              className={styles.swatch}
-              style={{ color: option.value ?? 'inherit' }}
-            >
+            <span className={styles.swatch} style={{ color: option.value ?? 'inherit' }}>
               A
             </span>
           }
           onPick={() => onPick('text', option.value)}
         />
       ))}
-      <div className={cx('pm-color-menu__heading', styles.heading)} role="presentation">
-        Background
-      </div>
+      <div className={cx('pm-color-menu__heading', styles.heading)}>Background</div>
       {BACKGROUND_COLORS.map((option) => (
         <ColorRow
           key={option.name}
           label={option.value ? `${option.name} background` : 'Default background'}
           active={sameColor(option.value, backgroundColor)}
           swatch={
-            <span
-              aria-hidden
-              className={styles.swatch}
-              style={{ background: option.value ?? 'transparent' }}
-            >
+            <span className={styles.swatch} style={{ background: option.value ?? 'transparent' }}>
               A
             </span>
           }
@@ -80,20 +68,13 @@ function ColorRow({
   return (
     <button
       type="button"
-      role="menuitemradio"
-      aria-label={label}
-      aria-checked={active}
       title={label}
       className={cx('pm-color-menu__row', styles.row, active && 'pm-color-menu__row--active')}
       onClick={onPick}
     >
       {swatch}
       <span className={styles.rowLabel}>{label}</span>
-      {active && (
-        <span aria-hidden className={styles.check}>
-          ✓
-        </span>
-      )}
+      {active && <span className={styles.check}>✓</span>}
     </button>
   );
 }

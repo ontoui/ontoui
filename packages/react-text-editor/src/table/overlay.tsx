@@ -186,8 +186,6 @@ function Grip({
   return (
     <div
       data-table-chrome
-      role="button"
-      aria-label={label}
       title={label}
       onPointerDown={onOpen}
       className={styles.grip}
@@ -211,8 +209,6 @@ function AddBar({
   return (
     <div
       data-table-chrome
-      role="button"
-      aria-label={label}
       title={label}
       onPointerDown={(event) => {
         event.preventDefault();
@@ -222,7 +218,7 @@ function AddBar({
       style={style}
     >
       <span className={styles.addBarInner}>
-        <Plus size={14} aria-hidden />
+        <Plus size={14} />
       </span>
     </div>
   );
@@ -314,7 +310,7 @@ function LineMenu({
             }}
             className={cx(styles.menuItem, item.danger && styles.menuItemDanger)}
           >
-            <Icon size={15} aria-hidden className={styles.menuItemIcon} />
+            <Icon size={15} className={styles.menuItemIcon} />
             {item.label}
           </button>
         );

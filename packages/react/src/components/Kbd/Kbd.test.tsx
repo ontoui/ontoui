@@ -9,12 +9,7 @@ function setPlatform(value: string) {
   Object.defineProperty(window.navigator, 'platform', { value, configurable: true });
 }
 
-/**
- * A named key draws its glyph for sighted users and follows it with a visually
- * hidden spoken label, so its text content is the two concatenated: `⌘Command`.
- * Asserting on the pair keeps both halves covered, and reads unambiguously for
- * keys such as `alt` that spell their label the same way they draw it.
- */
+/** The glyph a key renders for the platform in play. */
 function legendOf(testId: string) {
   return screen.getByTestId(testId).textContent?.trim();
 }
@@ -65,7 +60,7 @@ describe('Kbd', () => {
     expect(screen.getByTestId('key').tagName).toBe('KBD');
   });
 
-  it('renders a separator hidden from screen readers', () => {
+  it('renders a separator part', () => {
     render(
       <Kbd.Root>
         <Kbd.Key>⌘</Kbd.Key>
@@ -73,19 +68,7 @@ describe('Kbd', () => {
         <Kbd.Key>K</Kbd.Key>
       </Kbd.Root>,
     );
-    const separator = screen.getByTestId('separator');
-    expect(separator).toHaveClass('Kbd-Separator');
-    expect(separator).toHaveAttribute('aria-hidden', 'true');
-  });
-
-  it('names a symbol combination through role and aria-label', () => {
-    render(
-      <Kbd.Root role="img" aria-label="Command K">
-        <Kbd.Key>⌘</Kbd.Key>
-        <Kbd.Key>K</Kbd.Key>
-      </Kbd.Root>,
-    );
-    expect(screen.getByRole('img', { name: 'Command K' })).toBeInTheDocument();
+    expect(screen.getByTestId('separator')).toHaveClass('Kbd-Separator');
   });
 
   it('forwards refs', () => {
@@ -115,9 +98,9 @@ describe('Kbd', () => {
           <Kbd.Key name="backspace" data-testid="backspace" />
         </Kbd.Root>,
       );
-      expect(legendOf('mod')).toBe('⌘Command');
-      expect(legendOf('alt')).toBe('⌥Option');
-      expect(legendOf('backspace')).toBe('⌫Backspace');
+      expect(legendOf('mod')).toBe('⌘');
+      expect(legendOf('alt')).toBe('⌥');
+      expect(legendOf('backspace')).toBe('⌫');
     });
 
     it('renders word legends when the platform is other', () => {
@@ -128,25 +111,12 @@ describe('Kbd', () => {
           <Kbd.Key name="delete" data-testid="delete" />
         </Kbd.Root>,
       );
-      expect(legendOf('mod')).toBe('CtrlControl');
-      expect(legendOf('alt')).toBe('AltAlt');
-      expect(legendOf('delete')).toBe('DelDelete');
+      expect(legendOf('mod')).toBe('Ctrl');
+      expect(legendOf('alt')).toBe('Alt');
+      expect(legendOf('delete')).toBe('Del');
     });
 
-    it('hides the glyph from screen readers and exposes the label', () => {
-      render(
-        <Kbd.Root platform="apple">
-          <Kbd.Key name="mod" />
-        </Kbd.Root>,
-      );
-      expect(screen.getByText('⌘')).toHaveAttribute('aria-hidden', 'true');
-
-      const label = screen.getByText('Command');
-      expect(label).toHaveClass('Kbd-Label');
-      expect(label).not.toHaveAttribute('aria-hidden');
-    });
-
-    it('keeps the name label when children override the glyph', () => {
+    it('lets children override the glyph', () => {
       render(
         <Kbd.Root platform="apple">
           <Kbd.Key name="mod" data-testid="key">
@@ -154,18 +124,16 @@ describe('Kbd', () => {
           </Kbd.Key>
         </Kbd.Root>,
       );
-      expect(legendOf('key')).toBe('CmdCommand');
-      expect(screen.getByText('Cmd')).toHaveAttribute('aria-hidden', 'true');
+      expect(legendOf('key')).toBe('Cmd');
     });
 
-    it('renders no hidden label for a plain key', () => {
+    it('renders a plain key as written', () => {
       render(
         <Kbd.Root platform="apple">
           <Kbd.Key data-testid="key">K</Kbd.Key>
         </Kbd.Root>,
       );
       expect(legendOf('key')).toBe('K');
-      expect(screen.queryByText('K')).not.toHaveClass('Kbd-Label');
     });
 
     it('renders the same markup shape on both platforms', () => {
@@ -174,14 +142,14 @@ describe('Kbd', () => {
           <Kbd.Key name="shift" data-testid="key" />
         </Kbd.Root>,
       );
-      expect(legendOf('key')).toBe('⇧Shift');
+      expect(legendOf('key')).toBe('⇧');
 
       rerender(
         <Kbd.Root platform="other">
           <Kbd.Key name="shift" data-testid="key" />
         </Kbd.Root>,
       );
-      expect(legendOf('key')).toBe('ShiftShift');
+      expect(legendOf('key')).toBe('Shift');
     });
   });
 
@@ -193,7 +161,7 @@ describe('Kbd', () => {
           <Kbd.Key name="mod" data-testid="key" />
         </Kbd.Root>,
       );
-      expect(legendOf('key')).toBe('⌘Command');
+      expect(legendOf('key')).toBe('⌘');
     });
 
     it('falls back to word legends off Apple platforms', () => {
@@ -203,7 +171,7 @@ describe('Kbd', () => {
           <Kbd.Key name="mod" data-testid="key" />
         </Kbd.Root>,
       );
-      expect(legendOf('key')).toBe('CtrlControl');
+      expect(legendOf('key')).toBe('Ctrl');
     });
 
     it('inherits the platform from the root', () => {
@@ -213,7 +181,7 @@ describe('Kbd', () => {
           <Kbd.Key name="mod" data-testid="key" />
         </Kbd.Root>,
       );
-      expect(legendOf('key')).toBe('⌘Command');
+      expect(legendOf('key')).toBe('⌘');
     });
 
     it('lets a key override the root', () => {
@@ -222,13 +190,13 @@ describe('Kbd', () => {
           <Kbd.Key name="mod" platform="other" data-testid="key" />
         </Kbd.Root>,
       );
-      expect(legendOf('key')).toBe('CtrlControl');
+      expect(legendOf('key')).toBe('Ctrl');
     });
 
     it('detects for itself when rendered outside a root', () => {
       setPlatform('MacIntel');
       render(<Kbd.Key name="mod" data-testid="key" />);
-      expect(legendOf('key')).toBe('⌘Command');
+      expect(legendOf('key')).toBe('⌘');
     });
 
     it('prefers userAgentData when available', () => {
@@ -239,7 +207,7 @@ describe('Kbd', () => {
       });
 
       render(<Kbd.Key name="mod" data-testid="key" />);
-      expect(legendOf('key')).toBe('⌘Command');
+      expect(legendOf('key')).toBe('⌘');
 
       Reflect.deleteProperty(window.navigator, 'userAgentData');
     });

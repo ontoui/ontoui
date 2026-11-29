@@ -1,8 +1,6 @@
 import { EmbedPopup, type EmbedPopupConfig } from '../embed/popup.js';
 
 const config: EmbedPopupConfig = {
-  dialogLabel: 'Add Vimeo video',
-  inputLabel: 'Vimeo URL',
   inputPlaceholder: 'Paste a Vimeo link…',
   className: 'pm-vimeo-popup',
 };

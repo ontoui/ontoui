@@ -77,7 +77,6 @@ interface XYPadContextValue {
   yDirection: XYPadYDirection;
   disabled: boolean;
   dragging: boolean;
-  labelId: string;
   nameX: string | undefined;
   nameY: string | undefined;
   controlRef: React.MutableRefObject<HTMLDivElement | null>;
@@ -216,7 +215,6 @@ const Root = React.forwardRef<HTMLDivElement, XYPadRootProps>(function Root(
 
   const controlRef = React.useRef<HTMLDivElement | null>(null);
   const xInputRef = React.useRef<HTMLInputElement | null>(null);
-  const labelId = React.useId();
 
   // Several pointer moves can fire between two renders, so `value` — a render-time
   // snapshot — is one gesture behind by the time the next move reads it. This mirror is
@@ -366,7 +364,6 @@ const Root = React.forwardRef<HTMLDivElement, XYPadRootProps>(function Root(
     yDirection,
     disabled,
     dragging,
-    labelId,
     nameX,
     nameY,
     controlRef,
@@ -405,12 +402,11 @@ const Label = React.forwardRef<HTMLDivElement, XYPadLabelProps>(function Label(
   { children, className, ...rest },
   ref,
 ) {
-  const { labelId, disabled } = useXYPadContext('Label');
+  const { disabled } = useXYPadContext('Label');
 
   return (
     <div
       ref={ref}
-      id={labelId}
       className={cx(styles['XYPad-Label'], className)}
       data-disabled={disabled || undefined}
       {...rest}
@@ -515,7 +511,6 @@ const Grid = React.forwardRef<HTMLDivElement, XYPadGridProps>(function Grid(
   return (
     <div
       ref={ref}
-      aria-hidden="true"
       className={cx(styles['XYPad-Grid'], className)}
       style={{ ...gridVariables, ...style }}
       {...rest}
@@ -527,20 +522,10 @@ Grid.displayName = 'XYPad.Grid';
 export interface XYPadThumbProps {
   className?: string;
   style?: React.CSSProperties;
-  /**
-   * Accessible name for the horizontal axis, appended to `XYPad.Label`.
-   * @default 'Horizontal'
-   */
-  xLabel?: string;
-  /**
-   * Accessible name for the vertical axis, appended to `XYPad.Label`.
-   * @default 'Vertical'
-   */
-  yLabel?: string;
 }
 
 const Thumb = React.forwardRef<HTMLDivElement, XYPadThumbProps>(function Thumb(
-  { className, style, xLabel = 'Horizontal', yLabel = 'Vertical', ...rest },
+  { className, style, ...rest },
   ref,
 ) {
   const {
@@ -550,7 +535,6 @@ const Thumb = React.forwardRef<HTMLDivElement, XYPadThumbProps>(function Thumb(
     yDirection,
     disabled,
     dragging,
-    labelId,
     nameX,
     nameY,
     xInputRef,
@@ -559,8 +543,6 @@ const Thumb = React.forwardRef<HTMLDivElement, XYPadThumbProps>(function Thumb(
     setAxisFromInput,
   } = useXYPadContext('Thumb');
 
-  const xLabelId = `${labelId}-x`;
-  const yLabelId = `${labelId}-y`;
   const xFraction = fractionOf(value.x, xAxis);
   const yFraction = fractionOf(value.y, yAxis);
   const topFraction = yDirection === 'up' ? 1 - yFraction : yFraction;
@@ -574,9 +556,8 @@ const Thumb = React.forwardRef<HTMLDivElement, XYPadThumbProps>(function Thumb(
       style={{ left: percent(xFraction), top: percent(topFraction), ...style }}
       {...rest}
     >
-      {/* One range input per axis: each value is then announced and adjustable on its own,
-          and the pair submits with the form. `aria-labelledby` names the pad first, then
-          the axis — a missing `XYPad.Label` simply drops out of the name. */}
+      {/* One range input per axis: each value is then adjustable on its own, and the
+          pair submits with the form. */}
       <input
         ref={xInputRef}
         type="range"
@@ -587,7 +568,6 @@ const Thumb = React.forwardRef<HTMLDivElement, XYPadThumbProps>(function Thumb(
         value={value.x}
         name={nameX}
         disabled={disabled}
-        aria-labelledby={`${labelId} ${xLabelId}`}
         onKeyDown={(event) => handleKeyDown(event, 'x')}
         onKeyUp={commitKeyboard}
         onBlur={commitKeyboard}
@@ -602,19 +582,11 @@ const Thumb = React.forwardRef<HTMLDivElement, XYPadThumbProps>(function Thumb(
         value={value.y}
         name={nameY}
         disabled={disabled}
-        aria-orientation="vertical"
-        aria-labelledby={`${labelId} ${yLabelId}`}
         onKeyDown={(event) => handleKeyDown(event, 'y')}
         onKeyUp={commitKeyboard}
         onBlur={commitKeyboard}
         onChange={(event) => setAxisFromInput('y', event.target.valueAsNumber)}
       />
-      <span id={xLabelId} className={styles['XYPad-AxisLabel']}>
-        {xLabel}
-      </span>
-      <span id={yLabelId} className={styles['XYPad-AxisLabel']}>
-        {yLabel}
-      </span>
     </div>
   );
 });

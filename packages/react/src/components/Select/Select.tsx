@@ -83,7 +83,7 @@ const Trigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(function
     >
       <SelectBase.Value className={styles['Select-Value']} placeholder={placeholder} />
       <SelectBase.Icon className={styles['Select-Icon']}>
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
           <path
             d="M2 4l4 4 4-4"
             stroke="currentColor"
@@ -147,7 +147,7 @@ const Item = React.forwardRef<HTMLDivElement, SelectItemProps>(function Item(
     >
       <SelectBase.ItemText>{children}</SelectBase.ItemText>
       <SelectBase.ItemIndicator className={styles['Select-ItemIndicator']}>
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
           <path
             d="M2 6l3 3 5-5"
             stroke="currentColor"

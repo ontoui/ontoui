@@ -72,8 +72,6 @@ export function DatePopup({ position, value, onSelect, onClose }: DatePopupProps
       <div className={styles.backdrop} onMouseDown={onClose} />
       <div
         className={cx('pm-date-popup', styles.card)}
-        role="dialog"
-        aria-label="Pick a date"
         style={{ left: position.left, top: position.top }}
         onKeyDown={(event) => {
           if (event.key === 'Escape') onClose();

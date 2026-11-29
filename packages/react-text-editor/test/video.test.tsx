@@ -31,9 +31,9 @@ describe('video', () => {
     expect(found).toBe(true);
 
     // ...and the popup opens straight away, no extra click needed.
-    const upload = await screen.findByRole('tab', { name: 'Upload' });
+    const upload = await screen.findByRole('button', { name: 'Upload' });
     expect((upload as HTMLButtonElement).disabled).toBe(true);
-    expect(screen.getByRole('tab', { name: 'Link' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Link' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Embed video' })).toBeTruthy();
   });
 
@@ -42,7 +42,7 @@ describe('video', () => {
     render(<Editor ref={ref} defaultContent="<p></p>" />);
     await pickVideo(ref);
 
-    fireEvent.change(await screen.findByLabelText('Video URL'), {
+    fireEvent.change(await screen.findByPlaceholderText('Paste the video link…'), {
       target: { value: 'https://example.com/clip.mp4' },
     });
     fireEvent.click(screen.getByRole('button', { name: 'Embed video' }));

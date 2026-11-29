@@ -9,8 +9,6 @@ export type SparklineColor = 'default' | 'success' | 'warning' | 'danger';
 export type SparklineSpotPoint = 'first' | 'last' | 'min' | 'max' | number;
 
 /** Where the series ended up relative to where it started. */
-export type SparklineDirection = 'up' | 'down' | 'flat';
-
 function cx(...values: (string | false | undefined)[]): string {
   return values.filter(Boolean).join(' ');
 }
@@ -43,22 +41,6 @@ interface SparklinePoint {
   y: number;
 }
 
-/** What the series looks like as a whole, for wording its accessible name. */
-export interface SparklineSummary {
-  /** The plottable values, in order, with gaps dropped. */
-  values: number[];
-  /** How many of them there are. */
-  count: number;
-  first: number | null;
-  last: number | null;
-  min: number | null;
-  max: number | null;
-  /** `last` against `first`, or `null` when nothing is plottable. */
-  direction: SparklineDirection | null;
-  /** Formats a number with the root's `format` and `locale`. */
-  format: (value: number) => string;
-}
-
 interface SparklineContextValue {
   /** The drawing area, already inset by `padding`. */
   left: number;
@@ -77,7 +59,6 @@ interface SparklineContextValue {
   /** The left edge of a bar's band. */
   bandX: (index: number) => number;
   valueY: (value: number) => number;
-  summary: SparklineSummary;
 }
 
 const SparklineContext = React.createContext<SparklineContextValue | null>(null);
@@ -88,22 +69,6 @@ function useSparklineContext(part: string): SparklineContextValue {
     throw new Error(`Sparkline.${part} must be rendered inside Sparkline.Root.`);
   }
   return context;
-}
-
-function describe(summary: SparklineSummary): string {
-  const { count, first, last, min, max, direction, format } = summary;
-  if (count === 0 || first === null || last === null || min === null || max === null) {
-    return 'Sparkline: no data';
-  }
-  if (count === 1) {
-    return `Sparkline: one point, ${format(first)}`;
-  }
-  const trend =
-    direction === 'up' ? 'trending up' : direction === 'down' ? 'trending down' : 'flat';
-  return (
-    `Sparkline: ${count} points, from ${format(first)} to ${format(last)}, ${trend}` +
-    ` (low ${format(min)}, high ${format(max)})`
-  );
 }
 
 export interface SparklineRootProps {
@@ -152,25 +117,9 @@ export interface SparklineRootProps {
    * @default 'default'
    */
   color?: SparklineColor;
-  /** `Intl.NumberFormat` options for the numbers in the accessible name. */
-  format?: Intl.NumberFormatOptions;
-  /**
-   * The locale those numbers are formatted in.
-   * @default the runtime locale
-   */
-  locale?: Intl.LocalesArgument;
-  /**
-   * The accessible name, worded from a summary of the series. Without it the name reads
-   * "Sparkline: 12 points, from 18 to 46, trending up (low 12, high 51)". Pass `aria-hidden`
-   * instead when the same numbers are already written next to the chart.
-   */
-  getAriaLabel?: (summary: SparklineSummary) => string;
 }
 
-/**
- * The `<svg>` the marks are drawn into, and the scale they share. It carries the accessible
- * name: the parts inside it are shapes, and none of them is announced on its own.
- */
+/** The `<svg>` the marks are drawn into, and the scale they share. */
 const Root = React.forwardRef<SVGSVGElement, SparklineRootProps>(function Root(
   {
     children,
@@ -184,18 +133,10 @@ const Root = React.forwardRef<SVGSVGElement, SparklineRootProps>(function Root(
     max: maxProp,
     baseline: baselineProp,
     color = 'default',
-    format,
-    locale,
-    getAriaLabel,
     ...rest
   },
   ref,
 ) {
-  const formatValue = React.useMemo(() => {
-    const formatter = new Intl.NumberFormat(locale as Intl.LocalesArgument, format);
-    return (value: number) => formatter.format(value);
-  }, [locale, format]);
-
   const context = React.useMemo<SparklineContextValue>(() => {
     const left = padding;
     const top = padding;
@@ -238,8 +179,6 @@ const Root = React.forwardRef<SVGSVGElement, SparklineRootProps>(function Root(
     }
 
     const baseline = baselineProp ?? (min <= 0 && 0 <= max ? 0 : min);
-    const first = values.length ? values[0] : null;
-    const last = values.length ? values[values.length - 1] : null;
 
     return {
       left,
@@ -255,25 +194,8 @@ const Root = React.forwardRef<SVGSVGElement, SparklineRootProps>(function Root(
       baselineY: clamp(valueY(baseline), top, bottom),
       bandX: (index: number) => left + band * index,
       valueY,
-      summary: {
-        values,
-        count: values.length,
-        first,
-        last,
-        min: values.length ? dataMin : null,
-        max: values.length ? dataMax : null,
-        direction:
-          first === null || last === null
-            ? null
-            : last > first
-              ? 'up'
-              : last < first
-                ? 'down'
-                : 'flat',
-        format: formatValue,
-      },
     };
-  }, [data, width, height, padding, minProp, maxProp, baselineProp, formatValue]);
+  }, [data, width, height, padding, minProp, maxProp, baselineProp]);
 
   return (
     <svg
@@ -283,8 +205,6 @@ const Root = React.forwardRef<SVGSVGElement, SparklineRootProps>(function Root(
       viewBox={`0 0 ${width} ${height}`}
       width={width}
       height={height}
-      role="img"
-      aria-label={getAriaLabel ? getAriaLabel(context.summary) : describe(context.summary)}
       {...rest}
     >
       <SparklineContext.Provider value={context}>{children}</SparklineContext.Provider>

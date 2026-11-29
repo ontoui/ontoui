@@ -94,8 +94,6 @@ export interface CircularProgressRootProps {
    * @default the runtime locale
    */
   locale?: Intl.LocalesArgument;
-  /** The announced value, when the formatted number alone does not describe it. */
-  getAriaValueText?: (formattedValue: string | null, value: number | null) => string;
   /**
    * The tint of the drawn arc.
    * @default 'default'
@@ -213,10 +211,7 @@ export interface CircularProgressTrackProps {
   style?: React.CSSProperties;
 }
 
-/**
- * The rail, and the `<svg>` the indicator is drawn into. It is decorative — the value is
- * announced by the root, which carries `role="progressbar"`.
- */
+/** The rail, and the `<svg>` the indicator is drawn into. It is decorative. */
 const Track = React.forwardRef<SVGSVGElement, CircularProgressTrackProps>(function Track(
   { children, className, ...rest },
   ref,
@@ -231,7 +226,6 @@ const Track = React.forwardRef<SVGSVGElement, CircularProgressTrackProps>(functi
       viewBox={`0 0 ${size} ${size}`}
       width={size}
       height={size}
-      aria-hidden="true"
       {...statusAttributes(status)}
       {...rest}
     >

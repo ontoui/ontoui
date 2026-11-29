@@ -40,8 +40,6 @@ export function LinkPopup({ position, href, onApply, onClose }: LinkPopupProps) 
       <div className={styles.backdrop} onMouseDown={onClose} />
       <div
         className={cx('pm-link-popup', styles.card)}
-        role="dialog"
-        aria-label={href ? 'Edit link' : 'Add link'}
         style={{ left: position.left, top: position.top }}
         onKeyDown={onKeyDown}
       >
@@ -55,7 +53,6 @@ export function LinkPopup({ position, href, onApply, onClose }: LinkPopupProps) 
             value={url}
             onChange={(event) => setUrl(event.target.value)}
             placeholder="Paste or type a link…"
-            aria-label="Link URL"
             className={styles.input}
           />
           <button type="submit" disabled={!trimmed} className={styles.applyButton}>

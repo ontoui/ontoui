@@ -279,8 +279,8 @@ const AnimatedPlaceholder = function AnimatedPlaceholder({
   const length = current.length;
   const still = controlActive || reducedMotion || count === 0;
 
-  // Stopping mid-word would leave a fragment on screen, and leave a screen reader
-  // announcing one at focus, so the animation settles on a whole example. Adjusted
+  // Stopping mid-word would leave a fragment on screen, so the animation settles on
+  // a whole example. Adjusted
   // during render rather than in an effect: the settled frame is what the very next
   // paint needs, and a paint in between would be the fragment this avoids.
   const [wasStill, setWasStill] = React.useState(still);

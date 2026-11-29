@@ -113,8 +113,6 @@ export type {
   SparklineBaselineProps,
   SparklineColor,
   SparklineSpotPoint,
-  SparklineDirection,
-  SparklineSummary,
 } from './components/Sparkline';
 
 export { TextField } from './components/TextField';

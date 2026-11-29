@@ -53,8 +53,9 @@ function renderPad(props: React.ComponentProps<typeof XYPad.Root> = {}) {
   return { ...view, control };
 }
 
-const xInput = () => screen.getByRole('slider', { name: 'Focal point Horizontal' });
-const yInput = () => screen.getByRole('slider', { name: 'Focal point Vertical' });
+// One range input per axis, in DOM order: x first, y second.
+const xInput = () => screen.getAllByRole('slider')[0];
+const yInput = () => screen.getAllByRole('slider')[1];
 
 describe('XYPad', () => {
   it('renders its parts', () => {
@@ -332,35 +333,21 @@ describe('XYPad', () => {
     });
   });
 
-  describe('accessibility', () => {
-    it('exposes one range input per axis, named by the pad and the axis', () => {
+  describe('range inputs', () => {
+    it('exposes one range input per axis', () => {
       renderPad();
       expect(screen.getAllByRole('slider')).toHaveLength(2);
-      expect(xInput()).toBeInTheDocument();
-      expect(yInput()).toBeInTheDocument();
     });
 
-    it('falls back to the axis name when there is no label', () => {
-      render(
-        <XYPad.Root>
-          <XYPad.Control>
-            <XYPad.Thumb xLabel="Frequency" yLabel="Resonance" />
-          </XYPad.Control>
-        </XYPad.Root>,
-      );
-      expect(screen.getByRole('slider', { name: 'Frequency' })).toBeInTheDocument();
-      expect(screen.getByRole('slider', { name: 'Resonance' })).toBeInTheDocument();
-    });
-
-    it('marks the vertical input as such and carries each axis range', () => {
+    it('carries each axis range on its own input', () => {
       renderPad({ minX: -10, maxX: 10, stepX: 2, minY: 0, maxY: 5, stepY: 0.5 });
 
       expect(xInput()).toHaveAttribute('min', '-10');
       expect(xInput()).toHaveAttribute('max', '10');
       expect(xInput()).toHaveAttribute('step', '2');
+      expect(yInput()).toHaveAttribute('min', '0');
+      expect(yInput()).toHaveAttribute('max', '5');
       expect(yInput()).toHaveAttribute('step', '0.5');
-      expect(yInput()).toHaveAttribute('aria-orientation', 'vertical');
-      expect(xInput()).not.toHaveAttribute('aria-orientation', 'vertical');
     });
 
     it('marks a continuous axis as accepting any value', () => {
@@ -378,7 +365,7 @@ describe('XYPad', () => {
       expect(onValueCommitted).toHaveBeenCalledWith({ x: 10, y: 80 });
     });
 
-    it('hides the grid from assistive tech', () => {
+    it('draws the grid from its columns and rows', () => {
       render(
         <XYPad.Root>
           <XYPad.Control>
@@ -387,7 +374,6 @@ describe('XYPad', () => {
         </XYPad.Root>,
       );
       const grid = screen.getByTestId('grid');
-      expect(grid).toHaveAttribute('aria-hidden', 'true');
       expect(grid.style.getPropertyValue('--xypad-grid-columns')).toBe('10');
       expect(grid.style.getPropertyValue('--xypad-grid-rows')).toBe('5');
     });
@@ -400,8 +386,8 @@ describe('XYPad', () => {
           </XYPad.Control>
         </XYPad.Root>,
       );
-      expect(screen.getByRole('slider', { name: 'Horizontal' })).toHaveAttribute('name', 'shadowX');
-      expect(screen.getByRole('slider', { name: 'Vertical' })).toHaveAttribute('name', 'shadowY');
+      expect(xInput()).toHaveAttribute('name', 'shadowX');
+      expect(yInput()).toHaveAttribute('name', 'shadowY');
     });
   });
 

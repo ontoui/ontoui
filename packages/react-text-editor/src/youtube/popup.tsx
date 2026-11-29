@@ -1,8 +1,6 @@
 import { EmbedPopup, type EmbedPopupConfig } from '../embed/popup.js';
 
 const config: EmbedPopupConfig = {
-  dialogLabel: 'Add YouTube video',
-  inputLabel: 'YouTube URL',
   inputPlaceholder: 'Paste a YouTube link…',
   className: 'pm-youtube-popup',
 };

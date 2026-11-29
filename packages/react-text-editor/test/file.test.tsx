@@ -31,9 +31,9 @@ describe('file', () => {
     expect(found).toBe(true);
 
     // ...and the popup opens straight away, no extra click needed.
-    const upload = await screen.findByRole('tab', { name: 'Upload' });
+    const upload = await screen.findByRole('button', { name: 'Upload' });
     expect((upload as HTMLButtonElement).disabled).toBe(true);
-    expect(screen.getByRole('tab', { name: 'Link' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Link' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Attach file' })).toBeTruthy();
   });
 
@@ -42,7 +42,7 @@ describe('file', () => {
     render(<Editor ref={ref} defaultContent="<p></p>" />);
     await pickFile(ref);
 
-    fireEvent.change(await screen.findByLabelText('File URL'), {
+    fireEvent.change(await screen.findByPlaceholderText('Paste the file link…'), {
       target: { value: 'https://example.com/report.pdf' },
     });
     fireEvent.click(screen.getByRole('button', { name: 'Attach file' }));

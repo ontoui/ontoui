@@ -16,9 +16,7 @@ export function AddVideoBlock({ selected, onOpen }: { selected: boolean; onOpen:
   };
   return (
     <div
-      role="button"
       tabIndex={0}
-      aria-label="Add video"
       className={cx(
         'pm-video-placeholder',
         styles.block,
@@ -28,7 +26,7 @@ export function AddVideoBlock({ selected, onOpen }: { selected: boolean; onOpen:
       onClick={onOpen}
       onKeyDown={activate}
     >
-      <VideoIcon size={18} aria-hidden className={styles.icon} />
+      <VideoIcon size={18} className={styles.icon} />
       <span>Add video</span>
     </div>
   );

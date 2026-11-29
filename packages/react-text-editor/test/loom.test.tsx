@@ -30,10 +30,10 @@ describe('loom', () => {
     expect(found).toBe(true);
 
     // The popup opens straight away with just the link field — no source tabs.
-    expect(await screen.findByLabelText('Loom URL')).toBeTruthy();
+    expect(await screen.findByPlaceholderText('Paste a Loom link…')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Embed video' })).toBeTruthy();
-    expect(screen.queryByRole('tablist')).toBeNull();
-    expect(screen.queryByRole('tab')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Upload' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Link' })).toBeNull();
   });
 
   it('embeds a Loom video, normalizing a share URL to an embed URL', async () => {
@@ -41,7 +41,7 @@ describe('loom', () => {
     render(<Editor ref={ref} defaultContent="<p></p>" />);
     await pickLoom(ref);
 
-    fireEvent.change(await screen.findByLabelText('Loom URL'), {
+    fireEvent.change(await screen.findByPlaceholderText('Paste a Loom link…'), {
       target: { value: 'https://www.loom.com/share/abcdef1234567890?sid=xyz' },
     });
     fireEvent.click(screen.getByRole('button', { name: 'Embed video' }));
