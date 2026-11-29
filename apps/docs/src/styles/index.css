@@ -15,6 +15,14 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Navbar, main and footer share the viewport; main takes what the other two leave, so the page
+   only scrolls once the hero itself no longer fits. */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
 /* ─── Navbar ─── */
 .navbar {
   display: flex;
@@ -68,7 +76,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: calc(100dvh - 60px);
+  flex: 1;
   padding: 3rem 1.5rem;
 }
 
