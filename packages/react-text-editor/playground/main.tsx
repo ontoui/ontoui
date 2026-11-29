@@ -1,12 +1,6 @@
-import 'prosemirror-view/style/prosemirror.css';
-import 'prosemirror-image-plugin/dist/styles/common.css';
-import 'prosemirror-image-plugin/dist/styles/withResize.css';
-// Layer side-resize on top of withResize: only two side handles instead of all
-// eight corners/edges (proportional sizing).
-import 'prosemirror-image-plugin/dist/styles/sideResize.css';
-// Table layout + cell-selection styles (column resize handle, selectedCell
-// overlay). Cell borders/padding are app CSS, added in style.css below.
-import 'prosemirror-tables/style/tables.css';
+// Only the playground's own chrome. Everything the editor needs to look right —
+// its own styles and the ProseMirror plugin stylesheets under them — travels
+// with the `<Editor />` import below.
 import './style.css';
 
 import { StrictMode, useEffect, useRef, useState } from 'react';

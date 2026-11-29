@@ -1,3 +1,17 @@
+// The stylesheets of the ProseMirror plugins the editor is built on. They ship with the
+// component rather than being left to the consumer: without them the editable element, image
+// resizing and table layout are all broken, so they are not optional the way a theme would be.
+// They come first so `editor.css` — written to override them — wins on equal specificity.
+import 'prosemirror-view/style/prosemirror.css';
+import 'prosemirror-image-plugin/dist/styles/common.css';
+import 'prosemirror-image-plugin/dist/styles/withResize.css';
+// Layered on top of withResize: two side handles instead of all eight corners and edges, so
+// images resize proportionally.
+import 'prosemirror-image-plugin/dist/styles/sideResize.css';
+// Table fixed layout and the cell-selection overlay. Cell borders and padding are ours, in
+// editor.css.
+import 'prosemirror-tables/style/tables.css';
+
 import './editor.css';
 
 import { baseKeymap } from 'prosemirror-commands';

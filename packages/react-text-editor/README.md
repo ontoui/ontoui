@@ -19,6 +19,9 @@ pnpm add @ontoui/react-text-editor @ontoui/react react react-dom
 
 ## Usage
 
+`styles.css` is the only stylesheet to import — the ProseMirror plugin styles
+the editor depends on are bundled into it.
+
 ```tsx
 import { TextEditor } from '@ontoui/react-text-editor';
 import '@ontoui/react/styles.css';

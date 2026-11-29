@@ -16,8 +16,14 @@ const externalPackages = [
   ...Object.keys(pkg.dependencies ?? {}),
 ];
 
+// A dependency's *stylesheet* is the exception: the plugins the editor is built on ship CSS
+// that the editor does not work without, and leaving those imports external would emit them
+// as runtime `import '...css'` statements — unresolvable from the CJS build, and dependent on
+// the consumer's hoisting even in the ESM one. They are bundled into
+// `dist/react-text-editor.css` instead, so `@ontoui/react-text-editor/styles.css` is the one
+// stylesheet a consumer needs. Only the code stays external.
 const external = (id: string) =>
-  externalPackages.some((dep) => id === dep || id.startsWith(`${dep}/`));
+  !id.endsWith('.css') && externalPackages.some((dep) => id === dep || id.startsWith(`${dep}/`));
 
 // `rollupTypes` makes vite-plugin-dts emit per-file declarations into `dist`,
 // bundle them, then clean the directory back up — and that cleanup takes the
