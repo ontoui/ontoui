@@ -1,2 +1,8 @@
 export { Callout } from './Callout';
-export type { CalloutRootProps, CalloutIconProps, CalloutTextProps, CalloutColor } from './Callout';
+export type {
+  CalloutRootProps,
+  CalloutIconProps,
+  CalloutTextProps,
+  CalloutCloseProps,
+  CalloutColor,
+} from './Callout';

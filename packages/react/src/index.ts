@@ -22,6 +22,7 @@ export type {
   CalloutRootProps,
   CalloutIconProps,
   CalloutTextProps,
+  CalloutCloseProps,
   CalloutColor,
 } from './components/Callout';
 

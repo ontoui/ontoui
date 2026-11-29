@@ -35,6 +35,49 @@
   min-width: 0;
 }
 
+/* Squares off on the line box like the icon, so it sits against the first line of a
+   message that wraps. The tones come from `currentColor`, which is the one thing that
+   differs per color, so the button needs no per-color rules of its own. */
+.Callout-Close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.4em;
+  height: 1.4em;
+  margin: 0 -4px 0 0;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  opacity: 0.65;
+  cursor: pointer;
+  transition:
+    opacity 150ms,
+    background-color 150ms;
+}
+
+.Callout-Close svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+/* A wash rather than a colour of its own: the button sits on four different grounds and has
+   to darken each of them by the same amount. */
+.Callout-Close:hover {
+  opacity: 1;
+  background-color: rgba(19, 23, 39, 0.05);
+}
+
+.Callout-Close:focus-visible {
+  opacity: 1;
+  outline: 2px solid #7088fe;
+  outline-offset: 2px;
+}
+
 /*
  * Same background tints as Chip, but a darker text tone from the same hue: a chip
  * holds a short label, a callout holds a sentence, so its text has to clear AA.
