@@ -29,6 +29,9 @@ jobs:
   publish-npm:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing (OIDC)
     steps:
       - uses: actions/checkout@v4
 
@@ -36,17 +39,18 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: pnpm
           registry-url: https://registry.npmjs.org
+
+      # Trusted publishing needs npm >= 11.5.1; pnpm hands the upload to npm.
+      - run: npm install -g npm@11
 
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @ontoui/react build
 
       - name: Publish to npm
         run: pnpm --filter @ontoui/react publish --no-git-checks
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
   deploy-docs:
     needs: build
