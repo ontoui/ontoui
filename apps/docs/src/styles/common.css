@@ -216,12 +216,40 @@ header.header {
     center / contain no-repeat;
 }
 
-.sl-markdown-content .demo-code-toggle svg {
-  width: 1em;
-  height: 1em;
-  transition: transform 0.15s ease;
+/* ─── Text editor previews ─── */
+
+/* The editor brings its own box — border, padding and white ground — so the frame around it
+   only has to stop squeezing it: a rich-text surface needs the full width, and the demo
+   frame's own inset already separates the two. Keyed off the host element the showcase
+   renders rather than the `.ProseMirror` class, which ProseMirror only adds on hydration —
+   matching the markup Astro serves avoids a jump once the island comes up. */
+.sl-markdown-content .demo:has(.editor-surface) {
+  padding: 1rem;
 }
 
-.sl-markdown-content .demo-code-toggle[aria-expanded='true'] svg {
-  transform: rotate(180deg);
+/* The buttons that drive an editor through its `EditorHandle`. */
+.editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* The serialized HTML mirrored under the `onChange` example. Capped so a long document
+   scrolls inside the panel rather than stretching the page. */
+.editor-output {
+  overflow: auto;
+  max-height: 12rem;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #353841;
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }

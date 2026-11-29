@@ -208,23 +208,40 @@ export interface EditorProps {
    * changes to this prop are ignored once mounted.
    */
   defaultContent?: string;
-  /** Whether the document is editable. Defaults to `true`. */
+  /**
+   * Whether the document is editable.
+   *
+   * @default true
+   */
   editable?: boolean;
   /** Extra ProseMirror plugins to load alongside the defaults. */
   plugins?: Plugin[];
-  /** Show the `/` command menu (headings, lists, divider). Defaults to `true`. */
+  /**
+   * Show the `/` command menu (headings, lists, quote, divider, media embeds,
+   * tables, column layouts, date and emoji).
+   *
+   * @default true
+   */
   slashMenu?: boolean;
-  /** Show the floating formatting toolbar on selection. Defaults to `true`. */
+  /**
+   * Show the floating formatting toolbar on selection.
+   *
+   * @default true
+   */
   floatingToolbar?: boolean;
   /**
    * Show the drag handle in the left gutter (click a block to
-   * select it, drag to reorder). Defaults to `true`. Reserve gutter room with
-   * left padding on the editor so the grip isn't clipped.
+   * select it, drag to reorder). Reserve gutter room with left padding on the
+   * editor so the grip isn't clipped.
+   *
+   * @default true
    */
   blockHandle?: boolean;
   /**
-   * Hint shown in the empty paragraph that holds the caret. Defaults to
-   * `Press '/' for commands`; pass an empty string to hide it.
+   * Hint shown in the empty paragraph that holds the caret. Pass an empty
+   * string to hide it.
+   *
+   * @default "Press '/' for commands"
    */
   placeholder?: string;
   /** Class applied to the element that hosts the editor. */

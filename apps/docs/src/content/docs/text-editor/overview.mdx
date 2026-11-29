@@ -1,0 +1,201 @@
+---
+title: Text Editor
+description: Rich text editing for React, built on ProseMirror — formatting, a slash command menu, tables, media embeds, and HTML in and out.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import {
+  GeneralDemo,
+  HandleDemo,
+  MinimalDemo,
+  OnChangeDemo,
+  ReadOnlyDemo,
+} from '../../../components/TextEditorShowcase';
+import PropsList from '../../../components/PropsList.astro';
+
+A rich text editor for React, built on [ProseMirror](https://prosemirror.net). It brings its own formatting toolbar, `/` command menu, tables, media embeds and drag handles, and reads and writes plain HTML strings.
+
+It ships as **`@ontoui/react-text-editor`**, a package of its own, so ProseMirror and the rest of its runtime stay out of `@ontoui/react`. The core library is a peer dependency, used for the buttons, popovers and fields inside the editor's own UI.
+
+:::caution[Preview]
+This package is not published to npm yet. Build it from the repository to try it.
+:::
+
+<GeneralDemo client:load />
+
+```tsx
+import { Editor } from '@ontoui/react-text-editor';
+
+<Editor defaultContent="<p>Hello, world</p>" onChange={(html) => save(html)} />;
+```
+
+## Install
+
+The editor needs `@ontoui/react` alongside it — it is a peer dependency, not a bundled copy.
+
+<Tabs syncKey="package_manager">
+  <TabItem label="npm">``` npm install @ontoui/react-text-editor @ontoui/react ```</TabItem>
+  <TabItem label="pnpm">``` pnpm add @ontoui/react-text-editor @ontoui/react ```</TabItem>
+  <TabItem label="yarn">``` yarn add @ontoui/react-text-editor @ontoui/react ```</TabItem>
+  <TabItem label="bun">``` bun add @ontoui/react-text-editor @ontoui/react ```</TabItem>
+</Tabs>
+
+### Import the styles
+
+Add these once, in your app entry point. `styles.css` carries everything the editor needs to look right: its own surface — typography, lists, links, the selection halo, the toolbars — and the ProseMirror plugin styles for the editable element, image resizing and table layout, bundled in.
+
+```ts
+import '@ontoui/react/styles.css';
+import '@ontoui/react-text-editor/styles.css';
+```
+
+## Content
+
+The editor speaks HTML in both directions. `defaultContent` seeds the document, `onChange` hands back the serialized HTML on every change, and `getHTML()` reads it on demand.
+
+It is **uncontrolled**: `defaultContent` is read once, at mount, and later changes to it are ignored. To swap the document for a different one, change the `key` so React remounts the editor.
+
+```tsx
+<Editor key={documentId} defaultContent={document.html} onChange={setHtml} />
+```
+
+<OnChangeDemo client:load />
+
+```tsx
+import { useEffect, useRef, useState } from 'react';
+import { Editor, type EditorHandle } from '@ontoui/react-text-editor';
+
+const editorRef = useRef<EditorHandle>(null);
+const [html, setHtml] = useState('');
+
+// `onChange` only fires on edits, so read the initial document off the handle.
+useEffect(() => {
+  setHtml(editorRef.current?.getHTML() ?? '');
+}, []);
+
+<Editor ref={editorRef} defaultContent="<p>Type here.</p>" onChange={setHtml} />;
+```
+
+## Writing surface
+
+### Formatting toolbar
+
+Selecting text floats a toolbar over it: **bold**, _italic_, underline, strikethrough, a text and highlight colour menu, and a link field. The marks also have keyboard shortcuts, which work whether or not the toolbar is shown. <kbd>Mod</kbd> is <kbd>⌘</kbd> on macOS and <kbd>Ctrl</kbd> everywhere else.
+
+| Shortcut                                     | Mark          |
+| -------------------------------------------- | ------------- |
+| <kbd>Mod</kbd>+<kbd>B</kbd>                  | Bold          |
+| <kbd>Mod</kbd>+<kbd>I</kbd>                  | Italic        |
+| <kbd>Mod</kbd>+<kbd>U</kbd>                  | Underline     |
+| <kbd>Mod</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> | Strikethrough |
+| <kbd>Mod</kbd>+<kbd>Z</kbd>                  | Undo          |
+| <kbd>Mod</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> | Redo          |
+
+Hovering an existing link raises a tooltip to open or edit it.
+
+### Command menu
+
+Typing `/` on an empty line opens a filterable menu of blocks to insert.
+
+| Group        | Commands                                                |
+| ------------ | ------------------------------------------------------- |
+| Basic blocks | Heading 1–4, bullet list, numbered list, quote, divider |
+| Media        | Image, video, YouTube, Vimeo, Loom, file attachment     |
+| Advanced     | Table, and 2–4 column layouts                           |
+| Inline       | Date, emoji                                             |
+
+Lists nest two levels deep with <kbd>Tab</kbd> and <kbd>Shift</kbd>+<kbd>Tab</kbd>. Tables get row and column controls on hover.
+
+### Block handle
+
+Hovering the left gutter of a block reveals a drag grip: click it to select the block, drag it to reorder. The editor reserves gutter room with its own left padding, so give any custom `className` enough space if you override that padding.
+
+## Examples
+
+### Read-only
+
+Pass `editable={false}` to render a document without a caret. The toolbars and command menu go with it, so the same component that wrote the document can display it.
+
+<ReadOnlyDemo client:load />
+
+```tsx
+<Editor defaultContent={document.html} editable={false} />
+```
+
+### A plain comment box
+
+Each writing surface is a prop of its own. Turning all three off leaves a formatted text area — enough for a comment field, where a drag handle and a block menu would be noise.
+
+<MinimalDemo client:load />
+
+```tsx
+<Editor
+  slashMenu={false}
+  floatingToolbar={false}
+  blockHandle={false}
+  placeholder="Write a comment…"
+/>
+```
+
+### Driving the editor from outside
+
+A `ref` gives you an `EditorHandle`: undo, redo, focus, and the serialized HTML. Buttons take focus when clicked, so hand it back after a command or the caret has nowhere to land.
+
+<HandleDemo client:load />
+
+```tsx
+import { useRef } from 'react';
+import { Editor, type EditorHandle } from '@ontoui/react-text-editor';
+
+const editorRef = useRef<EditorHandle>(null);
+
+function undo() {
+  editorRef.current?.undo();
+  editorRef.current?.focus();
+}
+
+<Editor ref={editorRef} />;
+```
+
+### Extra ProseMirror plugins
+
+`plugins` are loaded alongside the defaults, so anything from the ProseMirror ecosystem can be dropped in. The underlying `EditorView` is on the handle as `view` for commands that need it.
+
+```tsx
+import { Plugin } from 'prosemirror-state';
+import { Editor } from '@ontoui/react-text-editor';
+
+const wordCount = new Plugin({
+  view: () => ({ update: (view) => report(view.state.doc.textContent.length) }),
+});
+
+<Editor plugins={[wordCount]} />;
+```
+
+## API Reference
+
+### `Editor`
+
+<PropsList pkg="react-text-editor" file="src/editor.tsx" name="Editor" />
+
+### `EditorHandle`
+
+The object a `ref` on `Editor` receives.
+
+| Member      | Type                 | Description                                                             |
+| ----------- | -------------------- | ----------------------------------------------------------------------- |
+| `view`      | `EditorView \| null` | The underlying ProseMirror view, `null` before mount and after unmount. |
+| `getHTML()` | `() => string`       | Serializes the current document to an HTML string.                      |
+| `focus()`   | `() => void`         | Moves focus into the editor.                                            |
+| `undo()`    | `() => boolean`      | Undoes the last change. Returns whether anything was undone.            |
+| `redo()`    | `() => boolean`      | Redoes the last undone change. Returns whether anything was redone.     |
+
+### `schema`
+
+The ProseMirror [`Schema`](https://prosemirror.net/docs/ref/#model.Schema) the editor's documents are built from — nodes for headings, lists, tables, columns and each embed type, and marks for the formatting above. Export it to build documents programmatically, or to write plugins that match against its node and mark types.
+
+```ts
+import { schema } from '@ontoui/react-text-editor';
+
+const doc = schema.node('doc', null, [schema.node('paragraph', null, [schema.text('Hello')])]);
+```

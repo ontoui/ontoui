@@ -28,6 +28,10 @@ export default defineConfig({
           ],
         },
         {
+          label: 'Text Editor',
+          items: [{ label: 'Overview', slug: 'text-editor/overview' }],
+        },
+        {
           label: 'Components',
           items: [
             { label: 'Accordion', slug: 'components/accordion' },
@@ -71,6 +75,7 @@ export default defineConfig({
       },
       customCss: [
         '@ontoui/react/styles.css',
+        '@ontoui/react-text-editor/styles.css',
         './src/styles/common.css',
         './src/styles/anatomy.css',
       ],

@@ -7,9 +7,10 @@ dependencies (rich-text engine, etc.) stay out of the core component library.
 `@ontoui/react` is consumed as a **peer dependency** for primitives like
 buttons, modals, and popovers.
 
-> Status: **scaffold only.** The editor itself is not implemented yet — the
-> current `TextEditor` export is a placeholder used to validate the package
-> wiring (build, types, styles, tests).
+> Status: **preview.** Not published to npm yet — build it from this repository.
+
+Full documentation, with live examples and the prop reference:
+<https://ontoui.com/text-editor/overview/>
 
 ## Install
 
@@ -23,12 +24,12 @@ pnpm add @ontoui/react-text-editor @ontoui/react react react-dom
 the editor depends on are bundled into it.
 
 ```tsx
-import { TextEditor } from '@ontoui/react-text-editor';
+import { Editor } from '@ontoui/react-text-editor';
 import '@ontoui/react/styles.css';
 import '@ontoui/react-text-editor/styles.css';
 
 export function App() {
-  return <TextEditor placeholder="Start writing…" />;
+  return <Editor placeholder="Start writing…" onChange={(html) => save(html)} />;
 }
 ```
 

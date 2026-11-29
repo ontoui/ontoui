@@ -44,6 +44,9 @@ importers:
       '@ontoui/react':
         specifier: workspace:*
         version: link:../../packages/react
+      '@ontoui/react-text-editor':
+        specifier: workspace:*
+        version: link:../../packages/react-text-editor
       '@tanstack/react-table':
         specifier: ^8.21.3
         version: 8.21.3(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
