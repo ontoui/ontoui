@@ -21,6 +21,13 @@ describe('Modal', () => {
     expect(screen.getByRole('button', { name: 'Open' })).toBeInTheDocument();
   });
 
+  it('labels the trigger button rather than leaving it icon-only', () => {
+    render(<BasicModal />);
+    // The button a trigger renders sizes itself as an icon-only square unless its content is a
+    // `Button.Text`, so the plain text a trigger takes has to be given one.
+    expect(screen.getByText('Open')).toHaveClass('Button-Text');
+  });
+
   it('opens popup when trigger is clicked', async () => {
     render(<BasicModal />);
     await userEvent.click(screen.getByRole('button', { name: 'Open' }));

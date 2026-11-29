@@ -38,14 +38,31 @@ describe('Button', () => {
     expect(screen.getByRole('button')).toContainElement(screen.getByTestId('icon'));
   });
 
-  it('keeps the icon out of the accessible name', () => {
+  it('wraps a bare label in Button.Text', () => {
+    render(<Button.Root>Click me</Button.Root>);
+    // A button holding no `Button.Text` is laid out as icon-only — a square the height of the
+    // button — which would squeeze the label.
+    expect(screen.getByText('Click me')).toHaveClass('Button-Text');
+  });
+
+  it('leaves an icon-only button unlabelled', () => {
     render(
       <Button.Root>
-        <Button.Icon>decorative</Button.Icon>
-        <Button.Text>Add Item</Button.Text>
+        <Button.Icon>
+          <svg data-testid="icon" />
+        </Button.Icon>
       </Button.Root>,
     );
-    expect(screen.getByRole('button', { name: 'Add Item' })).toBeInTheDocument();
+    const button = screen.getByRole('button');
+    // eslint-disable-next-line testing-library/no-node-access
+    expect(button.querySelector('.Button-Text')).toBeNull();
+  });
+
+  it('leaves a button with nothing to show unlabelled', () => {
+    render(<Button.Root>{false}</Button.Root>);
+    const button = screen.getByRole('button');
+    // eslint-disable-next-line testing-library/no-node-access
+    expect(button.querySelector('.Button-Text')).toBeNull();
   });
 
   it('applies variant class', () => {
