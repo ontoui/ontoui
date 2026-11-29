@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { OTPFieldPreview as BaseOTPField } from '@base-ui/react/otp-field';
+import { OTPField as BaseOTPField } from '@base-ui/react/otp-field';
 import styles from './OtpField.module.css';
 
 export type OtpFieldValidationType = 'numeric' | 'alpha' | 'alphanumeric' | 'none';
