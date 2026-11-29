@@ -14,6 +14,13 @@ export interface CheckboxRootProps {
   required?: boolean;
   name?: string;
   value?: string;
+  /**
+   * Names the checkbox where no visible label sits beside it — a checkbox in a table cell, say.
+   * Prefer a `<label>` wherever there is text to point at.
+   */
+  'aria-label'?: string;
+  /** Names the checkbox after an element that is already on the page. */
+  'aria-labelledby'?: string;
   onCheckedChange?: React.ComponentPropsWithoutRef<typeof BaseCheckbox.Root>['onCheckedChange'];
 }
 

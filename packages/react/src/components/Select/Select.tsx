@@ -7,6 +7,14 @@ export interface SelectRootProps {
   defaultOpen?: boolean;
   defaultValue?: string;
   disabled?: boolean;
+  /**
+   * Whether the popup takes the page over while it is open — a backdrop behind it and the scroll
+   * locked. Turn it off where the select is a small part of something larger the user is still
+   * working in, such as an editor open inside a grid cell.
+   *
+   * @default true
+   */
+  modal?: boolean;
   name?: string;
   open?: boolean;
   required?: boolean;
@@ -20,6 +28,7 @@ const Root = function Root({
   defaultOpen,
   defaultValue,
   disabled,
+  modal,
   name,
   open,
   required,
@@ -32,6 +41,7 @@ const Root = function Root({
       defaultOpen={defaultOpen}
       defaultValue={defaultValue}
       disabled={disabled}
+      modal={modal}
       name={name}
       open={open}
       required={required}
@@ -69,6 +79,10 @@ Label.displayName = 'Select.Label';
 export interface SelectTriggerProps {
   className?: string;
   placeholder?: string;
+  /** Names the trigger after an element elsewhere on the page, such as a column header. */
+  'aria-labelledby'?: string;
+  'aria-describedby'?: string;
+  'aria-invalid'?: boolean;
 }
 
 const Trigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(function Trigger(

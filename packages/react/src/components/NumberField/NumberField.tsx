@@ -159,7 +159,14 @@ Group.displayName = 'NumberField.Group';
 export interface NumberFieldInputProps {
   className?: string;
   placeholder?: string;
+  /** Takes focus as soon as the input is rendered. */
+  autoFocus?: boolean;
+  onKeyDown?: React.KeyboardEventHandler<HTMLInputElement>;
   'aria-label'?: string;
+  /** Names the input after an element elsewhere on the page, such as a column header. */
+  'aria-labelledby'?: string;
+  'aria-describedby'?: string;
+  'aria-invalid'?: boolean;
 }
 
 const Input = React.forwardRef<HTMLInputElement, NumberFieldInputProps>(function Input(

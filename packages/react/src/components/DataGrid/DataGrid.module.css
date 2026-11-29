@@ -1,10 +1,16 @@
 .DataGrid {
+  /* Anchors the offscreen live region, so it cannot drift out over the page. */
+  position: relative;
+  /* The grid is a surface, not a transparency: a row draws no background of its own unless it is
+     striped, hovered or picked out, and without this the page would read through the gaps —
+     through a sticky header's rows on the way past, and through a row held up in a drag. */
+  background-color: #ffffff;
   font-family: inherit;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-  color: #111827;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #131727;
   border: 1px solid #e5e7eb;
-  border-radius: 0.5rem;
+  border-radius: 8px;
   overflow: auto;
 }
 
@@ -17,25 +23,308 @@
   background-color: #f9fafb;
 }
 
-.DataGrid-Head_sticky {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-}
-
 .DataGrid-HeaderRow {
   border-bottom: 1px solid #e5e7eb;
 }
 
 .DataGrid-HeaderCell {
+  /* Repeated from the row so the cell keeps its own background while pinned, where the
+     row's no longer paints behind it. */
+  background-color: #f9fafb;
+  /* Anchors the resize handle to this cell's trailing edge. */
+  position: relative;
   padding: 0.625rem 1rem;
   font-weight: 600;
-  color: #374151;
+  color: #131727;
   text-align: left;
   white-space: nowrap;
 }
 
-.DataGrid-Body {
+/* The pin goes on the cells, not the row: a collapsed border belongs to the table rather
+   than the row, so a pinned row leaves its bottom border behind as the rows scroll under
+   it. A shadow travels with the cell and stands in for that border. */
+.DataGrid-Head_sticky .DataGrid-HeaderCell {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  box-shadow: inset 0 -1px 0 #e5e7eb;
+}
+
+/* A sortable header is a button filling the cell, so the whole header is the target and
+   the padding belongs to the button rather than the cell. */
+.DataGrid-HeaderCell_sortable {
+  padding: 0;
+}
+
+.DataGrid-HeaderButton {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.625rem 1rem;
+  background: none;
+  border: none;
+  border-radius: inherit;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    color 150ms,
+    background-color 150ms;
+
+  &:hover {
+    color: #131727;
+    background-color: #f3f4f6;
+  }
+
+  /* Inset so the ring is not clipped by the grid's own rounded, scrolling frame. */
+  &:focus-visible {
+    outline: 2px solid #7088fe;
+    outline-offset: -2px;
+  }
+
+  &[data-sorted] {
+    color: #131727;
+  }
+}
+
+.DataGrid-HeaderLabel {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* A resizable grid is laid out from its column widths rather than from its contents, so a column
+   holds the width it was dragged to instead of growing back to fit what is in it. */
+.DataGrid-Table_fixed {
+  table-layout: fixed;
+}
+
+/* Which means content that no longer fits has to be cut off, rather than pushing the column
+   out past the edge it was just given. */
+.DataGrid-Table_fixed .DataGrid-Cell {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The checkbox column is the one that does not resize, so it keeps the width the colgroup
+   hands it rather than the hugging width it uses everywhere else. It holds a checkbox rather
+   than text, so it is also spared the truncation above — which would otherwise trail an
+   ellipsis after every checkbox in the grid. */
+.DataGrid-Table_fixed .DataGrid-SelectCell {
+  width: auto;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+/* A strip straddling the border between two headers — wide enough to catch the pointer without
+   eating into the header's own click target, which is why it is only six pixels of it. */
+.DataGrid-ResizeHandle {
+  position: absolute;
+  top: 0;
+  right: -3px;
+  z-index: 2;
+  width: 6px;
+  height: 100%;
+  cursor: col-resize;
+  /* Keeps a touch drag from scrolling the grid sideways instead of resizing. */
+  touch-action: none;
+  user-select: none;
+
+  /* The line itself: drawn down the middle of the strip, and only once the handle is being
+     aimed at or used. Idle, the border between the headers is the whole of the affordance. */
+  &::after {
+    content: '';
+    position: absolute;
+    top: 15%;
+    bottom: 15%;
+    left: 2px;
+    width: 2px;
+    border-radius: 1px;
+    background-color: #657dff;
+    opacity: 0;
+    transition: opacity 150ms;
+  }
+
+  &:hover::after,
+  &:focus-visible::after,
+  &[data-resizing]::after {
+    opacity: 1;
+  }
+
+  /* The line is the focus indicator; a ring around a six-pixel strip reads as a smudge. */
+  &:focus-visible {
+    outline: none;
+
+    &::after {
+      top: 0;
+      bottom: 0;
+    }
+  }
+}
+
+/* Lives in the padding the header already had, so turning reordering on does not shift every
+   header off the cells underneath it. Out of sight until the header is pointed at — or until the
+   grip itself is reached by keyboard, which is the only way to find it without a pointer. */
+.DataGrid-ReorderGrip {
+  position: absolute;
+  left: 0.125rem;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.875rem;
+  height: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: #9ea2af;
+  cursor: grab;
+  opacity: 0;
+  transition:
+    opacity 150ms,
+    color 150ms;
+
+  &:hover {
+    color: #6d7180;
+  }
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &:focus-visible {
+    opacity: 1;
+    outline: 2px solid #7088fe;
+    outline-offset: -2px;
+  }
+}
+
+.DataGrid-HeaderCell:hover .DataGrid-ReorderGrip {
+  opacity: 1;
+}
+
+/* The edge the carried column would land against. Drawn on the header rather than down the whole
+   column: the headers are what is being rearranged, and a full-height line would have to escape
+   the grid's own scrolling frame to be drawn at all. */
+.DataGrid-HeaderCell[data-drop]::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 3;
+  width: 2px;
+  background-color: #657dff;
+}
+
+.DataGrid-HeaderCell[data-drop='before']::before {
+  left: -1px;
+}
+
+.DataGrid-HeaderCell[data-drop='after']::before {
+  right: -1px;
+}
+
+/* The column being carried is left faint in the place it came from, so the grid still reads
+   while it is in the air. A row in the air is faded whole. */
+.DataGrid-HeaderCell[data-dragging],
+.DataGrid-Cell[data-dragging] {
+  opacity: 0.4;
+}
+
+.DataGrid-Row[data-dragging] {
+  opacity: 0.4;
+}
+
+/* The edge the carried row would land against. Drawn as an inset shadow on the cells rather than
+   as a line on the row: a table row is not a reliable place to hang a positioned child, and the
+   shadow spans the full width without needing one. */
+.DataGrid-Row[data-drop='before'] .DataGrid-Cell {
+  box-shadow: inset 0 2px 0 -1px #657dff;
+}
+
+.DataGrid-Row[data-drop='after'] .DataGrid-Cell {
+  box-shadow: inset 0 -2px 0 -1px #657dff;
+}
+
+/* Carries text that is read but not shown — a keyboard move as it happens, and the name of the
+   gutter the row grips sit in. Kept out of `display: none`, which would take it out of the
+   accessibility tree along with everything else. */
+.DataGrid-SrOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* A drag that wanders off the handle is still a drag, so the cursor and the ban on selecting
+   text belong to the whole grid for as long as one is running. */
+.DataGrid_resizing {
+  cursor: col-resize;
+  user-select: none;
+}
+
+/* A drag passes over the headers either side of the one being moved, which would otherwise light
+   up in turn as if they were being aimed at. Nothing but the column edge is live during a drag. */
+.DataGrid_resizing .DataGrid-HeaderButton:hover {
+  color: inherit;
+  background: none;
+}
+
+.DataGrid_resizing .DataGrid-HeaderButton[data-sorted]:hover {
+  color: #131727;
+}
+
+.DataGrid-SortIcon {
+  flex-shrink: 0;
+  transition:
+    opacity 150ms,
+    transform 150ms;
+}
+
+/* Ascending is the same arrow stood on its head, so the toggle reads as the arrow turning over
+   rather than one glyph being swapped for another. */
+.DataGrid-SortIcon[data-direction='asc'] {
+  transform: rotate(180deg);
+}
+
+/* On an unsorted column the arrow is an affordance rather than a statement: faint enough not to
+   compete with the header beside it, and firmer under the pointer. The sorted column is left
+   alone by both rules, so its arrow always reads at full strength. */
+.DataGrid-HeaderButton:not([data-sorted]) .DataGrid-SortIcon {
+  opacity: 0.3;
+}
+
+.DataGrid-HeaderButton:not([data-sorted]):hover .DataGrid-SortIcon {
+  opacity: 0.55;
+}
+
+/* The column's place in a multi-column sort. Only rendered once a second column joins. */
+.DataGrid-SortIndex {
+  flex-shrink: 0;
+  min-width: 1rem;
+  padding: 0 0.25rem;
+  border-radius: 6px;
+  background-color: #e5e7eb;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1rem;
+  color: #131727;
+  text-align: center;
 }
 
 .DataGrid-Row {
@@ -50,28 +339,241 @@
   }
 }
 
+/* The selection column carries a checkbox and nothing else, so it is cut to the checkbox's width
+   and the cell's own padding is dropped in favour of the button's hit area. */
+.DataGrid-SelectCell {
+  width: 1px;
+  padding: 0 0.5rem 0 1rem;
+  white-space: nowrap;
+}
+
+.DataGrid-Checkbox {
+  /* Squares off the 18px box into a 32px target, without the cell growing around it. */
+  margin: 0.4375rem 0;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
 .DataGrid-Row_clickable {
   cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid #7088fe;
+    outline-offset: -2px;
+  }
 }
 
 .DataGrid-Cell {
   padding: 0.625rem 1rem;
-  color: #374151;
+  color: #131727;
+}
+
+/* The gutter the row grips live in — narrow, and empty until a row is pointed at, so a grid whose
+   rows can be rearranged does not read as one covered in handles. */
+.DataGrid-HandleCell {
+  /* Cut to the grip and nothing else. It has to sit after `.DataGrid-Cell` rather than with the
+     rest of the reordering rules: both are one class deep, so the later of the two takes the
+     padding — and a gutter carrying a twelve pixel grip does not want a cell's worth of it. */
+  width: 1px;
+  padding: 0 0.25rem;
+  white-space: nowrap;
+}
+
+/* Like the checkbox column, the gutter keeps the width the colgroup hands it rather than taking
+   part in the resizing, and is spared the truncation that would trail an ellipsis after a grip. */
+.DataGrid-Table_fixed .DataGrid-HandleCell {
+  width: auto;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.DataGrid-Table_fixed .DataGrid-ExpandCell {
+  width: auto;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+/* The header's grip stood on end: it moves a row up and down rather than a column across, and
+   fills its gutter rather than borrowing a header's padding. */
+.DataGrid-RowGrip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Sized outright rather than to the cell: a percentage width resolves to nothing inside a
+     table cell, which collapses the grip to a hairline wherever the table is laid out fixed. */
+  width: 1rem;
+  height: 1.5rem;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: #9ea2af;
+  cursor: grab;
+  opacity: 0;
+  transition:
+    opacity 150ms,
+    color 150ms;
+
+  &:hover {
+    color: #6d7180;
+  }
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &:focus-visible {
+    opacity: 1;
+    outline: 2px solid #7088fe;
+    outline-offset: -2px;
+  }
+
+  /* A sort already decides what order the rows are in, so the grip shows itself spent rather than
+     taking a drag it would have to undo. */
+  &[aria-disabled='true'] {
+    color: #e5e7eb;
+    cursor: not-allowed;
+  }
+}
+
+.DataGrid-Row:hover .DataGrid-RowGrip {
+  opacity: 1;
+}
+
+/* The gutter the expand toggles live in. Unlike the grips it is never empty: the chevron is the
+   only sign that a row has anything more behind it, so it stays put rather than waiting to be
+   pointed at. Like the gutter above it, it has to sit after `.DataGrid-Cell` — both are one class
+   deep, so the later of the two takes the padding, and a chevron does not want a cell's worth. */
+.DataGrid-ExpandCell {
+  width: 1px;
+  padding: 0 0.5rem;
+  white-space: nowrap;
+}
+
+.DataGrid-ExpandToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Sized outright rather than to the cell, which would collapse it to a hairline wherever the
+     table is laid out fixed — a percentage width resolves to nothing inside a table cell. */
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: #9ea2af;
+  cursor: pointer;
+  transition:
+    color 150ms,
+    background-color 150ms;
+
+  &:hover {
+    color: #6d7180;
+    background-color: #f3f4f6;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #7088fe;
+    outline-offset: -2px;
+  }
+}
+
+/* Turned rather than swapped for a different icon, so the same shape points at the row while it is
+   shut and down at the panel once it is open. */
+.DataGrid-ExpandIcon {
+  transition: transform 150ms;
+}
+
+.DataGrid-ExpandToggle[aria-expanded='true'] .DataGrid-ExpandIcon {
+  transform: rotate(90deg);
+  color: #6d7180;
+}
+
+/* The panel a row opens onto: a row of its own spanning every column, so whatever is put in it
+   gets the width of the grid rather than the width of a column. It draws no background, which
+   leaves it the same surface as the row above it — the pair reads as one block. */
+.DataGrid-DetailRow {
+  border-bottom: 1px solid #e5e7eb;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.DataGrid-DetailCell {
+  padding: 0.75rem 1rem 1rem;
+  color: #131727;
+}
+
+.DataGrid-DetailRow[data-dragging] {
+  opacity: 0.4;
+}
+
+.DataGrid-DetailRow[data-drop='after'] .DataGrid-DetailCell {
+  box-shadow: inset 0 -2px 0 -1px #657dff;
+}
+
+/* A picked-out row is tinted in the accent rather than a grey, so selection reads as a state
+   someone chose and not as another stripe. It wins over the striped and hover backgrounds, which
+   is the point: the set that is selected has to be legible at a glance. The panel under an open
+   row takes the same tint, so the pair keeps reading as one row.
+
+   The striped variants name `.DataGrid-Row` as well as `.DataGrid-Row_selected`, which is what
+   actually buys them the argument: the stripe below is declared later and would otherwise match
+   just as specifically and win, leaving a picked-out row in a striped grid showing a stripe. */
+.DataGrid-Row_selected,
+.DataGrid-Row_selected + .DataGrid-DetailRow,
+.DataGrid_striped
+  .DataGrid-Body
+  .DataGrid-Row.DataGrid-Row_selected:nth-child(odd of .DataGrid-Row),
+.DataGrid_striped
+  .DataGrid-Body
+  .DataGrid-Row.DataGrid-Row_selected:nth-child(odd of .DataGrid-Row)
+  + .DataGrid-DetailRow {
+  background-color: #ecf0ff;
+}
+
+.DataGrid-Row_selected:hover,
+.DataGrid_striped
+  .DataGrid-Body
+  .DataGrid-Row.DataGrid-Row_selected:nth-child(odd of .DataGrid-Row):hover {
+  background-color: #e0e7ff;
+}
+
+/* Tints the column the rows are ordered by, so the reason for the order stays visible while
+   reading across. Translucent, so it layers over the striped and hover backgrounds instead
+   of replacing them. */
+.DataGrid-Cell_sorted {
+  background-color: rgba(19, 23, 39, 0.05);
+  color: #131727;
+}
+
+/* On a selected row the sort tint is dropped: two overlapping washes read as a third colour, and
+   the row's own state is the one that matters more. */
+.DataGrid-Row_selected .DataGrid-Cell_sorted {
+  background-color: transparent;
 }
 
 .DataGrid-StateText {
   display: block;
   text-align: center;
   padding: 1.5rem 0;
-  color: #9ca3af;
+  color: #9ea2af;
 }
 
-/* Striped modifier */
-.DataGrid_striped .DataGrid-Body .DataGrid-Row:nth-child(odd) {
+/* Striped modifier. Counted over the rows rather than over the tbody's children: the panel an
+   open row adds is a child too, and left in the count it would flip the stripe of every row
+   below it. The panel itself takes its row's stripe, so the two read as one row. */
+.DataGrid_striped .DataGrid-Body .DataGrid-Row:nth-child(odd of .DataGrid-Row),
+.DataGrid_striped
+  .DataGrid-Body
+  .DataGrid-Row:nth-child(odd of .DataGrid-Row)
+  + .DataGrid-DetailRow {
   background-color: #f9fafb;
 }
 
-.DataGrid_striped .DataGrid-Body .DataGrid-Row:nth-child(odd):hover {
+.DataGrid_striped .DataGrid-Body .DataGrid-Row:nth-child(odd of .DataGrid-Row):hover {
   background-color: #f3f4f6;
 }
 
@@ -83,4 +585,155 @@
   &:last-child {
     border-right: none;
   }
+}
+
+/* Editing
+   ---------------------------------------------------------------------------------------------
+   A cell that can be edited is a tab stop of its own, which is the whole of this grid's focus
+   model: there are no arrow keys to move between cells, so a cell shows it is reachable the same
+   way any other focusable thing does. */
+/* The cell under the pointer, tinted to say it is one of the ones that opens. No ring, and no
+   cursor of its own: the ring belongs to the cell a click or the tab key has actually landed on,
+   and the two want telling apart when one cell is pointed at while another is picked out. */
+.DataGrid-Cell[data-editable]:not([data-editing]):hover {
+  background-color: #ecf0ff;
+}
+
+/* The cell a click or the tab key has landed on — the one Enter would open. `:focus` and not
+   `:focus-visible`, which is the rule for a ring that should stay out of a mouse user's way; this
+   one is the opposite, since picking a cell out with the pointer is exactly when it wants
+   showing. The tint carries it where the ring is hard to pick out, over a selected or hovered
+   row, and is the same blue a selected row uses: in this grid, tinted means chosen. */
+.DataGrid-Cell[data-editable]:focus {
+  outline: 2px solid #7088fe;
+  outline-offset: -2px;
+  background-color: #ecf0ff;
+}
+
+/* The ring is the cell's rather than the control's, so one outline surrounds the whole cell
+   however the editor inside is built. The cell keeps its padding, since what holds the column's
+   width while the editor is open is the cell's own content, still measured below. */
+.DataGrid-Cell[data-editing] {
+  position: relative;
+  outline: 2px solid #7088fe;
+  outline-offset: -2px;
+  background-color: #ffffff;
+}
+
+/* The content the editor has taken the place of. Kept in the flow so the column is the width it
+   was a moment ago — a text input left to speak for itself would ask for twenty characters and
+   widen the column the instant it opened — and hidden rather than cleared, which also takes it
+   out of the accessibility tree and out of reach of the tab key. */
+.DataGrid-CellGhost {
+  visibility: hidden;
+}
+
+.DataGrid-Cell[data-editing][data-invalid] {
+  outline-color: #dc2627;
+}
+
+/* A fixed-layout grid cuts off whatever no longer fits its column, which would take the validation
+   message with it. The open cell is the one place that has something to show outside its bounds. */
+.DataGrid-Table_fixed .DataGrid-Cell[data-editing] {
+  overflow: visible;
+}
+
+/* Laid over the cell rather than inside it, so nothing the editor is built from can widen the
+   column. It covers the padding box, and the control inside takes the cell's padding back on — so
+   the text sits exactly where it was instead of shifting as the editor opens. */
+.DataGrid-CellEditor {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+}
+
+/* Whatever the editor turns out to be — an input, a select trigger, something the caller wrote —
+   fills the cell and is allowed to be narrower than it would like to be. Without the min-width a
+   flex item refuses to shrink below its content, which for a text input is those same twenty
+   characters. */
+.DataGrid-CellEditor > *:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Borderless and inheriting: the cell around it is already drawing everything a field would. */
+.DataGrid-EditorInput {
+  width: 100%;
+  min-width: 0;
+  padding: 0.625rem 1rem;
+  border: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+
+  &:focus,
+  &:focus-visible {
+    outline: none;
+    border: none;
+    box-shadow: none;
+  }
+}
+
+.DataGrid-EditorNumber {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* The select's keys are caught on the way up, which needs an element to catch them on; it adds
+   nothing to the layout beyond passing the cell's width down to the trigger. */
+.DataGrid-EditorSelectWrap {
+  display: flex;
+  min-width: 0;
+}
+
+/* The select's trigger stands in for the cell's text, so it loses the chrome that would otherwise
+   draw a second control inside a cell that is already outlined. */
+.DataGrid-EditorSelect {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  gap: 0;
+  padding: 0.625rem 1rem;
+  border: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+
+  &:focus,
+  &:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+}
+
+/* The chevron means "open this list", which in a cell is never news — the list is already open by
+   the time the trigger is on screen. Leaving it out gives the value the same width the cell's own
+   text had, so a role reads as "Designer" rather than "Des…". */
+.DataGrid-EditorSelect svg {
+  display: none;
+}
+
+/* Hung under the cell rather than pushed into it: the row is the height it is, and a message that
+   grew the row would move every other cell in it while the user is typing. */
+.DataGrid-EditorError {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 3;
+  margin-top: 2px;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  background-color: #dc2627;
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
 }

@@ -182,7 +182,14 @@ export type {
 } from './components/Toast';
 
 export { DataGrid } from './components/DataGrid';
-export type { DataGridProps } from './components/DataGrid';
+export type {
+  DataGridCellChange,
+  DataGridCellPosition,
+  DataGridColumnMeta,
+  DataGridEditor,
+  DataGridEditorProps,
+  DataGridProps,
+} from './components/DataGrid';
 
 export { XYPad } from './components/XYPad';
 export type {
