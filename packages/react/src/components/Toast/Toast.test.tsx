@@ -53,7 +53,6 @@ describe('Toast', () => {
     );
     await userEvent.click(screen.getByRole('button', { name: 'Show toast' }));
     await screen.findByText('Test toast');
-    // Toast.Close has aria-hidden="true" from Base UI, use text query instead
     await userEvent.click(screen.getByText('Close'));
     await waitFor(() => {
       expect(screen.queryByText('Test toast')).not.toBeInTheDocument();
@@ -210,7 +209,6 @@ describe('Toast', () => {
       </Toast.Provider>,
     );
     await userEvent.click(screen.getByRole('button', { name: 'Show' }));
-    // Toast.Close has aria-hidden="true" from Base UI, use text query instead
     const closeBtn = await screen.findByText('Dismiss');
     expect(closeBtn).toHaveClass('Toast-Close');
     expect(closeBtn).toHaveClass('custom-close');
@@ -245,6 +243,125 @@ describe('Toast', () => {
     const actionBtn = await screen.findByRole('button', { name: 'Undo' });
     expect(actionBtn).toHaveClass('Toast-Action');
     expect(actionBtn).toHaveClass('custom-action');
+  });
+
+  it('renders an icon in the toast', async () => {
+    function IconHarness() {
+      const { toasts, add } = Toast.useToastManager();
+      return (
+        <>
+          <button onClick={() => add({ type: 'success', title: 'Deployed' })}>Show</button>
+          <Toast.Viewport>
+            {toasts.map((toast) => (
+              <Toast.Root key={toast.id} toast={toast} data-testid="toast-root">
+                <Toast.Content>
+                  <Toast.Icon className="custom-icon" data-testid="toast-icon">
+                    <svg />
+                  </Toast.Icon>
+                  <Toast.Title>{toast.title}</Toast.Title>
+                  <Toast.Close />
+                </Toast.Content>
+              </Toast.Root>
+            ))}
+          </Toast.Viewport>
+        </>
+      );
+    }
+    render(
+      <Toast.Provider>
+        <IconHarness />
+      </Toast.Provider>,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Show' }));
+    const icon = await screen.findByTestId('toast-icon');
+    expect(icon).toHaveClass('Toast-Icon');
+    expect(icon).toHaveClass('custom-icon');
+    // The icon is decorative — the title carries the message.
+    expect(icon).toHaveAttribute('aria-hidden', 'true');
+    // The type reaches the root, which is what tones the icon.
+    expect(screen.getByTestId('toast-root')).toHaveAttribute('data-type', 'success');
+  });
+
+  it('renders several actions in an actions row', async () => {
+    const onUndo = vi.fn();
+    function ActionsHarness() {
+      const { toasts, add } = Toast.useToastManager();
+      return (
+        <>
+          <button onClick={() => add({ title: 'File deleted' })}>Show</button>
+          <Toast.Viewport>
+            {toasts.map((toast) => (
+              <Toast.Root key={toast.id} toast={toast}>
+                <Toast.Content>
+                  <Toast.Title>{toast.title}</Toast.Title>
+                  <Toast.Actions className="custom-actions" data-testid="toast-actions">
+                    <Toast.Action variant="primary" onClick={onUndo}>
+                      Undo
+                    </Toast.Action>
+                    <Toast.Action>View trash</Toast.Action>
+                  </Toast.Actions>
+                  <Toast.Close />
+                </Toast.Content>
+              </Toast.Root>
+            ))}
+          </Toast.Viewport>
+        </>
+      );
+    }
+    render(
+      <Toast.Provider>
+        <ActionsHarness />
+      </Toast.Provider>,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Show' }));
+    const actions = await screen.findByTestId('toast-actions');
+    expect(actions).toHaveClass('Toast-Actions');
+    expect(actions).toHaveClass('custom-actions');
+
+    const undo = screen.getByRole('button', { name: 'Undo' });
+    expect(undo).toHaveClass('Toast-Action_variant_primary');
+    expect(screen.getByRole('button', { name: 'View trash' })).toHaveClass(
+      'Toast-Action_variant_secondary',
+    );
+
+    await userEvent.click(undo);
+    expect(onUndo).toHaveBeenCalledTimes(1);
+  });
+
+  it('gives the close button an icon and an accessible name of its own', async () => {
+    function DefaultCloseHarness() {
+      const { toasts, add } = Toast.useToastManager();
+      return (
+        <>
+          <button onClick={() => add({ title: 'Saved' })}>Show</button>
+          <Toast.Viewport>
+            {toasts.map((toast) => (
+              <Toast.Root key={toast.id} toast={toast}>
+                <Toast.Content>
+                  <Toast.Title>{toast.title}</Toast.Title>
+                  <Toast.Close />
+                </Toast.Content>
+              </Toast.Root>
+            ))}
+          </Toast.Viewport>
+        </>
+      );
+    }
+    render(
+      <Toast.Provider timeout={0}>
+        <DefaultCloseHarness />
+      </Toast.Provider>,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Show' }));
+    // Base UI hides the close button from the a11y tree until the viewport is focused — the
+    // live region announces the toast itself — so the label is read directly rather than by role.
+    const close = await screen.findByLabelText('Close');
+    expect(close.innerHTML).toContain('<svg');
+
+    await userEvent.click(close);
+    await waitFor(() => {
+      expect(screen.queryByText('Saved')).not.toBeInTheDocument();
+    });
   });
 
   it('forwards ref to Root', async () => {

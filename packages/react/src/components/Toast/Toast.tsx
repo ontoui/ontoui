@@ -3,9 +3,19 @@ import { Toast as BaseToast } from '@base-ui/react/toast';
 import styles from './Toast.module.css';
 
 export interface ToastProviderProps {
+  /** The subtree that can raise toasts. Everything calling `useToastManager` lives in here. */
   children?: React.ReactNode;
+  /**
+   * How many toasts are shown at once. Older ones are dropped as new ones arrive.
+   * @default 3
+   */
   limit?: number;
+  /**
+   * How long a toast stays up, in milliseconds. `0` keeps it up until it is dismissed.
+   * @default 5000
+   */
   timeout?: number;
+  /** A manager created with `Toast.createToastManager`, for raising toasts from outside React. */
   toastManager?: React.ComponentProps<typeof BaseToast.Provider>['toastManager'];
 }
 
@@ -19,7 +29,9 @@ const Provider = function Provider({ children, limit, timeout, toastManager }: T
 Provider.displayName = 'Toast.Provider';
 
 export interface ToastViewportProps {
+  /** One `Toast.Root` per toast in the manager's list. */
   children?: React.ReactNode;
+  /** Appended to the class list on the viewport's `<div>`, after the component's own classes. */
   className?: string;
 }
 
@@ -42,9 +54,16 @@ const Viewport = React.forwardRef<HTMLDivElement, ToastViewportProps>(function V
 Viewport.displayName = 'Toast.Viewport';
 
 export interface ToastRootProps {
+  /** The parts of a single toast. Wrap them in a `Toast.Content`. */
   children?: React.ReactNode;
+  /** Appended to the class list on the toast's `<div>`, after the component's own classes. */
   className?: string;
+  /** The toast being rendered — one entry of the `toasts` array from `useToastManager`. */
   toast: React.ComponentProps<typeof BaseToast.Root>['toast'];
+  /**
+   * Which way the toast can be swiped away on a touch screen.
+   * @default ['down', 'right']
+   */
   swipeDirection?: React.ComponentProps<typeof BaseToast.Root>['swipeDirection'];
 }
 
@@ -67,7 +86,14 @@ const Root = React.forwardRef<HTMLDivElement, ToastRootProps>(function Root(
 Root.displayName = 'Toast.Root';
 
 export interface ToastContentProps {
+  /**
+   * What the toast shows — `Toast.Icon`, `Toast.Title`, `Toast.Description`, `Toast.Actions`
+   * and `Toast.Close`. They are laid out by role rather than by the order they are written,
+   * so the icon takes the leading column and the close button the trailing one wherever
+   * they appear.
+   */
   children?: React.ReactNode;
+  /** Appended to the class list on the content's `<div>`, after the component's own classes. */
   className?: string;
 }
 
@@ -87,8 +113,34 @@ const Content = React.forwardRef<HTMLDivElement, ToastContentProps>(function Con
 });
 Content.displayName = 'Toast.Content';
 
-export interface ToastTitleProps {
+export interface ToastIconProps {
+  /** The icon itself — an inline `<svg>` or a component from an icon library. */
   children?: React.ReactNode;
+  /** Appended to the class list on the icon's `<span>`, after the component's own classes. */
+  className?: string;
+}
+
+const Icon = React.forwardRef<HTMLSpanElement, ToastIconProps>(function Icon(
+  { children, className, ...rest },
+  ref,
+) {
+  return (
+    <span
+      ref={ref}
+      aria-hidden="true"
+      className={[styles['Toast-Icon'], className].filter(Boolean).join(' ')}
+      {...rest}
+    >
+      {children}
+    </span>
+  );
+});
+Icon.displayName = 'Toast.Icon';
+
+export interface ToastTitleProps {
+  /** The headline — what happened, in a few words. */
+  children?: React.ReactNode;
+  /** Appended to the class list on the title's `<h2>`, after the component's own classes. */
   className?: string;
 }
 
@@ -109,7 +161,9 @@ const Title = React.forwardRef<HTMLHeadingElement, ToastTitleProps>(function Tit
 Title.displayName = 'Toast.Title';
 
 export interface ToastDescriptionProps {
+  /** The detail beneath the title. */
   children?: React.ReactNode;
+  /** Appended to the class list on the description's `<p>`, after the component's own classes. */
   className?: string;
 }
 
@@ -128,43 +182,99 @@ const Description = React.forwardRef<HTMLParagraphElement, ToastDescriptionProps
 );
 Description.displayName = 'Toast.Description';
 
+const DismissIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+    <path d="M18 6 6 18M6 6l12 12" />
+  </svg>
+);
+
 export interface ToastCloseProps {
+  /** What the button shows. Defaults to a cross icon. */
   children?: React.ReactNode;
+  /** Appended to the class list on the `<button>`, after the component's own classes. */
   className?: string;
+  /**
+   * The button's accessible name — the icon carries no text, so the button needs one.
+   * @default 'Close'
+   */
+  'aria-label'?: string;
+  /** Called when the button is activated, before the toast is dismissed. */
+  onClick?: React.MouseEventHandler<HTMLButtonElement>;
 }
 
 const Close = React.forwardRef<HTMLButtonElement, ToastCloseProps>(function Close(
-  { children, className, ...rest },
+  { children, className, 'aria-label': ariaLabel = 'Close', ...rest },
   ref,
 ) {
   return (
     <BaseToast.Close
       ref={ref}
+      aria-label={ariaLabel}
       className={[styles['Toast-Close'], className].filter(Boolean).join(' ')}
       {...rest}
     >
-      {children}
+      {children ?? <DismissIcon />}
     </BaseToast.Close>
   );
 });
 Close.displayName = 'Toast.Close';
 
-export interface ToastActionProps {
+export interface ToastActionsProps {
+  /** The buttons — one `Toast.Action` each, written in the order they should read. */
   children?: React.ReactNode;
+  /** Appended to the class list on the row's `<div>`, after the component's own classes. */
   className?: string;
-  onClick?: React.MouseEventHandler<HTMLButtonElement>;
 }
 
-const Action = React.forwardRef<HTMLButtonElement, ToastActionProps>(function Action(
+const Actions = React.forwardRef<HTMLDivElement, ToastActionsProps>(function Actions(
   { children, className, ...rest },
   ref,
 ) {
   return (
-    <BaseToast.Action
+    <div
       ref={ref}
-      className={[styles['Toast-Action'], className].filter(Boolean).join(' ')}
+      className={[styles['Toast-Actions'], className].filter(Boolean).join(' ')}
       {...rest}
     >
+      {children}
+    </div>
+  );
+});
+Actions.displayName = 'Toast.Actions';
+
+export type ToastActionVariant = 'primary' | 'secondary';
+
+export interface ToastActionProps {
+  /** The button's label. An action with no label renders nothing. */
+  children?: React.ReactNode;
+  /** Appended to the class list on the `<button>`, after the component's own classes. */
+  className?: string;
+  /**
+   * How much weight the action carries. `primary` is the one thing the toast is asking for;
+   * `secondary` is for anything standing alongside it.
+   * @default 'secondary'
+   */
+  variant?: ToastActionVariant;
+  /**
+   * Whether the button is disabled. A disabled action ignores clicks and is skipped by the
+   * tab order.
+   * @default false
+   */
+  disabled?: boolean;
+  /** Called when the button is activated. Dismiss the toast yourself if the action should. */
+  onClick?: React.MouseEventHandler<HTMLButtonElement>;
+}
+
+const Action = React.forwardRef<HTMLButtonElement, ToastActionProps>(function Action(
+  { children, className, variant = 'secondary', ...rest },
+  ref,
+) {
+  const cls = [styles['Toast-Action'], styles[`Toast-Action_variant_${variant}`], className]
+    .filter(Boolean)
+    .join(' ');
+
+  return (
+    <BaseToast.Action ref={ref} className={cls} {...rest}>
       {children}
     </BaseToast.Action>
   );
@@ -176,10 +286,12 @@ export const Toast = {
   Viewport,
   Root,
   Content,
+  Icon,
   Title,
   Description,
-  Close,
+  Actions,
   Action,
+  Close,
   useToastManager: BaseToast.useToastManager,
   createToastManager: BaseToast.createToastManager,
 };

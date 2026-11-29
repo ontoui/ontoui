@@ -4,8 +4,11 @@ export type {
   ToastViewportProps,
   ToastRootProps,
   ToastContentProps,
+  ToastIconProps,
   ToastTitleProps,
   ToastDescriptionProps,
   ToastCloseProps,
+  ToastActionsProps,
   ToastActionProps,
+  ToastActionVariant,
 } from './Toast';

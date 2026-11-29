@@ -175,10 +175,13 @@ export type {
   ToastViewportProps,
   ToastRootProps,
   ToastContentProps,
+  ToastIconProps,
   ToastTitleProps,
   ToastDescriptionProps,
   ToastCloseProps,
+  ToastActionsProps,
   ToastActionProps,
+  ToastActionVariant,
 } from './components/Toast';
 
 export { DataGrid } from './components/DataGrid';
