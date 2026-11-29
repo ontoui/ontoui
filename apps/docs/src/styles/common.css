@@ -1,31 +1,50 @@
-/* Match Starlight accent to logo colors */
-:root,
-[data-theme='light'] {
-  --sl-color-accent-low: rgba(107, 159, 255, 0.12);
-  --sl-color-accent: #6b9fff;
-  --sl-color-accent-high: #3b72e8;
-  --sl-color-text-accent: #3b72e8;
-
-  /* Match nav to landing page header */
+/* Match nav to landing page header. */
+:root {
   --sl-nav-height: 3.75rem;
   --sl-nav-pad-y: 0;
   --sl-nav-pad-x: 2rem;
-  --sl-color-bg-nav: rgba(245, 248, 255, 0.92);
-  --sl-color-hairline-shade: rgba(107, 159, 255, 0.15);
-
-  /* Shared color tokens for SiteHeader */
-  --text: #1a1d2e;
-  --text-muted: #5a6490;
-
-  /* Example preview frames */
-  --demo-bg: #fbfcff;
-  --demo-border: rgba(107, 159, 255, 0.22);
-  /* The source block's own surface, so the toggle below it matches. */
-  --demo-code-bg: var(--ec-codeBg);
 }
 
+/*
+ * Starlight's own chrome is configured through its custom properties, so these are the one
+ * place the docs set any: the accent and the surfaces match the colours the components use.
+ * Written at `:root[data-theme='light']` because that is the specificity Starlight's own
+ * props.css uses; a bare `:root` would lose to it.
+ */
+:root[data-theme='light'] {
+  --sl-color-accent-low: #ecf0ff;
+  --sl-color-accent: #657dff;
+  --sl-color-accent-high: #4555d5;
+  --sl-color-text-accent: #4555d5;
+  --sl-color-bg: #ffffff;
+  --sl-color-hairline-shade: #e5e7eb;
+  --sl-color-bg-nav: #ffffff;
+}
+
+/* Frosted glass: the page scrolls under a blurred, tinted pane. The top highlight and the soft
+   shadow give the pane an edge of its own, so it reads as a sheet over the content rather than a
+   band of background color. Starlight's opaque nav background is dropped here — other Starlight
+   parts (the mobile table of contents, the selects) still use it — and replaced by the gradient. */
 header.header {
-  backdrop-filter: blur(12px);
+  background-color: transparent;
+  background-image: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.72),
+    rgba(252, 253, 255, 0.55)
+  );
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 1px 16px rgba(19, 23, 39, 0.05);
+}
+
+/* Without a blur to hide it, near-opaque is the closest thing to glass. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  header.header {
+    background-color: #ffffff;
+    background-image: none;
+  }
 }
 
 .sl-markdown-content :is(h1, h2, h3, h4, h5, h6) > a {
@@ -37,7 +56,7 @@ header.header {
   content: ' #';
   opacity: 0;
   font-weight: 400;
-  color: var(--sl-color-accent);
+  color: #657dff;
   transition: opacity 0.15s ease;
 }
 
@@ -53,12 +72,65 @@ header.header {
   border-radius: 8px;
 }
 
-/* ─── Example previews ─── */
+/* ─── Examples ─── */
 
-/* Astro's island wrapper is inline by default, which would put a stray line box
-   between the preview and the code block joined to it below. */
+/* A preview and the code fence written directly after it are two views of one example, shown
+   one at a time behind a tab each. The tab strip is inserted above them at load; the preview
+   and the source stay where they are, so the card's outline is drawn in two pieces — the strip
+   carries the top corners, whichever view is showing carries the rest. */
+
+/* Astro's island wrapper is inline by default, which would put a stray line box between the
+   tab strip and the preview it belongs to. */
 .sl-markdown-content astro-island:has(> .demo) {
   display: contents;
+}
+
+.sl-markdown-content .example-tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin-block-start: 1.25rem;
+  padding-inline: 0.5rem;
+  border: 1px solid #e5e7eb;
+  border-start-start-radius: 8px;
+  border-start-end-radius: 8px;
+  background: #f9fafb;
+}
+
+.sl-markdown-content .example-tabs__tab {
+  padding: 0.5rem;
+  border: 0;
+  /* The underline is drawn over the strip's own bottom edge, the way an underlined tab meets
+     its panel. The zero on top is against Starlight's spacing for adjacent elements, which
+     would otherwise push the second tab down the strip. */
+  border-block-end: 2px solid transparent;
+  margin-block: 0 -1px;
+  background: none;
+  color: #555962;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+/* The selected tab is set in a heavier weight, and heavier text is wider — enough to nudge
+   the tabs after it sideways every time the reader switches views. Each tab is sized by a copy
+   of its own label held at that weight, so it takes the same width selected or not. */
+.sl-markdown-content .example-tabs__tab::after {
+  content: attr(data-label);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  font-weight: 600;
+  visibility: hidden;
+}
+
+.sl-markdown-content .example-tabs__tab:hover {
+  color: #4555d5;
+}
+
+.sl-markdown-content .example-tabs__tab[data-selected] {
+  border-block-end-color: #4555d5;
+  color: #4555d5;
+  font-weight: 600;
 }
 
 .sl-markdown-content .demo {
@@ -66,16 +138,16 @@ header.header {
   min-height: 8rem;
   margin-block-start: 1.25rem;
   padding: 2rem 1.5rem;
-  border: 1px solid var(--demo-border);
+  border: 1px solid #e5e7eb;
   border-radius: 8px;
-  background: var(--demo-bg);
-  /* Portals keep floating parts (menus, tooltips) out of the frame, so a
-     preview only ever scrolls when its own content is wider than the page. */
+  background: #f9fafb;
+  /* Portals keep floating parts (menus, tooltips) out of the frame, so a preview only ever
+     scrolls when its own content is wider than the page. */
   overflow-x: auto;
 }
 
-/* Centered with auto margins rather than justify-content, which would put
-   overflowing content out of reach of the scrollbar. */
+/* Centered with auto margins rather than justify-content, which would put overflowing content
+   out of reach of the scrollbar. */
 .demo__content {
   display: flex;
   justify-content: center;
@@ -83,74 +155,65 @@ header.header {
   max-width: 100%;
 }
 
-/* A code fence written directly after a preview is the source for that preview,
-   so the two are drawn as one card: the preview on top, the code below it,
-   sharing an outer border. Astro wraps each hydrated preview in an
-   <astro-island>, which is what the code block is a sibling of.
-   A preview followed by anything else stays a self-contained box. */
-.sl-markdown-content astro-island:has(> .demo):has(+ .expressive-code) .demo {
-  border-block-end: 0;
-  border-end-start-radius: 0;
-  border-end-end-radius: 0;
-}
-
-.sl-markdown-content astro-island:has(> .demo) + .expressive-code {
+/* Both views, once they are panels under the strip: joined to it, and square where they meet. */
+.sl-markdown-content .demo[data-example-panel],
+.sl-markdown-content .expressive-code[data-example-panel] {
   margin-block-start: 0;
 }
 
-.sl-markdown-content astro-island:has(> .demo) + .expressive-code .frame pre {
-  border-color: var(--demo-border);
+.sl-markdown-content .demo[data-example-panel] {
+  border-block-start: 0;
   border-start-start-radius: 0;
   border-start-end-radius: 0;
 }
 
-/* A source block long enough to be worth collapsing gets a toggle below it,
-   which then becomes the foot of the card. Only applied once the script has
-   run, so a block that stays open keeps its own bottom edge. */
-.sl-markdown-content .demo-code .frame pre {
-  border-block-end: 0;
-  border-end-start-radius: 0;
-  border-end-end-radius: 0;
+.sl-markdown-content .expressive-code[data-example-panel] .frame pre {
+  border-color: #e5e7eb;
+  border-block-start: 0;
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
 }
 
-.sl-markdown-content .demo-code.is-collapsed .frame {
-  max-height: var(--demo-code-peek);
-  overflow: hidden;
+/* Hidden from the first paint, before the script has run: a source block that opened full
+   height and then folded into a tab would jump the page under the reader. The rule below
+   returns it once it is the selected panel. */
+.sl-markdown-content astro-island:has(> .demo) + .expressive-code {
+  display: none;
 }
 
-/* Fades the last visible lines, so the cut reads as "there is more" rather
-   than as the end of the snippet. */
-.sl-markdown-content .demo-code.is-collapsed .frame::after {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  inset-block-end: 0;
-  height: 3.5rem;
-  background: linear-gradient(to top, var(--demo-code-bg), transparent);
-  pointer-events: none;
+.sl-markdown-content .expressive-code[data-example-panel]:not([hidden]) {
+  display: block;
 }
 
-.sl-markdown-content .demo-code-toggle {
+/* `display` set on a panel above outranks the `[hidden]` the browser's own stylesheet acts on. */
+.sl-markdown-content .demo[hidden] {
+  display: none;
+}
+
+/* The mobile menu's social row is empty — this is the divider it would have been given. */
+.social-icons::after {
+  display: none;
+}
+
+/* ─── External sidebar links ─── */
+
+/* A sidebar entry given `attrs: { target: '_blank' }` leaves the docs for its own tab. Starlight
+   draws nothing to say so, so the link carries the arrow itself — the same glyph Starlight uses
+   for external links elsewhere, masked so it inherits the link's color in every state. */
+.sidebar-content a[target='_blank'] {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.375rem;
-  width: 100%;
-  margin-block-start: 0;
-  padding: 0.5rem;
-  border: 1px solid var(--demo-border);
-  border-end-start-radius: 8px;
-  border-end-end-radius: 8px;
-  background: var(--demo-code-bg);
-  color: var(--sl-color-gray-2);
-  font-size: var(--sl-text-sm);
-  line-height: 1.4;
-  cursor: pointer;
+  gap: 0.375em;
 }
 
-.sl-markdown-content .demo-code-toggle:hover {
-  background: var(--demo-bg);
-  color: var(--sl-color-text-accent);
+.sidebar-content a[target='_blank']::after {
+  content: '';
+  flex-shrink: 0;
+  width: 0.875em;
+  height: 0.875em;
+  background-color: currentColor;
+  mask: url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M19.33%2010.18a1%201%200%200%201-.77%200%201%201%200%200%201-.62-.93l.01-1.83-8.2%208.2a1%201%200%200%201-1.41-1.42l8.2-8.2H14.7a1%201%200%200%201%200-2h4.25a1%201%200%200%201%201%201v4.25a1%201%200%200%201-.62.93Z%27%2F%3E%3Cpath%20d%3D%27M11%204a1%201%200%201%201%200%202H7a1%201%200%200%200-1%201v10a1%201%200%200%200%201%201h10a1%201%200%200%200%201-1v-4a1%201%200%201%201%202%200v4a3%203%200%200%201-3%203H7a3%203%200%200%201-3-3V7a3%203%200%200%201%203-3h4Z%27%2F%3E%3C%2Fsvg%3E')
+    center / contain no-repeat;
 }
 
 .sl-markdown-content .demo-code-toggle svg {

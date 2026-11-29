@@ -1,7 +1,6 @@
 ---
 import '@ontoui/react/styles.css';
 import '../styles/index.css';
-import { HeroDemo } from '../components/HeroDemo';
 import SiteHeader from '../components/SiteHeader.astro';
 ---
 
@@ -23,9 +22,7 @@ import SiteHeader from '../components/SiteHeader.astro';
       <SiteHeader />
     </header>
 
-    <!-- Split layout -->
-    <main class="split">
-      <!-- Left: Hero -->
+    <main class="home">
       <section class="hero">
         <div class="hero__eyebrow">Agent-first React components</div>
 
@@ -50,8 +47,7 @@ import SiteHeader from '../components/SiteHeader.astro';
               stroke="currentColor"
               stroke-width="2.5"
               stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg
+              stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg
             >
           </a>
           <a href="/components/button/" class="btn btn_type_secondary">Browse Components</a>
@@ -61,11 +57,6 @@ import SiteHeader from '../components/SiteHeader.astro';
           <code class="hero__install-cmd">npm install @ontoui/react</code>
         </div>
       </section>
-
-      <!-- Right: Live demo -->
-      <div class="demo-panel">
-        <HeroDemo client:load />
-      </div>
     </main>
 
     <!-- Footer -->

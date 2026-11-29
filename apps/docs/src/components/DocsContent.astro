@@ -4,78 +4,92 @@ import Default from '@astrojs/starlight/components/MarkdownContent.astro';
 
 <Default><slot /></Default>
 
+<noscript>
+  <style>
+    /* The source under a preview is hidden until the script gives it a tab. With no script
+       there are no tabs, so it stays where it was written, under the preview. */
+    .sl-markdown-content astro-island:has(> .demo) + .expressive-code {
+      display: block;
+    }
+  </style>
+</noscript>
+
 <script>
-  /**
-   * Lines of the example left showing when a source block is collapsed. Counted
-   * past the imports, which every example opens with and which say nothing about
-   * what the example does.
-   */
-  const PEEK_LINES = 5;
-
-  /** Collapsing that hides fewer lines than this is not worth a toggle. */
-  const MIN_HIDDEN = 3;
-
-  const CHEVRON =
-    '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" ' +
-    'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+  /** The two views of an example, in the order their tabs are shown. */
+  const VIEWS = [{ label: 'Preview' }, { label: 'Code' }];
 
   /**
-   * Collapses the source block under each example down to a peek, behind a
-   * toggle. The example is what a reader is usually after; the code is one
-   * click away when it isn't.
+   * A preview and the code fence written directly after it are two views of one example, so
+   * they go behind a tab each: the preview is what the page is showing, the source is one
+   * click away. Neither is moved in the DOM — the tab strip is inserted above them — so the
+   * preview's hydration is left alone.
    */
-  function collapseExampleSources() {
-    const blocks = document.querySelectorAll<HTMLElement>(
-      '.sl-markdown-content astro-island:has(> .demo) + .expressive-code',
+  function tabExamples() {
+    const islands = document.querySelectorAll<HTMLElement>(
+      '.sl-markdown-content astro-island:has(> .demo)',
     );
 
-    blocks.forEach((block, index) => {
-      const frame = block.querySelector<HTMLElement>('.frame');
-      const lines = block.querySelectorAll<HTMLElement>('.ec-line');
-      if (!frame) return;
+    islands.forEach((island) => {
+      const preview = island.querySelector<HTMLElement>('.demo');
+      const code = island.nextElementSibling;
+      // A preview with no source after it stays the plain box it already is.
+      if (!preview || !(code instanceof HTMLElement) || !code.classList.contains('expressive-code'))
+        return;
 
-      // Show the imports in full, then the first few lines of the example
-      // itself, so the peek is never spent entirely on import statements.
-      let cut = 0;
-      while (cut < lines.length && /^\s*(import\b|$)/.test(lines[cut].textContent ?? '')) cut += 1;
-      cut += PEEK_LINES;
-      if (lines.length - cut < MIN_HIDDEN) return;
+      const panels = [preview, code];
+      const strip = document.createElement('div');
+      strip.className = 'example-tabs';
 
-      // Cut at the top of the first hidden line, so the peek ends cleanly
-      // between lines rather than through one.
-      const peek = lines[cut].offsetTop;
-      if (!peek) return;
-      block.style.setProperty('--demo-code-peek', `${peek}px`);
+      const tabs = panels.map((panel, view) => {
+        panel.setAttribute('data-example-panel', '');
 
-      frame.id = `example-source-${index}`;
-
-      const toggle = document.createElement('button');
-      toggle.type = 'button';
-      toggle.className = 'demo-code-toggle';
-      toggle.setAttribute('aria-controls', frame.id);
-      toggle.innerHTML = `<span></span>${CHEVRON}`;
-      const label = toggle.querySelector('span')!;
-      const hidden = lines.length - cut;
-
-      function setExpanded(expanded: boolean) {
-        block.classList.toggle('is-collapsed', !expanded);
-        toggle.setAttribute('aria-expanded', String(expanded));
-        label.textContent = expanded ? 'Show less' : `Show ${hidden} more lines`;
-      }
-
-      toggle.addEventListener('click', () => {
-        const expanded = toggle.getAttribute('aria-expanded') === 'true';
-        setExpanded(!expanded);
-        // Collapsing shortens the page above the toggle, which can leave it
-        // scrolled off screen.
-        if (expanded) toggle.scrollIntoView({ block: 'nearest' });
+        const tab = document.createElement('button');
+        tab.type = 'button';
+        tab.className = 'example-tabs__tab';
+        tab.textContent = VIEWS[view].label;
+        // Read back by the stylesheet, which sizes the tab from its own label. See the strip's
+        // rules for why.
+        tab.dataset.label = VIEWS[view].label;
+        strip.append(tab);
+        return tab;
       });
 
-      block.after(toggle);
-      block.classList.add('demo-code');
-      setExpanded(false);
+      function select(view: number) {
+        tabs.forEach((tab, i) => {
+          tab.toggleAttribute('data-selected', i === view);
+          // Only the selected tab is a tab stop: the arrow keys move within the strip.
+          tab.tabIndex = i === view ? 0 : -1;
+          panels[i].hidden = i !== view;
+        });
+      }
+
+      tabs.forEach((tab, view) => {
+        tab.addEventListener('click', () => select(view));
+
+        tab.addEventListener('keydown', (event) => {
+          const next =
+            event.key === 'ArrowLeft'
+              ? view - 1
+              : event.key === 'ArrowRight'
+                ? view + 1
+                : event.key === 'Home'
+                  ? 0
+                  : event.key === 'End'
+                    ? tabs.length - 1
+                    : null;
+          if (next === null || !tabs[next]) return;
+          // Selecting as focus moves is the pattern a strip this short reads best with:
+          // there is nothing to arrow past on the way to the tab you want.
+          event.preventDefault();
+          select(next);
+          tabs[next].focus();
+        });
+      });
+
+      select(0);
+      island.before(strip);
     });
   }
 
-  collapseExampleSources();
+  tabExamples();
 </script>

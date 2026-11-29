@@ -23,7 +23,7 @@ export default defineConfig({
             {
               label: 'LLMs.txt',
               link: '/llms.txt',
-              attrs: { target: '_blank' },
+              attrs: { target: '_blank', rel: 'noopener' },
             },
           ],
         },
@@ -60,6 +60,7 @@ export default defineConfig({
       ],
       components: {
         Header: './src/components/SiteHeader.astro',
+        Sidebar: './src/components/SiteSidebar.astro',
         MarkdownContent: './src/components/DocsContent.astro',
         ThemeProvider: './src/components/ForceLightTheme.astro',
         ThemeSelect: './src/components/EmptyComponent.astro',

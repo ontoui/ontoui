@@ -1,0 +1,18 @@
+---
+import SidebarPersister from '@astrojs/starlight/components/SidebarPersister.astro';
+import MobileMenuFooter from '@astrojs/starlight/components/MobileMenuFooter.astro';
+import SidebarGroups from './SidebarGroups.astro';
+
+// Starlight's own sidebar, with the groups always open: `SidebarGroups` replaces its
+// `SidebarSublist`, which draws each group as a collapsible `<details>`. The persister still
+// keeps the sidebar's scroll position between pages.
+const { sidebar } = Astro.locals.starlightRoute;
+---
+
+<SidebarPersister>
+  <SidebarGroups sublist={sidebar} />
+</SidebarPersister>
+
+<div class="md:sl-hidden">
+  <MobileMenuFooter />
+</div>

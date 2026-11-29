@@ -1,5 +1,9 @@
 ---
 import pkg from '../../../../packages/react/package.json';
+
+// The header renders on the landing page and on every Starlight docs page, so anything but
+// the root is the docs.
+const isDocs = Astro.url.pathname !== '/';
 ---
 
 <div class="site-header">
@@ -7,7 +11,9 @@ import pkg from '../../../../packages/react/package.json';
     <img src="/logo.svg" alt="OntoUI" class="logo-img" />
   </a>
   <nav class="links">
-    <a href="/overview/getting-started/" class="link">Docs</a>
+    <a href="/overview/getting-started/" class="link" aria-current={isDocs ? 'true' : undefined}>
+      Docs
+    </a>
     <a
       href="https://www.npmjs.com/package/@ontoui/react"
       class="link"
@@ -19,14 +25,13 @@ import pkg from '../../../../packages/react/package.json';
         height="32"
         viewBox="0 0 24 24"
         fill="currentColor"
-        aria-hidden="true"
         style="margin-block-start: 2px;"
       >
         <path
           d="M0 7.334v8h6.666v1.332H12v-1.332h12v-8H0zm6.666 6.664H5.334v-4H3.999v4H1.335V8.667h5.331v5.331zm4 0v1.336H8.001V8.667h5.334v5.331h-2.669v-.001zm12.001 0h-1.33v-4h-1.336v4h-1.335v-4h-1.33v4h-2.671V8.667h8.002v5.331z"
         ></path>
       </svg>
-      {pkg.version}
+      <span class="link__label">{pkg.version}</span>
     </a>
     <a
       href="https://github.com/ontoui/ontoui"
@@ -34,12 +39,12 @@ import pkg from '../../../../packages/react/package.json';
       target="_blank"
       rel="noopener noreferrer"
     >
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
         <path
           d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836a9.59 9.59 0 0 1 2.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"
         ></path>
       </svg>
-      GitHub
+      <span class="link__label">GitHub</span>
     </a>
   </nav>
 </div>
@@ -61,14 +66,36 @@ import pkg from '../../../../packages/react/package.json';
   }
 
   .logo-img {
-    height: 36px;
     width: auto;
+    height: 24px;
   }
 
   .links {
     display: flex;
+    align-self: stretch;
     align-items: center;
     gap: 1.5rem;
+  }
+
+  /* Below Starlight's mobile breakpoint a menu button takes over the end of the docs header,
+     leaving no room for the nav beside it — and everything in the nav is reachable from the
+     menu that button opens, so the docs header keeps only the logo. */
+  @media (max-width: 50rem) {
+    :global(header.header) .link {
+      display: none;
+    }
+  }
+
+  /* The landing page has no menu button, so its links stay — down to the width where only
+     their icons still fit. */
+  @media (max-width: 34rem) {
+    .links {
+      gap: 1rem;
+    }
+
+    .link__label {
+      display: none;
+    }
   }
 
   .link {
@@ -76,12 +103,32 @@ import pkg from '../../../../packages/react/package.json';
     align-items: center;
     gap: 0.4rem;
     font-size: 0.875rem;
-    color: var(--text-muted);
+    color: #6d7180;
     text-decoration: none;
     transition: color 0.15s;
   }
 
   .link:hover {
-    color: var(--text);
+    color: #131727;
+  }
+
+  /* The current section is marked the way a selected example tab is: accent text in a heavier
+     weight over an accent bar. The link spans the header's full height so the bar can sit on the
+     header's bottom edge, overlapping its hairline the way a tab's underline meets its panel. */
+  .link[aria-current] {
+    position: relative;
+    align-self: stretch;
+    color: #4555d5;
+    font-weight: 600;
+  }
+
+  .link[aria-current]::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: -1px;
+    height: 2px;
+    border-radius: 2px 2px 0 0;
+    background: #4555d5;
   }
 </style>
