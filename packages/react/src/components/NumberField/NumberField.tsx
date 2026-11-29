@@ -259,7 +259,6 @@ const ScrubArea = React.forwardRef<HTMLSpanElement, NumberFieldScrubAreaProps>(f
           <path
             d="M1 7L6.5 2.5V5.5H19.5V2.5L25 7L19.5 11.5V8.5H6.5V11.5L1 7Z"
             fill="currentColor"
-            stroke="#ffffff"
             strokeWidth="1.5"
             strokeLinejoin="round"
           />

@@ -6,7 +6,8 @@
   padding: 12px 14px;
   font-family: inherit;
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.4;
+  border: 1px solid transparent;
   border-radius: 10px;
 }
 
@@ -16,7 +17,8 @@
   justify-content: center;
   flex-shrink: 0;
   width: 16px;
-  height: 1.5em; /* one line box, so the icon centers on the first line */
+  /* One line box, so the icon centers on the first line. */
+  height: 1.4em;
 }
 
 .Callout-Icon svg {
@@ -36,23 +38,29 @@
 /*
  * Same background tints as Chip, but a darker text tone from the same hue: a chip
  * holds a short label, a callout holds a sentence, so its text has to clear AA.
+ * The border is one step up from the fill in the same hue, which separates the box
+ * from the page without reading as a second color.
  */
 .Callout_color_default {
-  color: #4b5563;
-  background-color: #f8f8f8;
+  color: #6d7180;
+  border-color: #e5e7eb;
+  background-color: #f3f4f6;
 }
 
 .Callout_color_success {
-  color: #1c7a45;
-  background-color: #dcfce7;
+  color: #007d37;
+  border-color: #abe1b5;
+  background-color: #e2f8e5;
 }
 
 .Callout_color_warning {
-  color: #9a5b1a;
-  background-color: #fef3c7;
+  color: #985600;
+  border-color: #fdc492;
+  background-color: #ffeddf;
 }
 
 .Callout_color_danger {
-  color: #b3413f;
-  background-color: #fee2e2;
+  color: #ba1e20;
+  border-color: #ffbfb7;
+  background-color: #ffece9;
 }

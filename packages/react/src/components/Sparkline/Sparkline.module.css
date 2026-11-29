@@ -1,25 +1,24 @@
 /*
- * A chart the size of a word: it sits on the text baseline and takes its tint from one
- * variable, so a cell or a card restyles the whole series in one declaration.
+ * A chart the size of a word: it sits on the text baseline and every mark draws in
+ * `currentColor`, so setting `color` on the root restyles the whole series in one declaration.
  */
 .Sparkline {
-  --sparkline-color: #6694ff;
-
+  color: #657dff;
   display: inline-block;
   vertical-align: middle;
   overflow: hidden;
 }
 
 .Sparkline_color_success {
-  --sparkline-color: #16a34a;
+  color: #0ca34c;
 }
 
 .Sparkline_color_warning {
-  --sparkline-color: #d97706;
+  color: #d57a00;
 }
 
 .Sparkline_color_danger {
-  --sparkline-color: #dc2626;
+  color: #dc2627;
 }
 
 /*
@@ -28,7 +27,7 @@
  */
 .Sparkline-Line {
   fill: none;
-  stroke: var(--sparkline-color);
+  stroke: currentColor;
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -36,18 +35,18 @@
 
 /* Weight under the line, not a second mark: it stays well below the stroke it belongs to. */
 .Sparkline-Area {
-  fill: var(--sparkline-color);
+  fill: currentColor;
   fill-opacity: 0.16;
   stroke: none;
 }
 
 .Sparkline-Bar {
-  fill: var(--sparkline-color);
+  fill: currentColor;
 }
 
 /* The ring separates the dot from the line it sits on when the series doubles back under it. */
 .Sparkline-Spot {
-  fill: var(--sparkline-color);
+  fill: currentColor;
   stroke: #ffffff;
   stroke-width: 1;
 }

@@ -10,7 +10,7 @@
   font-family: inherit;
   font-size: 14px;
   line-height: 1.4;
-  color: #111827;
+  color: #131727;
 }
 
 .CircularProgress-Track {
@@ -33,7 +33,7 @@
  */
 .CircularProgress-Indicator {
   fill: none;
-  stroke: #6694ff;
+  stroke: #657dff;
   stroke-width: var(--circular-progress-thickness);
   stroke-linecap: round;
   transform: rotate(-90deg);
@@ -47,7 +47,7 @@
   font-size: max(10px, calc(var(--circular-progress-size) * 0.26));
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-  color: #374151;
+  color: #131727;
 }
 
 .CircularProgress-Label {
@@ -55,7 +55,7 @@
   margin-block-start: 8px;
   font-weight: 500;
   text-align: center;
-  color: #374151;
+  color: #131727;
 }
 
 /*
@@ -101,15 +101,15 @@
 }
 
 .CircularProgress_color_success .CircularProgress-Indicator {
-  stroke: #16a34a;
+  stroke: #0ca34c;
 }
 
 .CircularProgress_color_warning .CircularProgress-Indicator {
-  stroke: #d97706;
+  stroke: #d57a00;
 }
 
 .CircularProgress_color_danger .CircularProgress-Indicator {
-  stroke: #dc2626;
+  stroke: #dc2627;
 }
 
 /*

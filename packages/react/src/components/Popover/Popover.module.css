@@ -1,13 +1,13 @@
 .Popover-Popup {
   box-sizing: border-box;
-  z-index: 9999;
+  z-index: 1000;
   min-width: 14rem;
   max-width: 20rem;
   padding: 1rem;
-  border-radius: 0.5rem;
+  border-radius: 8px;
   outline: 1px solid #e5e7eb;
-  background-color: #f9fafb;
-  color: #111827;
+  background-color: #ffffff;
+  color: #131727;
   transition: all 150ms;
 
   &[data-starting-style],
@@ -20,22 +20,22 @@
 .Popover-Title {
   margin-top: -0.25rem;
   margin-bottom: 0.25rem;
-  font-size: 1rem;
+  font-size: 16px;
   line-height: 1.5rem;
   letter-spacing: -0.0025em;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .Popover-Description {
   margin: 0 0 1rem;
-  font-size: 0.875rem;
+  font-size: 14px;
   line-height: 1.25rem;
-  color: #4b5563;
+  color: #6d7180;
 }
 
 .Popover-Close {
   &:focus-visible {
-    outline: 2px solid #2b94ff;
+    outline: 2px solid #7088fe;
     outline-offset: 2px;
   }
 }

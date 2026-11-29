@@ -5,8 +5,8 @@
   justify-content: center;
   width: 18px;
   height: 18px;
-  border-radius: 50%;
-  border: 1.5px solid #d1d5db;
+  border-radius: 9999px;
+  border: 1.5px solid #d2d4db;
   background-color: #ffffff;
   flex-shrink: 0;
   transition:
@@ -14,12 +14,13 @@
     border-color 150ms;
 
   &:focus-visible {
-    outline: 2px solid #6694ff;
+    outline: 2px solid #7088fe;
     outline-offset: 2px;
   }
 
+  /* The ring takes the dot's colour rather than one of its own: checked is one mark. */
   &[data-checked] {
-    border-color: #6694ff;
+    border-color: #657dff;
   }
 
   &[data-disabled] {
@@ -31,6 +32,6 @@
 .Radio-Indicator {
   width: 0.5rem;
   height: 0.5rem;
-  border-radius: 50%;
-  background-color: #6694ff;
+  border-radius: 9999px;
+  background-color: #657dff;
 }

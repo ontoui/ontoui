@@ -6,7 +6,7 @@
   width: 18px;
   height: 18px;
   border-radius: 6px;
-  border: 1.5px solid #d1d5db;
+  border: 1.5px solid #d2d4db;
   background-color: #ffffff;
   flex-shrink: 0;
   transition:
@@ -14,18 +14,20 @@
     border-color 150ms;
 
   &:focus-visible {
-    outline: 2px solid #6694ff;
+    outline: 2px solid #7088fe;
     outline-offset: 2px;
   }
 
+  /* Checked is what the box is for, so the box's own `bg` is the filled state; unchecked is
+     the page's surface showing through. */
   &[data-checked] {
-    background-color: #6694ff;
-    border-color: #6694ff;
+    background-color: #657dff;
+    border-color: #657dff;
   }
 
   &[data-indeterminate] {
-    background-color: #6694ff;
-    border-color: #6694ff;
+    background-color: #657dff;
+    border-color: #657dff;
   }
 
   &[data-disabled] {

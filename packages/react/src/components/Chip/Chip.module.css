@@ -7,7 +7,7 @@
   max-width: 100%;
   font-family: inherit;
   font-weight: 500;
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1;
   white-space: nowrap;
   overflow: hidden;
@@ -37,22 +37,27 @@
   height: 100%;
 }
 
+/*
+ * One pair per colour — the text tone and the ground under it — which is the whole of what a
+ * colour changes here. Callout uses the same grounds, so a chip and a callout of the same
+ * colour agree.
+ */
 .Chip_color_default {
-  color: #8d8d8d;
-  background-color: #f8f8f8;
+  color: #6d7180;
+  background-color: #f3f4f6;
 }
 
 .Chip_color_success {
-  color: #58c07f;
-  background-color: #dcfce7;
+  color: #007d37;
+  background-color: #e2f8e5;
 }
 
 .Chip_color_warning {
-  color: #df9358;
-  background-color: #fef3c7;
+  color: #985600;
+  background-color: #ffeddf;
 }
 
 .Chip_color_danger {
-  color: #ec7373;
-  background-color: #fee2e2;
+  color: #ba1e20;
+  background-color: #ffece9;
 }

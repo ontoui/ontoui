@@ -1,23 +1,24 @@
 .Accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
   font-family: inherit;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-  color: #111827;
-  border: 1px solid #e5e7eb;
-  border-radius: 0.5rem;
-  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #131727;
 }
 
+/*
+ * Each item is its own card: an opaque surface so the accordion reads the same on
+ * any page background, and a gap from the root so the items stay separate whether
+ * they are open or closed. Clipping keeps the trigger hover and the panel inside
+ * the rounded corners.
+ */
 .Accordion-Item {
-  border-bottom: 1px solid #e5e7eb;
-
-  &:last-child {
-    border-bottom: none;
-  }
-
-  &[data-disabled] {
-    opacity: 0.5;
-  }
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
 }
 
 .Accordion-Header {
@@ -33,11 +34,11 @@
   background: none;
   border: none;
   cursor: pointer;
-  font-size: inherit;
+  font-size: 14px;
   line-height: inherit;
   font-family: inherit;
-  font-weight: 600;
-  color: #111827;
+  font-weight: 500;
+  color: #131727;
   text-align: left;
   transition: background-color 150ms;
 
@@ -45,9 +46,10 @@
     background-color: #f9fafb;
   }
 
+  /* The item clips, so an outside ring would be cut in half by the corners it sits in. */
   &:focus-visible {
-    outline: 2px solid #2b94ff;
-    outline-offset: 2px;
+    outline: 2px solid #7088fe;
+    outline-offset: -2px;
   }
 
   &[data-disabled] {
@@ -56,17 +58,28 @@
   }
 }
 
+/*
+ * The chevron is a mask rather than an image: the ink in the data URI only describes the
+ * shape, and the colour comes from the fill painted through it — so forced-colors replaces
+ * it along with every other author colour.
+ */
 .Accordion-TriggerIcon {
   display: inline-block;
-  width: 0.875rem;
-  height: 0.875rem;
+  width: 1rem;
+  height: 1rem;
   flex-shrink: 0;
   margin-left: 0.5rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
-  transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  color: #6d7180;
+  background-color: currentColor;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1);
 
   [data-panel-open] & {
     transform: rotate(180deg);
@@ -76,7 +89,7 @@
 .Accordion-Panel {
   overflow: hidden;
   height: var(--accordion-panel-height);
-  transition: height 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: height 250ms cubic-bezier(0.4, 0, 0.2, 1);
 
   &[data-starting-style],
   &[data-ending-style] {
@@ -86,5 +99,5 @@
 
 .Accordion-PanelContent {
   padding: 0.75rem 1rem 1rem;
-  color: #4b5563;
+  color: #6d7180;
 }

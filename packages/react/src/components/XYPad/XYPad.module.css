@@ -4,7 +4,7 @@
   gap: 6px;
   font-family: inherit;
   font-size: 14px;
-  color: #111827;
+  color: #131727;
 }
 
 .XYPad-Label {
@@ -12,7 +12,7 @@
   font-size: 14px;
   font-weight: 500;
   line-height: 1.4;
-  color: #374151;
+  color: #131727;
 }
 
 .XYPad-Label[data-disabled] {
@@ -24,7 +24,7 @@
   font-size: 14px;
   line-height: 1.4;
   font-variant-numeric: tabular-nums;
-  color: #374151;
+  color: #131727;
   margin: 0;
   padding: 0;
   border: none;
@@ -39,7 +39,7 @@
   width: 100%;
   aspect-ratio: 1 / 1;
   background-color: #ffffff;
-  border: 1px solid #d1d5db;
+  border: 1px solid #d2d4db;
   border-radius: 8px;
   cursor: crosshair;
   /* Without this, a drag on a touch screen scrolls the page instead of moving the thumb. */
@@ -48,7 +48,7 @@
 }
 
 .XYPad-Control:hover:not([data-disabled]) {
-  border-color: #9ca3af;
+  border-color: #adb1bc;
 }
 
 .XYPad-Control[data-disabled] {
@@ -85,15 +85,15 @@
      at the extremes — the same way the pointer reaches them. */
   transform: translate(-50%, -50%);
   box-sizing: border-box;
-  border-radius: 50%;
+  border-radius: 9999px;
   background-color: #ffffff;
-  border: 2px solid #6694ff;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
+  border: 2px solid #657dff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
   cursor: grab;
 }
 
 .XYPad-Thumb:has(:focus-visible) {
-  outline: 2px solid #6694ff;
+  outline: 2px solid #7088fe;
   outline-offset: 2px;
 }
 
@@ -103,7 +103,7 @@
 
 .XYPad-Thumb[data-disabled] {
   cursor: not-allowed;
-  border-color: #9ca3af;
+  border-color: #adb1bc;
   background-color: #f3f4f6;
 }
 

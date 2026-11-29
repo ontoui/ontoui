@@ -16,7 +16,7 @@
   font-size: 14px;
   font-weight: 500;
   line-height: 1.4;
-  color: #111827;
+  color: #131727;
 }
 
 .NumberField-Root[data-disabled] .NumberField-Label {
@@ -30,28 +30,28 @@
   width: 100%;
   height: 36px;
   background-color: #ffffff;
-  border: 1px solid #d1d5db;
+  border: 1px solid #d2d4db;
   border-radius: 8px;
   transition:
-    border-color 0.15s ease,
-    opacity 0.15s ease;
+    border-color 150ms ease,
+    opacity 150ms ease;
 }
 
 .NumberField-Group:hover:not([data-disabled]):not([data-invalid]) {
-  border-color: #9ca3af;
+  border-color: #adb1bc;
 }
 
 .NumberField-Group[data-focused] {
-  outline: 2px solid #2b94ff;
+  outline: 2px solid #7088fe;
   outline-offset: 2px;
 }
 
 .NumberField-Group[data-invalid] {
-  border-color: #ef4444;
+  border-color: #dc2627;
 }
 
 .NumberField-Group[data-invalid][data-focused] {
-  outline-color: #ef4444;
+  outline-color: #dc2627;
 }
 
 .NumberField-Group[data-disabled] {
@@ -68,7 +68,7 @@
   font-size: 14px;
   line-height: 1.4;
   text-align: center;
-  color: #111827;
+  color: #131727;
   background-color: transparent;
   border: none;
   outline: none;
@@ -76,7 +76,7 @@
 }
 
 .NumberField-Input::placeholder {
-  color: #9ca3af;
+  color: #9ea2af;
 }
 
 .NumberField-Input[data-disabled] {
@@ -91,16 +91,17 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
+  /* Square inside the group, so the pair stays square when the field height changes. */
   width: 36px;
   padding: 0;
-  color: #6b7280;
+  color: #6d7180;
   background-color: transparent;
   border: none;
   cursor: default;
   user-select: none;
   transition:
-    background-color 0.15s ease,
-    color 0.15s ease;
+    background-color 150ms ease,
+    color 150ms ease;
 }
 
 .NumberField-Decrement {
@@ -120,13 +121,13 @@
 
 .NumberField-Decrement:hover:not([data-disabled]),
 .NumberField-Increment:hover:not([data-disabled]) {
-  color: #111827;
+  color: #131727;
   background-color: #f3f4f6;
 }
 
 .NumberField-Decrement:active:not([data-disabled]),
 .NumberField-Increment:active:not([data-disabled]) {
-  background-color: #e5e7eb;
+  background-color: #eaebef;
 }
 
 .NumberField-Decrement[data-disabled],
@@ -156,14 +157,22 @@
 }
 
 .NumberField-ScrubAreaCursor {
-  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.3));
+  /* The thumb shadow reused as a filter: `drop-shadow()` takes the same
+     offset/blur/colour triple. */
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.15));
+}
+
+/* The cursor's outline is the page showing through around the arrow, so it takes the
+   surface colour. */
+.NumberField-ScrubAreaCursor path {
+  stroke: #ffffff;
 }
 
 .NumberField-Description {
   font-family: inherit;
   font-size: 12px;
   line-height: 1.4;
-  color: #6b7280;
+  color: #6d7180;
   margin: 0;
 }
 
@@ -175,6 +184,6 @@
   font-family: inherit;
   font-size: 12px;
   line-height: 1.4;
-  color: #ef4444;
+  color: #dc2627;
   margin: 0;
 }

@@ -5,8 +5,10 @@
   min-width: 0;
   font-family: inherit;
   font-size: 14px;
+  /* Looser than the library's line height: this is the one component that is a paragraph
+     rather than a label, and a clamped block needs the leading to stay readable. */
   line-height: 1.5;
-  color: #111827;
+  color: #131727;
 }
 
 .Truncate-Text {
@@ -17,9 +19,9 @@
 /* The text only takes focus while it is clipped and has a tooltip to reveal, so this
    outline marks a tab stop that genuinely leads somewhere. */
 .Truncate-Text:focus-visible {
-  outline: 2px solid #6694ff;
+  outline: 2px solid #7088fe;
   outline-offset: 2px;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
 /* One line, trailing ellipsis. The browser measures and places it. */
@@ -75,21 +77,21 @@
   border: none;
   background: none;
   font: inherit;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 1.4;
-  color: #6694ff;
+  color: #657dff;
   cursor: pointer;
 }
 
 .Truncate-Toggle:hover {
-  color: #1d4ed8;
+  color: #4555d5;
 }
 
 .Truncate-Toggle:focus-visible {
-  outline: 2px solid #6694ff;
+  outline: 2px solid #7088fe;
   outline-offset: 2px;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
 /* A path, a hash or a URL is one unbroken word, and would run out past the edge of the

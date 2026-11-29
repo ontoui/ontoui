@@ -9,7 +9,7 @@
   font-size: 14px;
   font-weight: 500;
   line-height: 1.4;
-  color: #111827;
+  color: #131727;
 }
 
 .TextField-Root[data-disabled] .TextField-Label {
@@ -23,37 +23,37 @@
   font-family: inherit;
   font-size: 14px;
   line-height: 1.4;
-  color: #111827;
+  color: #131727;
   background-color: #ffffff;
-  border: 1px solid #d1d5db;
+  border: 1px solid #d2d4db;
   border-radius: 8px;
   outline: none;
   transition:
-    border-color 0.15s ease,
-    box-shadow 0.15s ease,
-    opacity 0.15s ease;
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    opacity 150ms ease;
   appearance: none;
 }
 
 .TextField-Control::placeholder {
-  color: #9ca3af;
+  color: #9ea2af;
 }
 
 .TextField-Control:hover:not([disabled]):not([data-invalid]) {
-  border-color: #9ca3af;
+  border-color: #adb1bc;
 }
 
 .TextField-Control:focus-visible {
-  outline: 2px solid #2b94ff;
+  outline: 2px solid #7088fe;
   outline-offset: 2px;
 }
 
 .TextField-Control[data-invalid] {
-  border-color: #ef4444;
+  border-color: #dc2627;
 }
 
 .TextField-Control[data-invalid]:focus-visible {
-  outline-color: #ef4444;
+  outline-color: #dc2627;
 }
 
 .TextField-Control[disabled] {
@@ -71,7 +71,7 @@
   font-family: inherit;
   font-size: 12px;
   line-height: 1.4;
-  color: #6b7280;
+  color: #6d7180;
   margin: 0;
 }
 
@@ -83,6 +83,6 @@
   font-family: inherit;
   font-size: 12px;
   line-height: 1.4;
-  color: #ef4444;
+  color: #dc2627;
   margin: 0;
 }

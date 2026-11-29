@@ -39,6 +39,10 @@ ComponentName/
 - Class names are combined with `[...].filter(Boolean).join(" ")`
 - All components set `displayName`
 - Public API is re-exported from `src/index.ts`
+- There is no theming layer and no dark mode. Colours, sizes, radii and durations are written as
+  plain values in each `*.module.css`; do not introduce CSS custom properties for them. The only
+  custom properties a stylesheet reads are the ones Base UI or the component itself sets at
+  runtime from state or props (`--toast-index`, `--circular-progress-size`, …)
 
 ## Build & Outputs
 

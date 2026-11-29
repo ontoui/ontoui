@@ -3,7 +3,7 @@
   font-size: 14px;
   font-weight: 500;
   line-height: 1.4;
-  color: #111827;
+  color: #131727;
   margin-bottom: 4px;
 }
 
@@ -19,22 +19,22 @@
   font-family: inherit;
   font-size: 14px;
   line-height: 1.4;
-  color: #111827;
+  color: #131727;
   background-color: #ffffff;
-  border: 1px solid #d1d5db;
+  border: 1px solid #d2d4db;
   border-radius: 8px;
   cursor: default;
   transition:
-    border-color 0.15s ease,
-    opacity 0.15s ease;
+    border-color 150ms ease,
+    opacity 150ms ease;
 }
 
 .Select-Trigger:hover:not([data-disabled]) {
-  border-color: #9ca3af;
+  border-color: #adb1bc;
 }
 
 .Select-Trigger:focus-visible {
-  outline: 2px solid #2b94ff;
+  outline: 2px solid #7088fe;
   outline-offset: 2px;
 }
 
@@ -52,21 +52,23 @@
 }
 
 .Select-Value[data-placeholder] {
-  color: #9ca3af;
+  color: #9ea2af;
 }
 
 .Select-Icon {
   flex-shrink: 0;
   display: flex;
   align-items: center;
-  color: #6b7280;
-  transition: transform 0.15s ease;
+  color: #6d7180;
+  transition: transform 150ms ease;
 }
 
 .Select-Trigger[data-popup-open] .Select-Icon {
   transform: rotate(180deg);
 }
 
+/* The list is a floating surface rather than part of the field, so it takes the overlay
+   look the other popups share. */
 .Select-Popup {
   box-sizing: border-box;
   min-width: var(--anchor-width);
@@ -75,13 +77,13 @@
   border: 1px solid #e5e7eb;
   border-radius: 8px;
   box-shadow:
-    0 4px 6px -1px rgb(0 0 0 / 0.1),
-    0 2px 4px -2px rgb(0 0 0 / 0.1);
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -2px rgba(0, 0, 0, 0.1);
   outline: none;
   z-index: 1000;
   transition:
-    opacity 0.15s ease,
-    transform 0.15s ease;
+    opacity 150ms ease,
+    transform 150ms ease;
 
   &[data-starting-style],
   &[data-ending-style] {
@@ -104,20 +106,22 @@
   font-family: inherit;
   font-size: 14px;
   line-height: 1.4;
-  color: #111827;
+  color: #131727;
   border-radius: 6px;
   cursor: default;
   outline: none;
   user-select: none;
 }
 
+/* Highlighted is a shared convention: every list in the library picks its current row out
+   with the same tint and text colour. */
 .Select-Item[data-highlighted] {
-  background-color: #eff6ff;
-  color: #1d4ed8;
+  background-color: #ecf0ff;
+  color: #4555d5;
 }
 
 .Select-Item[data-highlighted] .Select-ItemIndicator {
-  color: #1d4ed8;
+  color: #4555d5;
 }
 
 .Select-Item[data-disabled] {
@@ -129,7 +133,7 @@
   display: flex;
   align-items: center;
   flex-shrink: 0;
-  color: #2b94ff;
+  color: #657dff;
 }
 
 .Select-Group {
@@ -142,7 +146,7 @@
   font-size: 11px;
   font-weight: 600;
   line-height: 1.4;
-  color: #6b7280;
+  color: #6d7180;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -159,6 +163,6 @@
   justify-content: center;
   padding: 4px;
   font-size: 12px;
-  color: #6b7280;
+  color: #6d7180;
   cursor: default;
 }

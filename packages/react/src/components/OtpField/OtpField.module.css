@@ -21,38 +21,38 @@
   font-weight: 500;
   line-height: 1;
   text-align: center;
-  color: #111827;
+  color: #131727;
   background-color: #ffffff;
-  border: 1px solid #d1d5db;
+  border: 1px solid #d2d4db;
   border-radius: 8px;
   outline: none;
   transition:
-    border-color 0.15s ease,
-    box-shadow 0.15s ease;
+    border-color 150ms ease,
+    box-shadow 150ms ease;
   appearance: none;
   caret-color: transparent;
 }
 
 .OtpField-Input::placeholder {
-  color: #d1d5db;
+  color: #9ea2af;
   font-weight: 400;
 }
 
 .OtpField-Input[data-focused] {
-  border-color: #6694ff;
+  border-color: #657dff;
 }
 
 .OtpField-Input:focus-visible {
-  outline: 2px solid #6694ff;
+  outline: 2px solid #7088fe;
   outline-offset: 2px;
 }
 
 .OtpField-Input[data-filled] {
-  border-color: #9ca3af;
+  border-color: #adb1bc;
 }
 
 .OtpField-Input[data-complete] {
-  border-color: #22c55e;
+  border-color: #0ca34c;
 }
 
 .OtpField-Input[data-disabled] {
@@ -66,7 +66,7 @@
   justify-content: center;
   width: 12px;
   height: 2px;
-  background-color: #d1d5db;
+  background-color: #d2d4db;
   border-radius: 1px;
   flex-shrink: 0;
 }
