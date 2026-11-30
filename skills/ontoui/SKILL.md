@@ -560,7 +560,14 @@ import { Radio, RadioGroup } from '@ontoui/react';
 ```tsx
 import { Select } from '@ontoui/react';
 
-<Select.Root name="country" defaultValue="us">
+const countries = {
+  us: 'United States',
+  gb: 'United Kingdom',
+  de: 'Germany',
+  fr: 'France',
+};
+
+<Select.Root name="country" defaultValue="us" items={countries}>
   <Select.Label>Country</Select.Label>
   <Select.Trigger />
   <Select.Popup>
@@ -575,6 +582,10 @@ import { Select } from '@ontoui/react';
   </Select.Popup>
 </Select.Root>;
 ```
+
+Always pass `items` — a map from value to label, or a list of `{ value, label }`. The items only
+exist while the popup is open, so the trigger cannot read a label off them: without `items` it
+shows the raw value (`us`, not "United States") before the first open and after every pick.
 
 ### Slider
 

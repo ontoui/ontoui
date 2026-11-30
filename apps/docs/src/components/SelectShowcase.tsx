@@ -2,10 +2,26 @@ import type { FC } from 'react';
 import { Select } from '@ontoui/react';
 import { Demo } from './Demo';
 
+const fruits = {
+  apple: 'Apple',
+  banana: 'Banana',
+  orange: 'Orange',
+  mango: 'Mango',
+};
+
+const produce = {
+  apple: 'Apple',
+  banana: 'Banana',
+  orange: 'Orange',
+  carrot: 'Carrot',
+  lettuce: 'Lettuce',
+  spinach: 'Spinach',
+};
+
 export const GeneralDemo: FC = () => (
   <Demo>
     <div style={{ width: '200px' }}>
-      <Select.Root>
+      <Select.Root items={fruits}>
         <Select.Label>Fruit</Select.Label>
         <Select.Trigger placeholder="Choose a fruit" />
         <Select.Popup>
@@ -37,7 +53,7 @@ export const DisabledDemo: FC = () => (
 export const GroupedDemo: FC = () => (
   <Demo>
     <div style={{ width: '200px' }}>
-      <Select.Root>
+      <Select.Root items={produce}>
         <Select.Label>Produce</Select.Label>
         <Select.Trigger placeholder="Choose an item" />
         <Select.Popup>

@@ -8,6 +8,16 @@ export interface SelectRootProps {
   defaultValue?: string;
   disabled?: boolean;
   /**
+   * The label of every value, for the trigger to show. The items' own text is no help there: they
+   * only exist while the popup is open, and the trigger is on screen before it has ever opened and
+   * after it has closed — so without this it shows the raw value, `us` rather than "United States".
+   * Either a map from value to label or a list of `{ value, label }`, the shape a list of options
+   * usually has already.
+   */
+  items?:
+    | Record<string, React.ReactNode>
+    | ReadonlyArray<{ value: string; label: React.ReactNode }>;
+  /**
    * Whether the popup takes the page over while it is open — a backdrop behind it and the scroll
    * locked. Turn it off where the select is a small part of something larger the user is still
    * working in, such as an editor open inside a grid cell.
@@ -28,6 +38,7 @@ const Root = function Root({
   defaultOpen,
   defaultValue,
   disabled,
+  items,
   modal,
   name,
   open,
@@ -41,6 +52,7 @@ const Root = function Root({
       defaultOpen={defaultOpen}
       defaultValue={defaultValue}
       disabled={disabled}
+      items={items}
       modal={modal}
       name={name}
       open={open}

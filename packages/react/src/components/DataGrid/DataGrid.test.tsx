@@ -2237,6 +2237,19 @@ describe('DataGrid', () => {
       await waitFor(() => expect(cellAt(0, 2)).not.toHaveAttribute('data-editing'));
     });
 
+    it("shows the option's label, not its value, in the select editor's trigger", async () => {
+      const user = userEvent.setup();
+      render(<EditableGrid />);
+
+      await user.dblClick(cellAt(0, 2));
+      expect(await screen.findByRole('listbox')).toBeInTheDocument();
+      // Shut the popup, so the only place the label could come from is the trigger itself.
+      await user.keyboard('{Escape}');
+      await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull());
+
+      expect(screen.getByRole('combobox', { name: 'Role' })).toHaveTextContent('Admin');
+    });
+
     it('hands a custom editor the draft and takes the value it commits', async () => {
       const user = userEvent.setup();
       const onChange = vi.fn();

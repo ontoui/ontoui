@@ -16,6 +16,27 @@ function BasicSelect() {
   );
 }
 
+const fruits = [
+  { value: 'apple', label: 'Apple' },
+  { value: 'banana', label: 'Banana' },
+  { value: 'orange', label: 'Orange' },
+];
+
+function LabelledSelect({ defaultValue }: { defaultValue?: string }) {
+  return (
+    <Select.Root defaultValue={defaultValue} items={fruits}>
+      <Select.Trigger placeholder="Choose a fruit" />
+      <Select.Popup>
+        {fruits.map((fruit) => (
+          <Select.Item key={fruit.value} value={fruit.value}>
+            {fruit.label}
+          </Select.Item>
+        ))}
+      </Select.Popup>
+    </Select.Root>
+  );
+}
+
 describe('Select', () => {
   it('renders trigger', () => {
     render(<BasicSelect />);
@@ -55,11 +76,44 @@ describe('Select', () => {
     });
   });
 
-  it('displays the selected value in the trigger', async () => {
-    render(<BasicSelect />);
+  it('shows the label of the default value before the popup has ever opened', () => {
+    render(<LabelledSelect defaultValue="banana" />);
+    expect(screen.getByRole('combobox')).toHaveTextContent('Banana');
+  });
+
+  it('shows the label of the selected item once the popup has closed', async () => {
+    render(<LabelledSelect />);
     await userEvent.click(screen.getByRole('combobox'));
     await userEvent.click(await screen.findByRole('option', { name: 'Banana' }));
-    expect(screen.getByText('Banana')).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+    });
+    expect(screen.getByRole('combobox')).toHaveTextContent('Banana');
+  });
+
+  it('takes items as a map from value to label', () => {
+    render(
+      <Select.Root value="orange" items={{ apple: 'Apple', orange: 'Orange' }}>
+        <Select.Trigger />
+        <Select.Popup>
+          <Select.Item value="apple">Apple</Select.Item>
+          <Select.Item value="orange">Orange</Select.Item>
+        </Select.Popup>
+      </Select.Root>,
+    );
+    expect(screen.getByRole('combobox')).toHaveTextContent('Orange');
+  });
+
+  it('falls back to the raw value without items', () => {
+    render(
+      <Select.Root defaultValue="banana">
+        <Select.Trigger />
+        <Select.Popup>
+          <Select.Item value="banana">Banana</Select.Item>
+        </Select.Popup>
+      </Select.Root>,
+    );
+    expect(screen.getByRole('combobox')).toHaveTextContent('banana');
   });
 
   it('applies custom className to Trigger', () => {

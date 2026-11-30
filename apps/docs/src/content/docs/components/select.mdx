@@ -14,15 +14,32 @@ A form control for choosing a predefined value from a dropdown list.
 ```tsx
 import { Select } from '@ontoui/react';
 
-<Select.Root>
+const fruits = [
+  { value: 'apple', label: 'Apple' },
+  { value: 'banana', label: 'Banana' },
+  { value: 'orange', label: 'Orange' },
+];
+
+<Select.Root items={fruits}>
   <Select.Label>Fruit</Select.Label>
   <Select.Trigger placeholder="Choose a fruit" />
   <Select.Popup>
-    <Select.Item value="apple">Apple</Select.Item>
-    <Select.Item value="banana">Banana</Select.Item>
-    <Select.Item value="orange">Orange</Select.Item>
+    {fruits.map((fruit) => (
+      <Select.Item key={fruit.value} value={fruit.value}>
+        {fruit.label}
+      </Select.Item>
+    ))}
   </Select.Popup>
 </Select.Root>;
+```
+
+Pass `items` to `Select.Root` so the trigger shows the selected item's label. The items only exist
+while the popup is open, so the trigger cannot read a label off them: without `items` it shows the
+raw value — `banana`, not "Banana" — before the first open and after every pick. `items` takes a
+list of `{ value, label }` or a map from value to label:
+
+```tsx
+<Select.Root defaultValue="gb" items={{ us: 'United States', gb: 'United Kingdom' }}>
 ```
 
 ## Anatomy
@@ -70,7 +87,14 @@ Use `Select.Group` and `Select.GroupLabel` to organize related options into sect
 ```tsx
 import { Select } from '@ontoui/react';
 
-<Select.Root>
+const produce = {
+  apple: 'Apple',
+  banana: 'Banana',
+  carrot: 'Carrot',
+  lettuce: 'Lettuce',
+};
+
+<Select.Root items={produce}>
   <Select.Label>Produce</Select.Label>
   <Select.Trigger placeholder="Choose an item" />
   <Select.Popup>

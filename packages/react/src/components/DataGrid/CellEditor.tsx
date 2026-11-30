@@ -425,6 +425,8 @@ function SelectEditor({
   return (
     <Select.Root
       modal={false}
+      // The options are already the `{ value, label }` list the trigger reads its label from.
+      items={options}
       value={value == null ? '' : String(value)}
       open={open}
       onOpenChange={setOpen}
