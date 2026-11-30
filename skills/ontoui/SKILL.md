@@ -39,33 +39,34 @@ something you build around it, see **Step 4 — Styling**.
 
 ### Available components
 
-| Component          | Sub-parts                                                                                                                                                                                                    |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `Button`           | `Button.Root`, `Button.Icon`, `Button.Text`                                                                                                                                                                  |
-| `Accordion`        | `Accordion.Root`, `Accordion.Item`, `Accordion.Header`, `Accordion.Trigger`, `Accordion.Icon`, `Accordion.Panel`, `Accordion.PanelContent`                                                                   |
-| `Callout`          | `Callout.Root`, `Callout.Icon`, `Callout.Text`, `Callout.Close`                                                                                                                                              |
-| `Checkbox`         | `Checkbox.Root`, `Checkbox.Indicator`                                                                                                                                                                        |
-| `Chip`             | `Chip.Root`, `Chip.Icon`, `Chip.Text`                                                                                                                                                                        |
-| `Progress`         | `Progress.Root`, `Progress.Label`, `Progress.Value`, `Progress.Track`, `Progress.Indicator`                                                                                                                  |
-| `CircularProgress` | `CircularProgress.Root`, `CircularProgress.Track`, `CircularProgress.Indicator`, `CircularProgress.Value`, `CircularProgress.Label`                                                                          |
-| `Kbd`              | `Kbd.Root`, `Kbd.Key`, `Kbd.Separator`                                                                                                                                                                       |
-| `NumberField`      | `NumberField.Root`, `NumberField.Label`, `NumberField.Group`, `NumberField.Decrement`, `NumberField.Input`, `NumberField.Increment`, `NumberField.ScrubArea`, `NumberField.Description`, `NumberField.Error` |
-| `OtpField`         | `OtpField.Root`, `OtpField.Input`, `OtpField.Separator`                                                                                                                                                      |
-| `Modal`            | `Modal.Root`, `Modal.Trigger`, `Modal.Panel`, `Modal.Title`, `Modal.Description`, `Modal.Close`                                                                                                              |
-| `Popover`          | `Popover.Root`, `Popover.Trigger`, `Popover.Popup`, `Popover.Title`, `Popover.Description`, `Popover.Close`                                                                                                  |
-| `TextField`        | `TextField.Root`, `TextField.Label`, `TextField.Control`, `TextField.AnimatedPlaceholder`, `TextField.Description`, `TextField.Error`                                                                        |
-| `Tooltip`          | `Tooltip.Provider`, `Tooltip.Root`, `Tooltip.Trigger`, `Tooltip.Content`                                                                                                                                     |
-| `Truncate`         | `Truncate.Root`, `Truncate.Text`, `Truncate.Tooltip`, `Truncate.Toggle`                                                                                                                                      |
-| `Tabs`             | `Tabs.Root`, `Tabs.List`, `Tabs.Tab`, `Tabs.Panel`                                                                                                                                                           |
-| `Radio`            | —                                                                                                                                                                                                            |
-| `RadioGroup`       | —                                                                                                                                                                                                            |
-| `Select`           | `Select.Root`, `Select.Label`, `Select.Trigger`, `Select.Popup`, `Select.Item`, `Select.Group`, `Select.GroupLabel`, `Select.Separator`                                                                      |
-| `Slider`           | `Slider.Root`, `Slider.Label`, `Slider.Value`, `Slider.Control`, `Slider.Track`, `Slider.Indicator`, `Slider.Thumb`                                                                                          |
-| `Sparkline`        | `Sparkline.Root`, `Sparkline.Line`, `Sparkline.Area`, `Sparkline.Bars`, `Sparkline.Spot`, `Sparkline.Baseline`                                                                                               |
-| `Switch`           | `Switch.Root`, `Switch.Thumb`                                                                                                                                                                                |
-| `Toast`            | `Toast.Provider`, `Toast.Viewport`, `Toast.Root`, `Toast.Content`, `Toast.Icon`, `Toast.Title`, `Toast.Description`, `Toast.Actions`, `Toast.Action`, `Toast.Close`                                          |
-| `XYPad`            | `XYPad.Root`, `XYPad.Label`, `XYPad.Value`, `XYPad.Control`, `XYPad.Grid`, `XYPad.Thumb`                                                                                                                     |
-| `DataGrid`         | —                                                                                                                                                                                                            |
+| Component          | Sub-parts                                                                                                                                                                                                                                                                                            |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Button`           | `Button.Root`, `Button.Icon`, `Button.Text`                                                                                                                                                                                                                                                          |
+| `Accordion`        | `Accordion.Root`, `Accordion.Item`, `Accordion.Header`, `Accordion.Trigger`, `Accordion.Icon`, `Accordion.Panel`, `Accordion.PanelContent`                                                                                                                                                           |
+| `Callout`          | `Callout.Root`, `Callout.Icon`, `Callout.Text`, `Callout.Close`                                                                                                                                                                                                                                      |
+| `Checkbox`         | `Checkbox.Root`, `Checkbox.Indicator`                                                                                                                                                                                                                                                                |
+| `Chip`             | `Chip.Root`, `Chip.Icon`, `Chip.Text`                                                                                                                                                                                                                                                                |
+| `Progress`         | `Progress.Root`, `Progress.Label`, `Progress.Value`, `Progress.Track`, `Progress.Indicator`                                                                                                                                                                                                          |
+| `CircularProgress` | `CircularProgress.Root`, `CircularProgress.Track`, `CircularProgress.Indicator`, `CircularProgress.Value`, `CircularProgress.Label`                                                                                                                                                                  |
+| `Kbd`              | `Kbd.Root`, `Kbd.Key`, `Kbd.Separator`                                                                                                                                                                                                                                                               |
+| `NumberField`      | `NumberField.Root`, `NumberField.Label`, `NumberField.Group`, `NumberField.Decrement`, `NumberField.Input`, `NumberField.Increment`, `NumberField.ScrubArea`, `NumberField.Description`, `NumberField.Error`                                                                                         |
+| `OtpField`         | `OtpField.Root`, `OtpField.Input`, `OtpField.Separator`                                                                                                                                                                                                                                              |
+| `Modal`            | `Modal.Root`, `Modal.Trigger`, `Modal.Panel`, `Modal.Title`, `Modal.Description`, `Modal.Close`                                                                                                                                                                                                      |
+| `Popover`          | `Popover.Root`, `Popover.Trigger`, `Popover.Popup`, `Popover.Title`, `Popover.Description`, `Popover.Close`                                                                                                                                                                                          |
+| `Dropdown`         | `Dropdown.Root`, `Dropdown.Trigger`, `Dropdown.Popup`, `Dropdown.Item`, `Dropdown.Icon`, `Dropdown.LinkItem`, `Dropdown.CheckboxItem`, `Dropdown.RadioGroup`, `Dropdown.RadioItem`, `Dropdown.Group`, `Dropdown.GroupLabel`, `Dropdown.Separator`, `Dropdown.SubmenuRoot`, `Dropdown.SubmenuTrigger` |
+| `TextField`        | `TextField.Root`, `TextField.Label`, `TextField.Control`, `TextField.AnimatedPlaceholder`, `TextField.Description`, `TextField.Error`                                                                                                                                                                |
+| `Tooltip`          | `Tooltip.Provider`, `Tooltip.Root`, `Tooltip.Trigger`, `Tooltip.Content`                                                                                                                                                                                                                             |
+| `Truncate`         | `Truncate.Root`, `Truncate.Text`, `Truncate.Tooltip`, `Truncate.Toggle`                                                                                                                                                                                                                              |
+| `Tabs`             | `Tabs.Root`, `Tabs.List`, `Tabs.Tab`, `Tabs.Panel`                                                                                                                                                                                                                                                   |
+| `Radio`            | —                                                                                                                                                                                                                                                                                                    |
+| `RadioGroup`       | —                                                                                                                                                                                                                                                                                                    |
+| `Select`           | `Select.Root`, `Select.Label`, `Select.Trigger`, `Select.Popup`, `Select.Item`, `Select.Group`, `Select.GroupLabel`, `Select.Separator`                                                                                                                                                              |
+| `Slider`           | `Slider.Root`, `Slider.Label`, `Slider.Value`, `Slider.Control`, `Slider.Track`, `Slider.Indicator`, `Slider.Thumb`                                                                                                                                                                                  |
+| `Sparkline`        | `Sparkline.Root`, `Sparkline.Line`, `Sparkline.Area`, `Sparkline.Bars`, `Sparkline.Spot`, `Sparkline.Baseline`                                                                                                                                                                                       |
+| `Switch`           | `Switch.Root`, `Switch.Thumb`                                                                                                                                                                                                                                                                        |
+| `Toast`            | `Toast.Provider`, `Toast.Viewport`, `Toast.Root`, `Toast.Content`, `Toast.Icon`, `Toast.Title`, `Toast.Description`, `Toast.Actions`, `Toast.Action`, `Toast.Close`                                                                                                                                  |
+| `XYPad`            | `XYPad.Root`, `XYPad.Label`, `XYPad.Value`, `XYPad.Control`, `XYPad.Grid`, `XYPad.Thumb`                                                                                                                                                                                                             |
+| `DataGrid`         | —                                                                                                                                                                                                                                                                                                    |
 
 ## Step 3 — Component usage patterns
 
@@ -413,6 +414,56 @@ import { Popover } from '@ontoui/react';
   </Popover.Popup>
 </Popover.Root>;
 ```
+
+### Dropdown
+
+A menu of commands opened from a button. Use it for actions; to pick a form value, use
+`Select`. `Dropdown.Trigger` renders a secondary `Button.Root` — pass `render` to swap it.
+
+```tsx
+import { Dropdown } from '@ontoui/react';
+
+<Dropdown.Root>
+  <Dropdown.Trigger>Actions</Dropdown.Trigger>
+  <Dropdown.Popup>
+    <Dropdown.Item onClick={edit}>
+      <Dropdown.Icon>
+        <PencilIcon />
+      </Dropdown.Icon>
+      Edit
+    </Dropdown.Item>
+    <Dropdown.Item disabled>Archive</Dropdown.Item>
+    <Dropdown.Separator />
+    <Dropdown.Group>
+      <Dropdown.GroupLabel>View</Dropdown.GroupLabel>
+      <Dropdown.CheckboxItem checked={showGrid} onCheckedChange={setShowGrid}>
+        Show grid
+      </Dropdown.CheckboxItem>
+    </Dropdown.Group>
+    <Dropdown.Separator />
+    <Dropdown.RadioGroup value={sort} onValueChange={setSort}>
+      <Dropdown.RadioItem value="name">Name</Dropdown.RadioItem>
+      <Dropdown.RadioItem value="date">Date</Dropdown.RadioItem>
+    </Dropdown.RadioGroup>
+    <Dropdown.Separator />
+    <Dropdown.SubmenuRoot>
+      <Dropdown.SubmenuTrigger>Share</Dropdown.SubmenuTrigger>
+      <Dropdown.Popup>
+        <Dropdown.Item>Email</Dropdown.Item>
+        <Dropdown.LinkItem href="/share">Copy link</Dropdown.LinkItem>
+      </Dropdown.Popup>
+    </Dropdown.SubmenuRoot>
+  </Dropdown.Popup>
+</Dropdown.Root>;
+```
+
+- `Dropdown.Item` closes the menu when chosen; checkbox and radio items keep it open. Override
+  either with `closeOnClick`.
+- `Dropdown.Popup` opens `side="bottom"`, `align="start"`. Inside a `Dropdown.SubmenuRoot` it
+  opens beside its trigger instead — don't pass `side` there unless you mean it.
+- `Dropdown.LinkItem` takes `render={<Link to="…" />}` for client-side routing.
+- `Dropdown.Root modal` defaults to `true` (scroll locked while open); set `modal={false}` for
+  a menu inside something the user is still working in.
 
 ### Tooltip
 

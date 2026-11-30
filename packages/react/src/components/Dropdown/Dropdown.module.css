@@ -1,0 +1,146 @@
+.Dropdown-Positioner {
+  z-index: 1000;
+  outline: none;
+}
+
+/* A floating surface, so it takes the overlay look the other popups share — the same panel the
+   Select list sits on. */
+.Dropdown-Popup {
+  box-sizing: border-box;
+  min-width: 10rem;
+  max-height: var(--available-height);
+  overflow-y: auto;
+  padding: 4px;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  outline: none;
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity 150ms ease,
+    transform 150ms ease;
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+/* Every kind of row — action, link, checkbox, radio and submenu trigger — shares this box, so a
+   menu that mixes them still reads as one list. */
+.Dropdown-Item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #131727;
+  border-radius: 6px;
+  cursor: default;
+  outline: none;
+  user-select: none;
+}
+
+/* Sized like `Button.Icon`, and muted like the submenu chevron, so an icon sits back from the
+   text it leads until its row is highlighted. */
+.Dropdown-Icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: #6d7180;
+}
+
+.Dropdown-Icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.Dropdown-Item[data-highlighted] .Dropdown-Icon {
+  color: #4555d5;
+}
+
+/* Highlighted is a shared convention: every list in the library picks its current row out with
+   the same tint and text colour. A submenu trigger keeps it while its submenu is open, so the
+   path to the open submenu stays marked once the pointer has moved into it. */
+.Dropdown-Item[data-highlighted],
+.Dropdown-SubmenuTrigger[data-popup-open] {
+  background-color: #ecf0ff;
+  color: #4555d5;
+}
+
+.Dropdown-Item[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.Dropdown-LinkItem {
+  text-decoration: none;
+}
+
+/* The label takes the row's spare width, which pushes an indicator or a chevron to the far
+   edge — where the Select list puts its tick, so the two read alike. */
+.Dropdown-ItemLabel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.Dropdown-ItemIndicator {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: #657dff;
+}
+
+.Dropdown-Item[data-highlighted] .Dropdown-ItemIndicator {
+  color: #4555d5;
+}
+
+.Dropdown-SubmenuIcon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: #6d7180;
+}
+
+.Dropdown-SubmenuTrigger[data-highlighted] .Dropdown-SubmenuIcon,
+.Dropdown-SubmenuTrigger[data-popup-open] .Dropdown-SubmenuIcon {
+  color: #4555d5;
+}
+
+.Dropdown-Group,
+.Dropdown-RadioGroup {
+  /* grouping container */
+}
+
+.Dropdown-GroupLabel {
+  padding: 4px 8px 2px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #6d7180;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: default;
+  user-select: none;
+}
+
+.Dropdown-Separator {
+  height: 1px;
+  margin: 4px 0;
+  background-color: #e5e7eb;
+}

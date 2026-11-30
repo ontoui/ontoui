@@ -42,6 +42,26 @@ export type {
   CircularProgressColor,
 } from './components/CircularProgress';
 
+export { Dropdown } from './components/Dropdown';
+export type {
+  DropdownRootProps,
+  DropdownTriggerProps,
+  DropdownPopupProps,
+  DropdownItemProps,
+  DropdownIconProps,
+  DropdownLinkItemProps,
+  DropdownCheckboxItemProps,
+  DropdownRadioGroupProps,
+  DropdownRadioItemProps,
+  DropdownGroupProps,
+  DropdownGroupLabelProps,
+  DropdownSeparatorProps,
+  DropdownSubmenuRootProps,
+  DropdownSubmenuTriggerProps,
+  DropdownSide,
+  DropdownAlign,
+} from './components/Dropdown';
+
 export { Kbd } from './components/Kbd';
 export type {
   KbdRootProps,
