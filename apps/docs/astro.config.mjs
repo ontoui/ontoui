@@ -42,6 +42,7 @@ export default defineConfig({
             { label: 'Circular Progress', slug: 'components/circularprogress' },
             { label: 'CommandMenu', slug: 'components/commandmenu' },
             { label: 'DataGrid', slug: 'components/datagrid' },
+            { label: 'DatePicker', slug: 'components/datepicker' },
             { label: 'Dropdown', slug: 'components/dropdown' },
             { label: 'Kbd', slug: 'components/kbd' },
             { label: 'Modal', slug: 'components/modal' },

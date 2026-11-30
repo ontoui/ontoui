@@ -62,6 +62,7 @@ something you build around it, see **Step 4 — Styling**.
 | `Radio`            | —                                                                                                                                                                                                                                                                                                    |
 | `RadioGroup`       | —                                                                                                                                                                                                                                                                                                    |
 | `Select`           | `Select.Root`, `Select.Label`, `Select.Trigger`, `Select.Popup`, `Select.Item`, `Select.Group`, `Select.GroupLabel`, `Select.Separator`                                                                                                                                                              |
+| `DatePicker`       | `DatePicker.Root`, `DatePicker.Label`, `DatePicker.Trigger`, `DatePicker.Popup`                                                                                                                                                                                                                      |
 | `Slider`           | `Slider.Root`, `Slider.Label`, `Slider.Value`, `Slider.Control`, `Slider.Track`, `Slider.Indicator`, `Slider.Thumb`                                                                                                                                                                                  |
 | `Sparkline`        | `Sparkline.Root`, `Sparkline.Line`, `Sparkline.Area`, `Sparkline.Bars`, `Sparkline.Spot`, `Sparkline.Baseline`                                                                                                                                                                                       |
 | `Switch`           | `Switch.Root`, `Switch.Thumb`                                                                                                                                                                                                                                                                        |
@@ -616,6 +617,45 @@ const countries = {
 Always pass `items` — a map from value to label, or a list of `{ value, label }`. The items only
 exist while the popup is open, so the trigger cannot read a label off them: without `items` it
 shows the raw value (`us`, not "United States") before the first open and after every pick.
+
+### DatePicker
+
+A form field whose trigger shows the selected date and opens a month calendar to pick one. The
+value is a `YYYY-MM-DD` string, not a `Date`: `value`, `defaultValue`, `onValueChange`, `min`,
+`max` and the submitted form value all use that form, and `null` is no date.
+
+```tsx
+import { DatePicker } from '@ontoui/react';
+
+<DatePicker.Root name="due" defaultValue="2026-11-30" min="2026-01-01">
+  <DatePicker.Label>Due date</DatePicker.Label>
+  <DatePicker.Trigger placeholder="Pick a date" />
+  <DatePicker.Popup />
+</DatePicker.Root>;
+```
+
+Keep dates as strings end to end. A midnight `Date` becomes the day before once it is read west of
+where it was made, which is the bug the strings exist to avoid. When a `Date` is unavoidable, read
+the string in UTC — ``new Date(`${value}T00:00:00Z`)`` — and use the `getUTC*` methods. A string that
+is not a real `YYYY-MM-DD` day (`"11/30/2026"`, `"2026-02-30"`) is treated as no date.
+
+`isDateUnavailable` turns down single days inside `min`–`max` and is called with each day as a
+string. The arrow keys still cross those days; only picking them is blocked.
+
+```tsx
+<DatePicker.Root
+  isDateUnavailable={(date) => [0, 6].includes(new Date(`${date}T00:00:00Z`).getUTCDay())}
+>
+```
+
+`locale` sets the month and weekday names, the trigger's text and the first day of the week
+(`weekStartsOn` overrides it); `format` takes `Intl.DateTimeFormat` options for the trigger. Set
+`locale` on anything rendered on a server, or the trigger's text changes on hydration. The
+calendar's own strings are props on `DatePicker.Popup`: `aria-label`, `previousMonthLabel` and
+`nextMonthLabel`.
+
+`DatePicker.Popup` takes no children — it renders the whole calendar. There is no typed entry and
+no range mode; for a date years away, such as a birth date, a `TextField` is quicker.
 
 ### Slider
 

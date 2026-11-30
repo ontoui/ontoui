@@ -1,0 +1,278 @@
+.DatePicker-Label {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #131727;
+  margin-bottom: 4px;
+}
+
+.DatePicker-Label[data-disabled] {
+  opacity: 0.5;
+}
+
+/* The trigger is a field rather than a button, so it takes the look of the select's trigger,
+   not of `Button`. */
+.DatePicker-Trigger {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 0 12px;
+  height: 36px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #131727;
+  background-color: #ffffff;
+  border: 1px solid #d2d4db;
+  border-radius: 8px;
+  cursor: default;
+  transition:
+    border-color 150ms ease,
+    opacity 150ms ease;
+}
+
+.DatePicker-Trigger:hover:not([data-disabled]) {
+  border-color: #adb1bc;
+}
+
+.DatePicker-Trigger:focus-visible {
+  outline: 2px solid #7088fe;
+  outline-offset: 2px;
+}
+
+.DatePicker-Trigger[aria-invalid='true'] {
+  border-color: #dc2627;
+}
+
+.DatePicker-Trigger[aria-invalid='true']:focus-visible {
+  outline-color: #dc2627;
+}
+
+.DatePicker-Trigger[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.DatePicker-Value {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.DatePicker-Value[data-placeholder] {
+  color: #9ea2af;
+}
+
+.DatePicker-Icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  color: #6d7180;
+}
+
+.DatePicker-Trigger[data-popup-open] .DatePicker-Icon {
+  color: #4555d5;
+}
+
+/* Present for the form, absent for everyone else. Not `display: none` — the browser will not
+   validate a control it does not render. */
+.DatePicker-Input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.DatePicker-Positioner {
+  z-index: 1000;
+}
+
+/* A floating surface, so it takes the overlay look the other popups share. */
+.DatePicker-Popup {
+  box-sizing: border-box;
+  padding: 12px;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  color: #131727;
+  font-family: inherit;
+  outline: none;
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity 150ms ease,
+    transform 150ms ease;
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+.DatePicker-Header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.DatePicker-Heading {
+  flex: 1;
+  padding-left: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #131727;
+}
+
+.DatePicker-NavButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  color: #6d7180;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  cursor: default;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+
+  &:hover:not([data-disabled]) {
+    background-color: #f3f4f6;
+    color: #131727;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #7088fe;
+    outline-offset: 2px;
+  }
+
+  &[data-disabled] {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  /* The chevrons point the way the page turns, which is the other way round in a right-to-left
+     layout. */
+  &:dir(rtl) svg {
+    transform: scaleX(-1);
+  }
+}
+
+.DatePicker-Grid {
+  border-collapse: separate;
+  border-spacing: 2px;
+  margin: -2px;
+}
+
+.DatePicker-Weekday {
+  height: 28px;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  color: #6d7180;
+  text-align: center;
+}
+
+.DatePicker-Cell {
+  padding: 0;
+}
+
+.DatePicker-Day {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-family: inherit;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: #131727;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  cursor: default;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+
+  &:hover:not([data-disabled]):not([data-selected]) {
+    background-color: #f3f4f6;
+  }
+
+  /* Raised so the ring is not painted over by the selected day beside it. */
+  &:focus-visible {
+    z-index: 1;
+    outline: 2px solid #7088fe;
+    outline-offset: 1px;
+  }
+
+  &[data-outside-month] {
+    color: #9ea2af;
+  }
+
+  /* Today is picked out in the accent with a dot under the number, so it still reads as today
+     once it is selected and the colour is gone. */
+  &[data-today] {
+    font-weight: 600;
+    color: #4555d5;
+  }
+
+  &[data-today]::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    margin-left: -2px;
+    border-radius: 50%;
+    background-color: currentColor;
+  }
+
+  &[data-selected] {
+    background-color: #657dff;
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  &[data-selected]:hover {
+    background-color: #5b71ef;
+  }
+
+  &[data-disabled] {
+    color: #9ea2af;
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  /* Struck through as well as faded: a single blocked day among open ones has to read as
+     blocked, not as a day from another month. */
+  &[data-unavailable] {
+    text-decoration: line-through;
+  }
+}

@@ -60,6 +60,7 @@ The main values, for matching anything you build around the components:
 - [Circular Progress](https://ontoui.com/components/circularprogress/): Ring showing how far along a task is, or a spinner when there is nothing to measure.
 - [CommandMenu](https://ontoui.com/components/commandmenu/): Searchable list of actions in an overlay, opened from a keyboard shortcut.
 - [DataGrid](https://ontoui.com/components/datagrid/): Table component for displaying structured data.
+- [DatePicker](https://ontoui.com/components/datepicker/): Form field that opens a month calendar for picking a single date, as a `YYYY-MM-DD` string.
 - [Dropdown](https://ontoui.com/components/dropdown/): List of actions or options that opens from a button — items, checkbox and radio items, links, groups, and submenus.
 - [Kbd](https://ontoui.com/components/kbd/): Visual representation of a keyboard key or shortcut.
 - [Modal](https://ontoui.com/components/modal/): Dialog overlay for focused interactions.

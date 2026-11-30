@@ -42,6 +42,17 @@ export type {
   CircularProgressColor,
 } from './components/CircularProgress';
 
+export { DatePicker } from './components/DatePicker';
+export type {
+  DatePickerRootProps,
+  DatePickerLabelProps,
+  DatePickerTriggerProps,
+  DatePickerPopupProps,
+  DatePickerSide,
+  DatePickerAlign,
+  DatePickerWeekday,
+} from './components/DatePicker';
+
 export { Dropdown } from './components/Dropdown';
 export type {
   DropdownRootProps,

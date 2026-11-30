@@ -1,0 +1,186 @@
+---
+title: DatePicker
+description: A form field that opens a month calendar for picking a single date.
+---
+
+import {
+  GeneralDemo,
+  ControlledDemo,
+  RangeDemo,
+  UnavailableDemo,
+  LocaleDemo,
+  DisabledDemo,
+} from '../../../components/DatePickerShowcase';
+import PropsList from '../../../components/PropsList.astro';
+
+A form field that opens a month calendar for picking a single date, such as a due date, a delivery
+day, or an appointment that skips weekends. Reach for it when the choice depends on where the day
+falls in its month; a birth date decades back is a long way to page.
+
+<GeneralDemo client:load />
+
+```tsx
+import { DatePicker } from '@ontoui/react';
+
+<DatePicker.Root>
+  <DatePicker.Label>Due date</DatePicker.Label>
+  <DatePicker.Trigger placeholder="Pick a date" />
+  <DatePicker.Popup />
+</DatePicker.Root>;
+```
+
+Dates go in and come out as `YYYY-MM-DD` strings — `value`, `defaultValue`, `onValueChange`, `min`,
+`max` and the form value all use them. A day on a calendar has no time of day and no time zone,
+and a `Date` has both: a midnight `Date` turns into the day before once it is read west of where it
+was made. A string such as `"2026-11-30"` stays the day it says, and goes straight into JSON or a
+database `date` column. To turn one into a `Date` for something else, read it in UTC:
+`new Date('2026-11-30T00:00:00Z')`.
+
+## Anatomy
+
+| Part                 | Description                                                                        |
+| -------------------- | ---------------------------------------------------------------------------------- |
+| `DatePicker.Root`    | Holds the date and the settings every other part reads. Renders no element.        |
+| `DatePicker.Label`   | The label shown above the trigger. Clicking it focuses the trigger.                |
+| `DatePicker.Trigger` | A button that shows the selected date, or the placeholder, and opens the calendar. |
+| `DatePicker.Popup`   | The calendar: the month heading, buttons to turn the page, and the grid of days.   |
+
+## Examples
+
+### Controlled
+
+Pass `value` and `onValueChange` to hold the date yourself. `null` is no date.
+
+<ControlledDemo client:load />
+
+```tsx
+const [date, setDate] = useState<string | null>(null);
+
+<DatePicker.Root value={date} onValueChange={setDate}>
+  <DatePicker.Label>Start date</DatePicker.Label>
+  <DatePicker.Trigger placeholder="Pick a date" />
+  <DatePicker.Popup />
+</DatePicker.Root>;
+```
+
+### Minimum and maximum
+
+`min` and `max` disable the days outside them, keep the arrow keys inside, and stop the month
+buttons at the first and last month that has a day to pick.
+
+<RangeDemo client:load />
+
+```tsx
+<DatePicker.Root min="2026-12-01" max="2026-12-31">
+  <DatePicker.Label>Delivery date</DatePicker.Label>
+  <DatePicker.Trigger placeholder="In December" />
+  <DatePicker.Popup />
+</DatePicker.Root>
+```
+
+### Unavailable days
+
+`isDateUnavailable` turns down single days inside the range — weekends, holidays, days already
+booked. It is called with each day shown as `YYYY-MM-DD`. Those days are struck through and cannot
+be picked, but the arrow keys still move across them.
+
+<UnavailableDemo client:load />
+
+```tsx
+function isWeekend(date: string) {
+  const day = new Date(`${date}T00:00:00Z`).getUTCDay();
+  return day === 0 || day === 6;
+}
+
+<DatePicker.Root isDateUnavailable={isWeekend}>
+  <DatePicker.Label>Appointment</DatePicker.Label>
+  <DatePicker.Trigger placeholder="Weekdays only" />
+  <DatePicker.Popup />
+</DatePicker.Root>;
+```
+
+### Locale and format
+
+`locale` sets the language of the month and weekday names and of the date on the trigger, and the
+day the week starts on, which `weekStartsOn` can override. `format` takes `Intl.DateTimeFormat`
+options for the trigger's text. The buttons inside the calendar take their names from
+`DatePicker.Popup`.
+
+When the page is rendered on a server, set `locale`: otherwise the server writes the date in its
+own locale and the browser rewrites it in the user's on hydration.
+
+<LocaleDemo client:load />
+
+```tsx
+<DatePicker.Root locale="de-DE" defaultValue="2026-11-30" format={{ dateStyle: 'long' }}>
+  <DatePicker.Label>Liefertermin</DatePicker.Label>
+  <DatePicker.Trigger placeholder="Datum wählen" />
+  <DatePicker.Popup
+    aria-label="Datum wählen"
+    previousMonthLabel="Vorheriger Monat"
+    nextMonthLabel="Nächster Monat"
+  />
+</DatePicker.Root>
+```
+
+### Disabled
+
+<DisabledDemo client:load />
+
+```tsx
+<DatePicker.Root disabled>
+  <DatePicker.Label>Due date</DatePicker.Label>
+  <DatePicker.Trigger placeholder="Pick a date" />
+  <DatePicker.Popup />
+</DatePicker.Root>
+```
+
+### Forms
+
+Give `DatePicker.Root` a `name` and the date is submitted with the form as `YYYY-MM-DD`, or as an
+empty string while there is none. `required` stops the form submitting until a date is picked.
+
+```tsx
+<form action="/tasks" method="post">
+  <DatePicker.Root name="due" required>
+    <DatePicker.Label>Due date</DatePicker.Label>
+    <DatePicker.Trigger placeholder="Pick a date" />
+    <DatePicker.Popup />
+  </DatePicker.Root>
+</form>
+```
+
+## Keyboard
+
+Opening the calendar focuses the selected day, or today when nothing is selected. One day is a
+tab stop; the keys move it.
+
+| Key                           | Action                                        |
+| ----------------------------- | --------------------------------------------- |
+| `←` `→`                       | Moves to the day before or after              |
+| `↑` `↓`                       | Moves to the same day a week before or after  |
+| `Home` `End`                  | Moves to the first or last day of the week    |
+| `PageUp` `PageDown`           | Moves to the same day a month before or after |
+| `Shift` + `PageUp` `PageDown` | Moves to the same day a year before or after  |
+| `Enter` `Space`               | Picks the focused day and closes              |
+| `Escape`                      | Closes without picking                        |
+
+Moving past either end of the month turns the page. Closing returns focus to the trigger.
+
+## API Reference
+
+### `DatePicker.Root`
+
+<PropsList component="DatePicker" name="DatePicker.Root" />
+
+### `DatePicker.Label`
+
+<PropsList component="DatePicker" name="DatePicker.Label" />
+
+### `DatePicker.Trigger`
+
+<PropsList component="DatePicker" name="DatePicker.Trigger" />
+
+### `DatePicker.Popup`
+
+<PropsList component="DatePicker" name="DatePicker.Popup" />
