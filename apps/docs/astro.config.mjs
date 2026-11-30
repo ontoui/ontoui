@@ -55,6 +55,7 @@ export default defineConfig({
             { label: 'Sparkline', slug: 'components/sparkline' },
             { label: 'Switch', slug: 'components/switch' },
             { label: 'Tabs', slug: 'components/tabs' },
+            { label: 'TextArea', slug: 'components/textarea' },
             { label: 'TextField', slug: 'components/textfield' },
             { label: 'Toast', slug: 'components/toast' },
             { label: 'Tooltip', slug: 'components/tooltip' },

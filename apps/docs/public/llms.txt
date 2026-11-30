@@ -73,7 +73,8 @@ The main values, for matching anything you build around the components:
 - [Sparkline](https://ontoui.com/components/sparkline/): Chart the size of a word, for a trend that has to sit inside a sentence, a cell, or a metric card.
 - [Switch](https://ontoui.com/components/switch/): Toggle input for on/off states.
 - [Tabs](https://ontoui.com/components/tabs/): Tabbed interface for switching between views.
-- [Text Field](https://ontoui.com/components/textfield/): Single-line or multi-line text input.
+- [Text Area](https://ontoui.com/components/textarea/): Multi-line text input with a label, description and error, that can grow with its text.
+- [Text Field](https://ontoui.com/components/textfield/): Single-line text input.
 - [Toast](https://ontoui.com/components/toast/): Brief notification messages.
 - [Tooltip](https://ontoui.com/components/tooltip/): Contextual information shown on hover or focus.
 - [Truncate](https://ontoui.com/components/truncate/): Text shortened to fit, with a tooltip only when something is actually hidden.

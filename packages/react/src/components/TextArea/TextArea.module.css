@@ -1,0 +1,97 @@
+.TextArea-Root {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.TextArea-Label {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #131727;
+}
+
+.TextArea-Root[data-disabled] .TextArea-Label {
+  opacity: 0.5;
+}
+
+/* The same box as `TextField.Control`, so the two line up in a form: the 12px inset, and the 8px
+   from the border to the first line of text. The height comes from `rows` instead of being set. */
+.TextArea-Control {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 7px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #131727;
+  background-color: #ffffff;
+  border: 1px solid #d2d4db;
+  border-radius: 8px;
+  outline: none;
+  /* Taller or shorter only: dragged sideways, the control would spill out of the column it is
+     laid out in. */
+  resize: vertical;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    opacity 150ms ease;
+  appearance: none;
+}
+
+/* The height follows the text, so a handle to drag it to some other height would only be undone
+   by the next key pressed. */
+.TextArea-Control_autoResize {
+  resize: none;
+}
+
+.TextArea-Control::placeholder {
+  color: #9ea2af;
+}
+
+.TextArea-Control:hover:not([disabled]):not([data-invalid]) {
+  border-color: #adb1bc;
+}
+
+.TextArea-Control:focus-visible {
+  outline: 2px solid #7088fe;
+  outline-offset: 2px;
+}
+
+.TextArea-Control[data-invalid] {
+  border-color: #dc2627;
+}
+
+.TextArea-Control[data-invalid]:focus-visible {
+  outline-color: #dc2627;
+}
+
+.TextArea-Control[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: #f9fafb;
+  resize: none;
+}
+
+.TextArea-Description {
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #6d7180;
+  margin: 0;
+}
+
+.TextArea-Root[data-disabled] .TextArea-Description {
+  opacity: 0.5;
+}
+
+.TextArea-Error {
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #dc2627;
+  margin: 0;
+}

@@ -1,0 +1,143 @@
+---
+/**
+ * The TextArea anatomy diagram: a field at the size it really renders — the label's line box, the
+ * 4px between each row, the control three rows tall (75px, with its 8px radius and 12px padding),
+ * the two 12px message rows — with a short leader running in to each of the five parts, so the
+ * names in the table below can be found on the component itself.
+ *
+ * Drawn the way `TextFieldAnatomy.astro` draws the single-line field, so the two read as the same
+ * component at two heights. What sets this one apart is in the control: a placeholder long enough
+ * to wrap onto a second line, and the grip in the corner that the control is dragged taller by.
+ *
+ * `TextArea.Root` is a flex column that draws nothing, so the box it holds everything in is the one
+ * thing the diagram has to supply. The rows inside it are stacked 4px apart, which is too little for
+ * two boxes to be drawn around them at once, so each is held back until it is pointed at. The
+ * control is the exception in the other direction: it has a border of its own, so its outline is
+ * laid on that rather than drawn clear of it.
+ *
+ * The label and the description are named from the right, where their rows run on empty; the
+ * error from below, since the description's leader is only 21px above it. Each is a block in the
+ * column, so its box is the full width of the field and not the width of the words in it.
+ *
+ * Each annotation carries its own `--delay` (when it arrives in the reveal) and `--len` (how long
+ * its leader is, for the draw). The order is the order the parts nest in — the root, then the rows
+ * in it — which is also what the markup needs: a region drawn later takes the pointer first.
+ *
+ * The frame, the motion and the marks are in `AnatomyFigure.astro` and `styles/anatomy.css`.
+ */
+import AnatomyFigure from './AnatomyFigure.astro';
+---
+
+<AnatomyFigure
+  name="textarea"
+  viewBox="0 0 540 250"
+  desc={`A text area: the label "Bio" above a bordered box three lines tall, holding the
+    placeholder "A few sentences about yourself" wrapped onto two lines, with a resize grip in its
+    bottom-right corner and a line of helper text and an error message below it. Labels point to
+    its five parts: TextArea.Root around the whole of it, TextArea.Label above, TextArea.Control
+    the box, and TextArea.Description and TextArea.Error the two rows below.`}
+>
+  {/* The label and the control it names */}
+  <g class="anatomy__component">
+    <text
+      x="167"
+      y="57"
+      textLength="21"
+      lengthAdjust="spacing"
+      fill="#131727"
+      font-size="14"
+      font-weight="500">Bio</text
+    >
+
+    <rect
+      x="167.5"
+      y="67.5"
+      width="179"
+      height="74"
+      rx="8"
+      fill="#ffffff"
+      stroke="#e5e7eb"></rect>
+
+    {/* The placeholder, held back the way the control holds it back, and wrapped where the
+        control's 12px padding ends */}
+    <text fill="#131727" fill-opacity="0.45" font-size="14">
+      <tspan x="180" y="89" textLength="147" lengthAdjust="spacing">A few sentences about</tspan>
+      <tspan x="180" y="108.6" textLength="52" lengthAdjust="spacing">yourself</tspan>
+    </text>
+
+    {/* The resize grip, in the corner the browser draws it in */}
+    <g stroke="#9ea2af" stroke-linecap="round">
+      <line x1="336.5" y1="138.5" x2="343.5" y2="131.5"></line>
+      <line x1="340.5" y1="138.5" x2="343.5" y2="135.5"></line>
+    </g>
+  </g>
+
+  {/* The two message rows, arriving just behind the field they belong to */}
+  <g class="anatomy__component" style="--delay: 70ms">
+    <text
+      x="167"
+      y="158"
+      textLength="127"
+      lengthAdjust="spacing"
+      fill="#131727"
+      fill-opacity="0.65"
+      font-size="12">Shown on your profile.</text
+    >
+
+    <text
+      x="167"
+      y="179"
+      textLength="124"
+      lengthAdjust="spacing"
+      fill="#131727"
+      fill-opacity="0.65"
+      font-size="12">Tell us about yourself.</text
+    >
+  </g>
+
+  {/* The annotations. Each one carries a hit area covering its name and leader, so the whole
+      annotation answers to the pointer and not just the hairlines. */}
+
+  {/* TextArea.Root — the column, which draws nothing, so its region is the box the diagram
+      supplies. It wraps the rest, which is why it comes first. */}
+  <g class="anatomy__annot" style="--delay: 130ms; --len: 14">
+    <rect class="anatomy__hit" x="44" y="40" width="114" height="18"></rect>
+    <rect class="anatomy__part" x="156.5" y="32.5" width="201" height="162" rx="14"></rect>
+    <line class="anatomy__leader" x1="142.5" y1="48.5" x2="156.5" y2="48.5"></line>
+    <text class="anatomy__label" x="134.5" y="52" text-anchor="end">TextArea.Root</text>
+  </g>
+
+  {/* TextArea.Label — in through the right, on to the empty end of its row */}
+  <g class="anatomy__annot" style="--delay: 190ms; --len: 32">
+    <rect class="anatomy__hit" x="337" y="45" width="140" height="18"></rect>
+    <rect class="anatomy__edge" x="164.5" y="40.5" width="185" height="25" rx="5"></rect>
+    <line class="anatomy__leader" x1="371" y1="53.5" x2="339" y2="53.5"></line>
+    <text class="anatomy__label" x="379" y="57">TextArea.Label</text>
+  </g>
+
+  {/* TextArea.Control — the box has a border of its own, so the leader stops at that border and
+      the highlight is the border, laid on the component's own. */}
+  <g class="anatomy__annot" style="--delay: 250ms; --len: 25">
+    <rect class="anatomy__hit" x="24" y="96" width="144" height="18"></rect>
+    <rect class="anatomy__edge" x="167.5" y="67.5" width="179" height="74" rx="8"></rect>
+    <line class="anatomy__leader" x1="142.5" y1="104.5" x2="167" y2="104.5"></line>
+    <text class="anatomy__label" x="134.5" y="108" text-anchor="end">TextArea.Control</text>
+  </g>
+
+  {/* TextArea.Description — the same way in as the label, one row below the control */}
+  <g class="anatomy__annot" style="--delay: 310ms; --len: 32">
+    <rect class="anatomy__hit" x="337" y="146" width="180" height="18"></rect>
+    <rect class="anatomy__edge" x="164.5" y="143.5" width="185" height="22" rx="5"></rect>
+    <line class="anatomy__leader" x1="371" y1="154.5" x2="339" y2="154.5"></line>
+    <text class="anatomy__label" x="379" y="158">TextArea.Description</text>
+  </g>
+
+  {/* TextArea.Error — up into the last row, out past the end of the message. From below rather
+      than from the right, which the description already uses and which is only 21px away. */}
+  <g class="anatomy__annot" style="--delay: 370ms; --len: 32">
+    <rect class="anatomy__hit" x="272" y="172" width="101" height="57"></rect>
+    <rect class="anatomy__edge" x="164.5" y="164.5" width="185" height="22" rx="5"></rect>
+    <line class="anatomy__leader" x1="322.5" y1="208" x2="322.5" y2="176"></line>
+    <text class="anatomy__label" x="322.5" y="224" text-anchor="middle">TextArea.Error</text>
+  </g>
+</AnatomyFigure>

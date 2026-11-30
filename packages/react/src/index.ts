@@ -146,6 +146,15 @@ export type {
   TextFieldErrorProps,
 } from './components/TextField';
 
+export { TextArea } from './components/TextArea';
+export type {
+  TextAreaRootProps,
+  TextAreaLabelProps,
+  TextAreaControlProps,
+  TextAreaDescriptionProps,
+  TextAreaErrorProps,
+} from './components/TextArea';
+
 export { Tooltip } from './components/Tooltip';
 export type {
   TooltipProviderProps,

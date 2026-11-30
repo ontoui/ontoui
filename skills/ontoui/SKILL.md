@@ -55,6 +55,7 @@ something you build around it, see **Step 4 — Styling**.
 | `Popover`          | `Popover.Root`, `Popover.Trigger`, `Popover.Popup`, `Popover.Title`, `Popover.Description`, `Popover.Close`                                                                                                                                                                                          |
 | `Dropdown`         | `Dropdown.Root`, `Dropdown.Trigger`, `Dropdown.Popup`, `Dropdown.Item`, `Dropdown.Icon`, `Dropdown.LinkItem`, `Dropdown.CheckboxItem`, `Dropdown.RadioGroup`, `Dropdown.RadioItem`, `Dropdown.Group`, `Dropdown.GroupLabel`, `Dropdown.Separator`, `Dropdown.SubmenuRoot`, `Dropdown.SubmenuTrigger` |
 | `TextField`        | `TextField.Root`, `TextField.Label`, `TextField.Control`, `TextField.AnimatedPlaceholder`, `TextField.Description`, `TextField.Error`                                                                                                                                                                |
+| `TextArea`         | `TextArea.Root`, `TextArea.Label`, `TextArea.Control`, `TextArea.Description`, `TextArea.Error`                                                                                                                                                                                                      |
 | `Tooltip`          | `Tooltip.Provider`, `Tooltip.Root`, `Tooltip.Trigger`, `Tooltip.Content`                                                                                                                                                                                                                             |
 | `Truncate`         | `Truncate.Root`, `Truncate.Text`, `Truncate.Tooltip`, `Truncate.Toggle`                                                                                                                                                                                                                              |
 | `Tabs`             | `Tabs.Root`, `Tabs.List`, `Tabs.Tab`, `Tabs.Panel`                                                                                                                                                                                                                                                   |
@@ -151,6 +152,35 @@ Still pass `placeholder` to `TextField.Control` — it is what shows on the serv
 hydration, and with scripting off. The animation stops on a whole example while the field is
 focused or holds a value, and never starts under `prefers-reduced-motion: reduce`. Because the
 placeholder moves, always render a `TextField.Label` alongside it.
+
+### TextArea (multi-line text with label + validation)
+
+The multi-line counterpart of `TextField`, with the same parts and the same `name`, `disabled`
+and `invalid` on the root. Use it for comments, messages and descriptions; for a single line, use
+`TextField`. `TextArea.Control` renders a `<textarea>`, so `onChange` gets a textarea event.
+
+```tsx
+import { TextArea } from '@ontoui/react';
+
+<TextArea.Root name="bio" invalid={!!errors.bio}>
+  <TextArea.Label>Bio</TextArea.Label>
+  <TextArea.Control
+    rows={4}
+    placeholder="A few sentences about yourself"
+    value={bio}
+    onChange={(e) => setBio(e.target.value)}
+  />
+  <TextArea.Description>Shown on your profile.</TextArea.Description>
+  <TextArea.Error>{errors.bio}</TextArea.Error>
+</TextArea.Root>;
+```
+
+- `rows` sets the height in lines and defaults to `3`; the user can drag it taller.
+- `autoResize` makes the control grow and shrink with its text, from `rows` up to `maxRows`
+  (no limit if left out), after which the text scrolls. `maxRows` does nothing without
+  `autoResize`. Don't also set a fixed `height` on it with CSS — that fights the resizing.
+- `TextArea.Error` shows when the root is `invalid` or the field fails its own validation;
+  `match="valueMissing"` (any `ValidityState` key) limits it to one failure.
 
 ### NumberField (numeric input with steppers)
 

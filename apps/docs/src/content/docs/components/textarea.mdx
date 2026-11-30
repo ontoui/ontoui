@@ -1,0 +1,145 @@
+---
+title: TextArea
+description: A labeled input for text longer than a line, such as comments, messages, and descriptions.
+---
+
+import {
+  GeneralDemo,
+  RowsDemo,
+  AutoResizeDemo,
+  InvalidDemo,
+  DisabledDemo,
+} from '../../../components/TextAreaShowcase';
+import PropsList from '../../../components/PropsList.astro';
+import TextAreaAnatomy from '../../../components/TextAreaAnatomy.astro';
+
+A labeled input for text longer than a line, such as a comment, a support message, or a product
+description. It can grow with what is typed, so the whole of the text stays in view.
+
+<GeneralDemo client:load />
+
+```tsx
+import { TextArea } from '@ontoui/react';
+
+<TextArea.Root>
+  <TextArea.Label>Bio</TextArea.Label>
+  <TextArea.Control placeholder="A few sentences about yourself" />
+  <TextArea.Description>Shown on your profile.</TextArea.Description>
+</TextArea.Root>;
+```
+
+For a single line — a name, an email address, a search — use [TextField](/components/textfield/)
+instead.
+
+## Anatomy
+
+<TextAreaAnatomy />
+
+| Part                   | Description                                             |
+| ---------------------- | ------------------------------------------------------- |
+| `TextArea.Root`        | Container that groups all parts and manages field state |
+| `TextArea.Label`       | Accessible label associated with the control            |
+| `TextArea.Control`     | The underlying `<textarea>` element                     |
+| `TextArea.Description` | Optional helper text displayed below the control        |
+| `TextArea.Error`       | Error message shown when the field is invalid           |
+
+## Examples
+
+### Rows
+
+`rows` sets how many lines tall the control is — three unless told otherwise. Make it about as
+tall as the text you expect: a box that is too small for the answer asks for less than you want.
+The user can drag it taller or shorter by the corner.
+
+<RowsDemo client:load />
+
+```tsx
+import { TextArea } from '@ontoui/react';
+
+<TextArea.Root>
+  <TextArea.Label>Release notes</TextArea.Label>
+  <TextArea.Control rows={6} placeholder="What changed, and why it matters" />
+</TextArea.Root>;
+```
+
+### Auto-resize
+
+With `autoResize`, the control grows a line at a time as text is entered and shrinks as it is
+removed, so nothing typed is ever scrolled out of sight. `rows` is then the height it starts at
+and never shrinks below, and `maxRows` is the most it grows to — past it, the text scrolls inside
+the control. Leave `maxRows` out to let it grow without limit.
+
+<AutoResizeDemo client:load />
+
+```tsx
+import { TextArea } from '@ontoui/react';
+
+<TextArea.Root>
+  <TextArea.Label>Comment</TextArea.Label>
+  <TextArea.Control autoResize rows={2} maxRows={8} placeholder="Add a comment" />
+</TextArea.Root>;
+```
+
+The drag handle is hidden while the height follows the text. The control also follows a change of
+its own width, which wraps the text onto more lines or fewer.
+
+The height is worked out in the browser, so on the server the control renders at its `rows`
+height and takes the height of its text once it hydrates.
+
+### Invalid
+
+Set the `invalid` prop on `TextArea.Root` to mark the field as invalid and reveal the error
+message.
+
+<InvalidDemo client:load />
+
+```tsx
+import { TextArea } from '@ontoui/react';
+
+<TextArea.Root invalid>
+  <TextArea.Label>Bio</TextArea.Label>
+  <TextArea.Control placeholder="A few sentences about yourself" />
+  <TextArea.Error>Tell us a little about yourself.</TextArea.Error>
+</TextArea.Root>;
+```
+
+`TextArea.Error` also shows when the field fails its own validation, such as `required` left
+empty. Pass `match` a `ValidityState` key — `match="valueMissing"` — to show a message for that
+failure only.
+
+### Disabled
+
+Set `disabled` on `TextArea.Root` to disable the entire field group.
+
+<DisabledDemo client:load />
+
+```tsx
+import { TextArea } from '@ontoui/react';
+
+<TextArea.Root disabled>
+  <TextArea.Label>Notes</TextArea.Label>
+  <TextArea.Control defaultValue="Locked while the order is being shipped." />
+</TextArea.Root>;
+```
+
+## API Reference
+
+### `TextArea.Root`
+
+<PropsList component="TextArea" name="TextArea.Root" />
+
+### `TextArea.Label`
+
+<PropsList component="TextArea" name="TextArea.Label" />
+
+### `TextArea.Control`
+
+<PropsList component="TextArea" name="TextArea.Control" />
+
+### `TextArea.Description`
+
+<PropsList component="TextArea" name="TextArea.Description" />
+
+### `TextArea.Error`
+
+<PropsList component="TextArea" name="TextArea.Error" />
